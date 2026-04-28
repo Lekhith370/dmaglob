@@ -1,0 +1,229 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.OneR -B 6
+Relation:     shopping_trends
+Instances:    3900
+Attributes:   18
+              Customer_ID
+              Age
+              Gender
+              Item_Purchased
+              Category
+              Purchase_Amount_(USD)
+              Location
+              Size
+              Color
+              Season
+              Review_Rating
+              Subscription_Status
+              Shipping_Type
+              Discount_Applied
+              Promo_Code_Used
+              Previous_Purchases
+              Payment_Method
+              Frequency_of_Purchases
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+Customer_ID:
+	< 15.5	-> Weekly
+	< 43.5	-> Annually
+	< 61.5	-> Weekly
+	< 93.5	-> Every_3_Months
+	< 121.5	-> Annually
+	< 139.5	-> Weekly
+	< 157.5	-> Annually
+	< 181.5	-> Fortnightly
+	< 206.5	-> Weekly
+	< 223.5	-> Fortnightly
+	< 265.5	-> Annually
+	< 282.5	-> Bi-Weekly
+	< 338.5	-> Annually
+	< 360.5	-> Every_3_Months
+	< 387.5	-> Quarterly
+	< 404.5	-> Annually
+	< 453.5	-> Fortnightly
+	< 475.5	-> Quarterly
+	< 498.5	-> Weekly
+	< 514.5	-> Annually
+	< 535.5	-> Quarterly
+	< 553.5	-> Weekly
+	< 578.5	-> Annually
+	< 617.5	-> Every_3_Months
+	< 648.5	-> Fortnightly
+	< 668.5	-> Quarterly
+	< 692.5	-> Bi-Weekly
+	< 730.5	-> Every_3_Months
+	< 755.5	-> Quarterly
+	< 784.5	-> Fortnightly
+	< 809.5	-> Every_3_Months
+	< 833.5	-> Bi-Weekly
+	< 855.5	-> Monthly
+	< 878.5	-> Every_3_Months
+	< 894.5	-> Monthly
+	< 918.5	-> Quarterly
+	< 943.5	-> Bi-Weekly
+	< 962.5	-> Quarterly
+	< 979.5	-> Weekly
+	< 1000.5	-> Monthly
+	< 1018.5	-> Annually
+	< 1038.5	-> Quarterly
+	< 1053.5	-> Fortnightly
+	< 1066.5	-> Every_3_Months
+	< 1092.5	-> Fortnightly
+	< 1116.5	-> Weekly
+	< 1132.5	-> Monthly
+	< 1153.5	-> Every_3_Months
+	< 1175.5	-> Bi-Weekly
+	< 1193.5	-> Quarterly
+	< 1219.5	-> Every_3_Months
+	< 1249.5	-> Annually
+	< 1276.5	-> Monthly
+	< 1299.5	-> Fortnightly
+	< 1321.5	-> Annually
+	< 1348.5	-> Monthly
+	< 1375.5	-> Quarterly
+	< 1402.5	-> Weekly
+	< 1427.5	-> Every_3_Months
+	< 1453.5	-> Quarterly
+	< 1474.5	-> Every_3_Months
+	< 1494.5	-> Quarterly
+	< 1522.5	-> Weekly
+	< 1542.5	-> Bi-Weekly
+	< 1558.5	-> Quarterly
+	< 1583.5	-> Monthly
+	< 1607.5	-> Fortnightly
+	< 1627.5	-> Bi-Weekly
+	< 1647.5	-> Every_3_Months
+	< 1673.5	-> Quarterly
+	< 1692.5	-> Annually
+	< 1718.5	-> Bi-Weekly
+	< 1746.5	-> Weekly
+	< 1774.5	-> Annually
+	< 1826.5	-> Weekly
+	< 1856.5	-> Annually
+	< 1873.5	-> Monthly
+	< 1893.5	-> Weekly
+	< 1910.5	-> Monthly
+	< 1935.5	-> Annually
+	< 1960.5	-> Every_3_Months
+	< 1981.5	-> Fortnightly
+	< 1999.5	-> Quarterly
+	< 2020.5	-> Fortnightly
+	< 2042.5	-> Bi-Weekly
+	< 2062.5	-> Annually
+	< 2091.5	-> Monthly
+	< 2115.5	-> Annually
+	< 2143.5	-> Quarterly
+	< 2192.5	-> Bi-Weekly
+	< 2200.5	-> Monthly
+	< 2225.5	-> Quarterly
+	< 2248.5	-> Annually
+	< 2296.5	-> Quarterly
+	< 2315.5	-> Every_3_Months
+	< 2338.5	-> Annually
+	< 2354.5	-> Every_3_Months
+	< 2375.5	-> Monthly
+	< 2404.5	-> Weekly
+	< 2420.5	-> Every_3_Months
+	< 2445.5	-> Bi-Weekly
+	< 2469.5	-> Weekly
+	< 2494.5	-> Every_3_Months
+	< 2515.5	-> Bi-Weekly
+	< 2542.5	-> Every_3_Months
+	< 2593.5	-> Quarterly
+	< 2643.5	-> Annually
+	< 2663.5	-> Fortnightly
+	< 2693.5	-> Every_3_Months
+	< 2717.5	-> Weekly
+	< 2763.5	-> Every_3_Months
+	< 2784.5	-> Quarterly
+	< 2807.5	-> Annually
+	< 2829.5	-> Quarterly
+	< 2842.5	-> Weekly
+	< 2862.5	-> Monthly
+	< 2882.5	-> Annually
+	< 2928.5	-> Bi-Weekly
+	< 2943.5	-> Weekly
+	< 2958.5	-> Annually
+	< 2973.5	-> Every_3_Months
+	< 3000.5	-> Monthly
+	< 3028.5	-> Quarterly
+	< 3127.5	-> Bi-Weekly
+	< 3155.5	-> Quarterly
+	< 3174.5	-> Fortnightly
+	< 3202.5	-> Monthly
+	< 3222.5	-> Annually
+	< 3241.5	-> Monthly
+	< 3263.5	-> Every_3_Months
+	< 3288.5	-> Weekly
+	< 3310.5	-> Monthly
+	< 3332.5	-> Quarterly
+	< 3351.5	-> Bi-Weekly
+	< 3374.5	-> Every_3_Months
+	< 3397.5	-> Quarterly
+	< 3421.5	-> Bi-Weekly
+	< 3442.5	-> Annually
+	< 3461.5	-> Bi-Weekly
+	< 3487.5	-> Weekly
+	< 3512.5	-> Every_3_Months
+	< 3539.5	-> Monthly
+	< 3563.5	-> Weekly
+	< 3585.5	-> Monthly
+	< 3612.5	-> Annually
+	< 3638.5	-> Fortnightly
+	< 3660.5	-> Annually
+	< 3679.5	-> Fortnightly
+	< 3691.5	-> Bi-Weekly
+	< 3708.5	-> Weekly
+	< 3733.5	-> Annually
+	< 3755.5	-> Every_3_Months
+	< 3780.5	-> Annually
+	< 3804.5	-> Weekly
+	< 3851.5	-> Every_3_Months
+	< 3877.5	-> Annually
+	>= 3877.5	-> Quarterly
+(1077/3900 instances correct)
+
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances        1077               27.6154 %
+Incorrectly Classified Instances      2823               72.3846 %
+Kappa statistic                          0.1548
+Mean absolute error                      0.2068
+Root mean squared error                  0.4548
+Relative absolute error                 84.4594 %
+Root relative squared error            129.9688 %
+Total Number of Instances             3900     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.358    0.169    0.268      0.358    0.306      0.169    0.595     0.190     Annually
+                 0.258    0.111    0.274      0.258    0.266      0.150    0.573     0.175     Bi-Weekly
+                 0.332    0.141    0.293      0.332    0.311      0.181    0.595     0.197     Every_3_Months
+                 0.179    0.080    0.266      0.179    0.214      0.118    0.550     0.162     Fortnightly
+                 0.212    0.088    0.285      0.212    0.243      0.141    0.562     0.172     Monthly
+                 0.309    0.142    0.269      0.309    0.287      0.158    0.584     0.183     Quarterly
+                 0.276    0.115    0.279      0.276    0.278      0.163    0.581     0.177     Weekly
+Weighted Avg.    0.276    0.121    0.276      0.276    0.273      0.155    0.577     0.180     
+
+=== Confusion Matrix ===
+
+   a   b   c   d   e   f   g   <-- classified as
+ 205  62  69  51  34  83  68 |   a = Annually
+  93 141  79  44  51  70  69 |   b = Bi-Weekly
+ 105  62 194  38  52  85  48 |   c = Every_3_Months
+  91  64  97  97  51  70  72 |   d = Fortnightly
+  94  68  81  54 117  77  62 |   e = Monthly
+  85  72  74  41  51 174  66 |   f = Quarterly
+  93  45  69  39  55  89 149 |   g = Weekly
+

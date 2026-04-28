@@ -1,0 +1,4201 @@
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.PART -C 0.25 -M 2
+Relation:     shopping_trends
+Instances:    3900
+Attributes:   18
+              Customer_ID
+              Age
+              Gender
+              Item_Purchased
+              Category
+              Purchase_Amount_(USD)
+              Location
+              Size
+              Color
+              Season
+              Review_Rating
+              Subscription_Status
+              Shipping_Type
+              Discount_Applied
+              Promo_Code_Used
+              Previous_Purchases
+              Payment_Method
+              Frequency_of_Purchases
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+PART decision list
+------------------
+
+Location = Missouri AND
+Color = Blue: Annually (4.0/1.0)
+
+Location = Missouri AND
+Color = Olive AND
+Purchase_Amount_(USD) > 62: Quarterly (4.0)
+
+Location = South_Carolina AND
+Item_Purchased = Hat AND
+Subscription_Status = No: Quarterly (4.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Hat: Annually (4.0/1.0)
+
+Location = Missouri AND
+Color = Pink AND
+Age > 42: Quarterly (3.0)
+
+Location = Nebraska AND
+Item_Purchased = Coat: Fortnightly (3.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Jeans: Monthly (3.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Scarf: Annually (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Beige AND
+Purchase_Amount_(USD) <= 76: Fortnightly (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Beige: Quarterly (3.0)
+
+Location = New_Jersey AND
+Color = Indigo: Bi-Weekly (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Magenta: Bi-Weekly (3.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Coat: Quarterly (3.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Gloves: Bi-Weekly (3.0/1.0)
+
+Location = Pennsylvania AND
+Color = Yellow: Bi-Weekly (4.0/1.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Sneakers: Monthly (4.0/1.0)
+
+Location = Pennsylvania AND
+Color = Indigo: Monthly (3.0/1.0)
+
+Location = Pennsylvania AND
+Color = Orange: Every_3_Months (3.0/1.0)
+
+Location = Delaware AND
+Color = Peach: Bi-Weekly (4.0)
+
+Location = Delaware AND
+Color = Blue: Fortnightly (3.0)
+
+Location = Delaware AND
+Item_Purchased = Hat AND
+Previous_Purchases > 9: Monthly (3.0)
+
+Location = Delaware AND
+Color = Pink: Annually (3.0/1.0)
+
+Location = Delaware AND
+Item_Purchased = Sandals: Quarterly (5.0/2.0)
+
+Location = Delaware AND
+Color = Orange: Every_3_Months (4.0/1.0)
+
+Location = Delaware AND
+Item_Purchased = Socks: Monthly (4.0/1.0)
+
+Location = Delaware AND
+Color = Gold AND
+Customer_ID <= 87: Fortnightly (2.0)
+
+Location = Delaware AND
+Color = Black AND
+Discount_Applied = Yes: Annually (3.0)
+
+Location = Delaware AND
+Item_Purchased = Belt: Every_3_Months (3.0/1.0)
+
+Location = Delaware AND
+Color = Indigo: Monthly (5.0/2.0)
+
+Location = Delaware AND
+Color = Silver AND
+Review_Rating > 3.4: Quarterly (3.0)
+
+Location = Delaware AND
+Item_Purchased = Jeans: Quarterly (3.0/1.0)
+
+Location = Delaware AND
+Item_Purchased = Pants AND
+Customer_ID <= 1925: Monthly (3.0/1.0)
+
+Location = Delaware AND
+Item_Purchased = Shoes: Weekly (3.0/1.0)
+
+Location = Delaware AND
+Item_Purchased = Backpack: Annually (2.0/1.0)
+
+Location = Delaware AND
+Item_Purchased = Blouse: Every_3_Months (2.0/1.0)
+
+Location = Delaware AND
+Shipping_Type = Free_Shipping: Fortnightly (8.0/3.0)
+
+Location = Delaware AND
+Color = Black: Bi-Weekly (2.0/1.0)
+
+Location = Delaware AND
+Color = Brown: Bi-Weekly (2.0/1.0)
+
+Location = Delaware AND
+Color = Olive: Every_3_Months (2.0/1.0)
+
+Location = Delaware AND
+Category = Accessories AND
+Gender = Male AND
+Shipping_Type = Express: Every_3_Months (3.0/1.0)
+
+Location = Delaware: Quarterly (14.0/8.0)
+
+Location = New_Jersey AND
+Item_Purchased = Blouse: Bi-Weekly (3.0/1.0)
+
+Location = Nebraska AND
+Color = Red: Monthly (5.0/2.0)
+
+Location = Nebraska AND
+Item_Purchased = Shorts: Every_3_Months (3.0/1.0)
+
+Location = Nebraska AND
+Color = Orange: Every_3_Months (4.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Hoodie: Bi-Weekly (2.0/1.0)
+
+Location = Nebraska AND
+Color = Brown: Fortnightly (3.0/2.0)
+
+Location = Nebraska AND
+Color = Charcoal: Every_3_Months (3.0/2.0)
+
+Location = Nebraska AND
+Item_Purchased = Gloves: Bi-Weekly (2.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Shirt AND
+Purchase_Amount_(USD) <= 88: Annually (2.0)
+
+Location = Nebraska AND
+Item_Purchased = Pants AND
+Customer_ID <= 2067: Every_3_Months (2.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Boots AND
+Purchase_Amount_(USD) > 54: Fortnightly (3.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Jewelry AND
+Age > 53: Bi-Weekly (3.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Sandals AND
+Discount_Applied = No: Every_3_Months (4.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Backpack: Every_3_Months (3.0/2.0)
+
+Location = Nebraska AND
+Item_Purchased = Belt: Fortnightly (3.0/2.0)
+
+Location = Nebraska AND
+Item_Purchased = Dress: Fortnightly (3.0/2.0)
+
+Location = Nebraska AND
+Item_Purchased = Handbag: Annually (3.0/2.0)
+
+Location = Nebraska AND
+Item_Purchased = Shoes AND
+Purchase_Amount_(USD) <= 80: Every_3_Months (3.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Boots: Quarterly (2.0)
+
+Location = Nebraska AND
+Item_Purchased = Jewelry: Annually (2.0)
+
+Location = Nebraska AND
+Item_Purchased = Pants: Monthly (2.0)
+
+Location = Nebraska AND
+Item_Purchased = Sandals: Bi-Weekly (2.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Shirt: Weekly (2.0)
+
+Location = Nebraska AND
+Shipping_Type = Store_Pickup: Annually (4.0/1.0)
+
+Location = Nebraska AND
+Item_Purchased = Shoes: Annually (2.0/1.0)
+
+Location = Nebraska: Fortnightly (7.0/4.0)
+
+Location = Kansas AND
+Item_Purchased = Blouse AND
+Previous_Purchases <= 29: Bi-Weekly (3.0)
+
+Location = Alaska AND
+Item_Purchased = Hat: Fortnightly (3.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Jacket: Annually (3.0/1.0)
+
+Location = Alaska AND
+Item_Purchased = Scarf: Annually (3.0/1.0)
+
+Location = Alaska AND
+Color = Gold: Fortnightly (4.0/1.0)
+
+Location = Alaska AND
+Item_Purchased = Shorts: Weekly (3.0/1.0)
+
+Location = Maine AND
+Item_Purchased = Blouse: Every_3_Months (4.0/1.0)
+
+Location = Louisiana AND
+Color = Pink: Quarterly (3.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Dress: Fortnightly (3.0/1.0)
+
+Location = Louisiana AND
+Color = Blue: Monthly (2.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Jeans: Weekly (3.0/1.0)
+
+Location = Oregon AND
+Item_Purchased = Blouse AND
+Previous_Purchases <= 20: Every_3_Months (3.0)
+
+Location = Colorado AND
+Item_Purchased = Handbag: Every_3_Months (4.0/1.0)
+
+Location = Louisiana AND
+Color = Magenta: Fortnightly (2.0)
+
+Location = Louisiana AND
+Item_Purchased = Sweater AND
+Purchase_Amount_(USD) > 41: Weekly (3.0)
+
+Location = Hawaii AND
+Item_Purchased = Hoodie: Weekly (4.0/1.0)
+
+Location = Minnesota AND
+Color = Gray: Fortnightly (4.0/1.0)
+
+Location = Minnesota AND
+Color = Peach: Monthly (2.0/1.0)
+
+Location = Kansas AND
+Item_Purchased = Blouse: Monthly (3.0/1.0)
+
+Location = South_Carolina AND
+Color = Olive: Monthly (3.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Dress: Annually (3.0/1.0)
+
+Location = Minnesota AND
+Color = Pink AND
+Review_Rating <= 4.3: Monthly (2.0)
+
+Location = New_Jersey AND
+Color = Violet: Weekly (3.0/1.0)
+
+Location = New_Jersey AND
+Item_Purchased = Hoodie: Monthly (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Blue: Bi-Weekly (2.0/1.0)
+
+Location = New_Jersey AND
+Color = Brown: Annually (2.0/1.0)
+
+Location = New_Jersey AND
+Color = Green: Quarterly (2.0)
+
+Location = New_Jersey AND
+Item_Purchased = Jacket: Bi-Weekly (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Gold AND
+Customer_ID <= 1843: Every_3_Months (2.0)
+
+Location = New_Jersey AND
+Color = Cyan: Annually (3.0/2.0)
+
+Location = New_Jersey AND
+Color = Lavender: Annually (3.0/2.0)
+
+Location = New_Jersey AND
+Color = Pink: Annually (3.0/2.0)
+
+Location = New_Jersey AND
+Color = Silver AND
+Age <= 35: Monthly (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Gold: Annually (2.0/1.0)
+
+Location = Missouri AND
+Color = Red: Quarterly (3.0/1.0)
+
+Location = Pennsylvania AND
+Color = Red: Every_3_Months (3.0/1.0)
+
+Location = Alaska AND
+Color = Green AND
+Subscription_Status = Yes: Every_3_Months (3.0/1.0)
+
+Location = Ohio AND
+Item_Purchased = Pants: Fortnightly (4.0/1.0)
+
+Location = Kansas AND
+Item_Purchased = Hat: Monthly (3.0/1.0)
+
+Location = Kansas AND
+Item_Purchased = Jacket: Bi-Weekly (3.0/1.0)
+
+Location = Kansas AND
+Color = Magenta: Quarterly (3.0/1.0)
+
+Location = Maine AND
+Color = Gold: Bi-Weekly (3.0/1.0)
+
+Location = Maine AND
+Item_Purchased = Hat: Fortnightly (3.0/1.0)
+
+Location = Maine AND
+Item_Purchased = Gloves: Annually (2.0/1.0)
+
+Location = Maine AND
+Color = Orange: Every_3_Months (4.0/2.0)
+
+Location = Maine AND
+Color = Beige: Annually (3.0/2.0)
+
+Location = Maine AND
+Item_Purchased = Scarf: Annually (3.0/1.0)
+
+Location = Maine AND
+Item_Purchased = Shoes AND
+Purchase_Amount_(USD) <= 65: Fortnightly (3.0)
+
+Location = Kansas AND
+Item_Purchased = Pants: Weekly (3.0)
+
+Location = Florida AND
+Item_Purchased = Coat AND
+Purchase_Amount_(USD) <= 53: Weekly (4.0/1.0)
+
+Location = Florida AND
+Item_Purchased = Gloves AND
+Previous_Purchases > 6: Bi-Weekly (4.0/1.0)
+
+Location = Florida AND
+Item_Purchased = Hat AND
+Gender = Female: Annually (4.0/1.0)
+
+Color = Magenta AND
+Location = Montana: Bi-Weekly (4.0/1.0)
+
+Color = Magenta AND
+Location = Nevada: Weekly (3.0/1.0)
+
+Color = Magenta AND
+Location = California: Annually (2.0/1.0)
+
+Color = Magenta AND
+Location = Colorado: Every_3_Months (2.0/1.0)
+
+Color = Magenta AND
+Location = Hawaii: Annually (2.0/1.0)
+
+Color = Magenta AND
+Location = Massachusetts AND
+Age <= 50: Quarterly (2.0)
+
+Location = Massachusetts AND
+Color = Beige AND
+Size = S: Fortnightly (3.0/1.0)
+
+Location = Massachusetts AND
+Color = Beige: Weekly (3.0/1.0)
+
+Color = Magenta AND
+Location = Massachusetts: Annually (2.0/1.0)
+
+Color = Magenta AND
+Location = Missouri AND
+Purchase_Amount_(USD) <= 46: Quarterly (2.0/1.0)
+
+Color = Magenta AND
+Location = Missouri: Annually (2.0)
+
+Location = Colorado AND
+Item_Purchased = Skirt AND
+Customer_ID <= 2290: Fortnightly (3.0)
+
+Location = Massachusetts AND
+Color = Black: Bi-Weekly (3.0/2.0)
+
+Color = Magenta AND
+Location = Oklahoma: Monthly (2.0/1.0)
+
+Color = Magenta AND
+Location = Oregon: Annually (2.0/1.0)
+
+Color = Magenta AND
+Location = South_Dakota AND
+Purchase_Amount_(USD) <= 60: Quarterly (2.0)
+
+Location = Oregon AND
+Color = Blue: Bi-Weekly (4.0)
+
+Location = California AND
+Color = Black AND
+Review_Rating <= 4.3: Annually (2.0/1.0)
+
+Location = California AND
+Color = Black: Monthly (2.0)
+
+Location = Michigan AND
+Item_Purchased = Blouse: Annually (3.0/1.0)
+
+Location = Michigan AND
+Color = Teal AND
+Gender = Female: Every_3_Months (3.0)
+
+Location = New_York AND
+Item_Purchased = Blouse AND
+Review_Rating <= 3.5: Annually (3.0)
+
+Location = New_York AND
+Item_Purchased = Blouse: Every_3_Months (2.0)
+
+Location = New_York AND
+Item_Purchased = Boots: Weekly (2.0)
+
+Location = New_York AND
+Item_Purchased = Hat: Weekly (2.0)
+
+Location = New_York AND
+Color = Black: Fortnightly (4.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Backpack: Annually (2.0/1.0)
+
+Color = Lavender AND
+Location = New_Mexico: Bi-Weekly (3.0/1.0)
+
+Location = New_York AND
+Color = Cyan: Every_3_Months (3.0/1.0)
+
+Location = New_York AND
+Color = Peach: Monthly (3.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Hoodie: Fortnightly (2.0/1.0)
+
+Location = New_York AND
+Color = Beige: Annually (2.0/1.0)
+
+Location = New_York AND
+Color = Brown: Monthly (2.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Jewelry: Bi-Weekly (2.0)
+
+Location = New_York AND
+Color = Gold: Annually (2.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Scarf: Bi-Weekly (2.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Shirt AND
+Customer_ID <= 1975: Monthly (2.0)
+
+Location = New_York AND
+Color = Indigo: Every_3_Months (2.0/1.0)
+
+Color = Magenta AND
+Location = Mississippi AND
+Review_Rating > 3.5: Fortnightly (3.0/1.0)
+
+Color = Magenta AND
+Location = North_Dakota AND
+Age <= 51: Annually (3.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Handbag AND
+Age <= 47: Monthly (2.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Belt: Bi-Weekly (3.0/2.0)
+
+Location = New_York AND
+Item_Purchased = Coat: Every_3_Months (3.0/2.0)
+
+Location = New_York AND
+Color = Lavender AND
+Purchase_Amount_(USD) <= 50: Bi-Weekly (2.0/1.0)
+
+Location = New_York AND
+Color = Lavender: Weekly (2.0)
+
+Location = New_York AND
+Item_Purchased = Gloves AND
+Age <= 49: Bi-Weekly (3.0/2.0)
+
+Location = New_York AND
+Item_Purchased = Jeans: Annually (3.0/2.0)
+
+Location = New_York AND
+Item_Purchased = Sandals: Every_3_Months (3.0/2.0)
+
+Location = New_York AND
+Item_Purchased = Dress AND
+Customer_ID <= 2391: Fortnightly (2.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Dress: Annually (2.0/1.0)
+
+Location = New_York AND
+Item_Purchased = Gloves: Monthly (2.0)
+
+Location = New_York: Every_3_Months (23.0/17.0)
+
+Color = Lavender AND
+Location = Oklahoma: Weekly (3.0)
+
+Color = Lavender AND
+Location = West_Virginia: Quarterly (3.0/1.0)
+
+Color = Magenta AND
+Location = Tennessee: Annually (7.0/3.0)
+
+Color = Lavender AND
+Location = Wisconsin: Every_3_Months (3.0/1.0)
+
+Color = Lavender AND
+Location = Alaska: Every_3_Months (2.0/1.0)
+
+Color = Lavender AND
+Item_Purchased = Hat: Quarterly (2.0)
+
+Color = Lavender AND
+Location = Arizona: Fortnightly (2.0/1.0)
+
+Color = Lavender AND
+Location = Maryland AND
+Age <= 42: Bi-Weekly (2.0)
+
+Color = Gray AND
+Location = Florida: Every_3_Months (3.0/1.0)
+
+Color = Gray AND
+Location = West_Virginia: Quarterly (3.0/1.0)
+
+Color = Gray AND
+Location = Alabama AND
+Review_Rating <= 4.2: Bi-Weekly (2.0/1.0)
+
+Location = Arizona AND
+Color = Peach: Every_3_Months (5.0/2.0)
+
+Color = Lavender AND
+Location = Hawaii AND
+Previous_Purchases > 34: Quarterly (3.0/1.0)
+
+Location = Arizona AND
+Color = Gold: Monthly (4.0/1.0)
+
+Location = Arizona AND
+Item_Purchased = Dress: Annually (3.0/1.0)
+
+Location = Arizona AND
+Item_Purchased = Jewelry: Bi-Weekly (3.0/1.0)
+
+Location = Arizona AND
+Color = Black: Annually (2.0)
+
+Location = Arizona AND
+Color = Blue: Bi-Weekly (2.0/1.0)
+
+Location = Arizona AND
+Item_Purchased = Backpack AND
+Discount_Applied = No: Annually (3.0/2.0)
+
+Location = Arizona AND
+Item_Purchased = Jacket: Every_3_Months (3.0/1.0)
+
+Location = Arizona AND
+Item_Purchased = Sandals: Bi-Weekly (3.0/2.0)
+
+Location = Arizona AND
+Item_Purchased = Backpack: Bi-Weekly (2.0)
+
+Location = Arizona AND
+Color = Beige: Annually (2.0/1.0)
+
+Location = Arizona AND
+Color = Brown: Bi-Weekly (2.0/1.0)
+
+Location = Arizona AND
+Color = Indigo: Fortnightly (2.0/1.0)
+
+Location = Arizona AND
+Color = Maroon: Quarterly (2.0)
+
+Location = Arizona AND
+Item_Purchased = Sweater: Every_3_Months (3.0/2.0)
+
+Location = Arizona AND
+Size = S: Monthly (5.0/2.0)
+
+Location = Arizona AND
+Size = M AND
+Purchase_Amount_(USD) > 72: Bi-Weekly (4.0)
+
+Location = Arizona: Fortnightly (13.0/9.0)
+
+Location = North_Dakota AND
+Color = Beige AND
+Age <= 51: Bi-Weekly (3.0)
+
+Location = North_Dakota AND
+Color = Maroon: Bi-Weekly (3.0/1.0)
+
+Location = North_Dakota AND
+Color = Olive AND
+Customer_ID <= 2140: Fortnightly (3.0)
+
+Location = North_Dakota AND
+Item_Purchased = Sweater: Weekly (4.0/1.0)
+
+Location = North_Dakota AND
+Color = Peach: Every_3_Months (3.0/1.0)
+
+Location = North_Dakota AND
+Item_Purchased = Blouse: Quarterly (3.0/1.0)
+
+Location = North_Dakota AND
+Color = Teal: Quarterly (3.0/1.0)
+
+Location = North_Dakota AND
+Item_Purchased = Handbag: Monthly (3.0/1.0)
+
+Color = Brown AND
+Location = Georgia: Annually (3.0/1.0)
+
+Location = North_Dakota AND
+Color = Beige: Every_3_Months (2.0/1.0)
+
+Location = North_Dakota AND
+Color = Blue AND
+Age <= 39: Bi-Weekly (2.0/1.0)
+
+Location = North_Dakota AND
+Color = Blue: Every_3_Months (2.0)
+
+Location = North_Dakota AND
+Color = Brown AND
+Review_Rating <= 3.9: Every_3_Months (2.0/1.0)
+
+Location = North_Dakota AND
+Color = Brown: Quarterly (2.0)
+
+Color = Green AND
+Location = Florida: Weekly (3.0/1.0)
+
+Color = Green AND
+Location = Mississippi: Every_3_Months (3.0/1.0)
+
+Color = Green AND
+Location = New_Hampshire: Every_3_Months (3.0/1.0)
+
+Color = Green AND
+Location = Alaska: Quarterly (2.0)
+
+Location = Florida AND
+Item_Purchased = Sneakers: Monthly (4.0/1.0)
+
+Location = Florida AND
+Item_Purchased = Shirt: Annually (3.0/2.0)
+
+Location = Florida AND
+Item_Purchased = Skirt AND
+Age <= 31: Quarterly (3.0/1.0)
+
+Location = Florida AND
+Item_Purchased = Sweater: Annually (3.0/2.0)
+
+Location = Florida AND
+Item_Purchased = Boots: Annually (2.0/1.0)
+
+Location = Florida AND
+Color = Pink: Every_3_Months (3.0/1.0)
+
+Location = Florida AND
+Item_Purchased = Coat: Annually (2.0/1.0)
+
+Location = Florida AND
+Color = Black: Annually (3.0/2.0)
+
+Location = Florida AND
+Color = Olive: Bi-Weekly (3.0/2.0)
+
+Location = Florida AND
+Color = Teal: Annually (3.0/1.0)
+
+Location = Florida: Fortnightly (21.0/14.0)
+
+Color = Green AND
+Location = Colorado AND
+Purchase_Amount_(USD) <= 46: Quarterly (2.0)
+
+Color = Green AND
+Location = Colorado: Annually (2.0/1.0)
+
+Color = Green AND
+Location = Hawaii AND
+Review_Rating <= 4.1: Fortnightly (2.0)
+
+Color = Green AND
+Location = Hawaii: Bi-Weekly (2.0/1.0)
+
+Color = Turquoise AND
+Location = Mississippi: Fortnightly (4.0/1.0)
+
+Location = North_Dakota AND
+Color = Gray: Every_3_Months (2.0/1.0)
+
+Location = North_Dakota AND
+Color = Green AND
+Customer_ID <= 2002: Fortnightly (2.0)
+
+Location = North_Dakota AND
+Item_Purchased = Coat AND
+Age <= 42: Bi-Weekly (3.0)
+
+Location = North_Dakota AND
+Item_Purchased = Boots: Annually (2.0/1.0)
+
+Location = North_Dakota AND
+Color = Cyan: Annually (3.0/2.0)
+
+Location = North_Dakota AND
+Color = Gold: Every_3_Months (3.0/2.0)
+
+Location = North_Dakota AND
+Color = Silver: Annually (3.0/1.0)
+
+Location = North_Dakota AND
+Payment_Method = PayPal: Monthly (5.0/1.0)
+
+Location = North_Dakota AND
+Color = Charcoal: Every_3_Months (2.0/1.0)
+
+Location = North_Dakota AND
+Item_Purchased = Jacket: Annually (3.0/2.0)
+
+Location = North_Dakota AND
+Payment_Method = Cash: Quarterly (3.0/1.0)
+
+Location = North_Dakota AND
+Season = Summer AND
+Category = Clothing: Every_3_Months (6.0/2.0)
+
+Location = North_Dakota AND
+Season = Fall: Annually (3.0/1.0)
+
+Location = North_Dakota AND
+Customer_ID <= 2397: Bi-Weekly (3.0/1.0)
+
+Location = Alaska AND
+Item_Purchased = Backpack AND
+Gender = Male: Fortnightly (3.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Sandals: Weekly (3.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Sandals: Every_3_Months (4.0/1.0)
+
+Location = Georgia AND
+Color = Gold: Every_3_Months (3.0/2.0)
+
+Location = Georgia AND
+Color = Lavender: Bi-Weekly (3.0/2.0)
+
+Location = Georgia AND
+Item_Purchased = Jewelry AND
+Purchase_Amount_(USD) <= 80: Quarterly (3.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Shoes AND
+Previous_Purchases > 17: Monthly (3.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Backpack: Bi-Weekly (3.0/2.0)
+
+Location = Georgia AND
+Item_Purchased = Blouse AND
+Size = M: Bi-Weekly (3.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Blouse: Weekly (3.0/1.0)
+
+Location = Georgia AND
+Color = Orange: Weekly (3.0/1.0)
+
+Location = Georgia AND
+Color = Black: Fortnightly (2.0)
+
+Location = Georgia AND
+Item_Purchased = Pants AND
+Customer_ID <= 1752: Every_3_Months (2.0)
+
+Location = Georgia AND
+Item_Purchased = Dress AND
+Review_Rating > 3.2: Weekly (3.0/1.0)
+
+Color = Green AND
+Location = Idaho: Bi-Weekly (2.0/1.0)
+
+Color = Green AND
+Location = Iowa AND
+Category = Clothing: Monthly (2.0/1.0)
+
+Color = Green AND
+Location = Iowa: Fortnightly (2.0)
+
+Color = Green AND
+Location = Kansas AND
+Purchase_Amount_(USD) <= 61: Bi-Weekly (2.0/1.0)
+
+Color = Green AND
+Location = Kansas: Monthly (2.0)
+
+Color = Green AND
+Item_Purchased = Sandals: Fortnightly (3.0/1.0)
+
+Color = Green AND
+Location = Illinois AND
+Customer_ID <= 1710: Quarterly (2.0)
+
+Color = Green AND
+Location = Illinois: Bi-Weekly (2.0/1.0)
+
+Color = Green AND
+Location = Louisiana: Monthly (2.0/1.0)
+
+Color = Green AND
+Item_Purchased = Blouse: Quarterly (4.0/2.0)
+
+Color = Green AND
+Location = Missouri: Annually (2.0/1.0)
+
+Color = Green AND
+Location = Montana AND
+Customer_ID <= 2537: Bi-Weekly (2.0/1.0)
+
+Color = Green AND
+Item_Purchased = Dress: Every_3_Months (6.0/3.0)
+
+Location = Georgia AND
+Item_Purchased = Sneakers AND
+Age <= 64: Monthly (3.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Sunglasses: Annually (3.0/2.0)
+
+Location = Georgia AND
+Item_Purchased = Dress: Bi-Weekly (2.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Pants: Fortnightly (2.0/1.0)
+
+Location = Georgia AND
+Item_Purchased = Scarf AND
+Customer_ID <= 1946: Annually (2.0/1.0)
+
+Location = Georgia: Weekly (30.0/22.0)
+
+Item_Purchased = Boots AND
+Location = Illinois: Bi-Weekly (4.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Alabama: Fortnightly (3.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Mississippi: Quarterly (3.0)
+
+Item_Purchased = Boots AND
+Location = Rhode_Island: Annually (3.0/1.0)
+
+Item_Purchased = Boots AND
+Location = South_Dakota: Quarterly (3.0/1.0)
+
+Item_Purchased = Boots AND
+Color = Indigo: Weekly (5.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Arkansas: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Washington: Fortnightly (3.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Indiana: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Boots AND
+Color = Cyan: Every_3_Months (4.0/1.0)
+
+Item_Purchased = Boots AND
+Location = California: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Kentucky: Quarterly (2.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Maryland: Every_3_Months (2.0/1.0)
+
+Location = Alaska AND
+Item_Purchased = Belt: Annually (3.0/2.0)
+
+Location = Alaska AND
+Item_Purchased = Blouse: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Boots AND
+Color = Gray: Quarterly (5.0/2.0)
+
+Location = Kansas AND
+Item_Purchased = Socks: Quarterly (3.0/1.0)
+
+Location = Wisconsin AND
+Item_Purchased = Skirt: Monthly (4.0/1.0)
+
+Location = Wisconsin AND
+Item_Purchased = Jeans: Annually (3.0/1.0)
+
+Location = North_Dakota: Monthly (2.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Kansas: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Michigan: Annually (2.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Missouri: Quarterly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Alaska: Monthly (3.0/1.0)
+
+Location = Michigan AND
+Color = Pink AND
+Customer_ID > 2006: Every_3_Months (3.0/1.0)
+
+Location = Alaska AND
+Item_Purchased = Gloves: Annually (3.0/2.0)
+
+Location = Wisconsin AND
+Color = Brown: Bi-Weekly (2.0/1.0)
+
+Location = Wisconsin AND
+Color = Charcoal: Every_3_Months (2.0)
+
+Location = Wisconsin AND
+Item_Purchased = Belt AND
+Size = L: Annually (2.0/1.0)
+
+Color = Green AND
+Location = Rhode_Island: Bi-Weekly (3.0/1.0)
+
+Color = Brown AND
+Location = Alabama: Fortnightly (2.0/1.0)
+
+Color = Brown AND
+Location = Alaska: Annually (2.0/1.0)
+
+Location = Alaska AND
+Item_Purchased = Sandals: Every_3_Months (3.0/2.0)
+
+Location = Alaska AND
+Item_Purchased = Shirt: Every_3_Months (3.0/2.0)
+
+Location = Alaska AND
+Item_Purchased = Skirt: Bi-Weekly (3.0/2.0)
+
+Location = Wisconsin AND
+Item_Purchased = Belt: Quarterly (2.0)
+
+Location = Wisconsin AND
+Color = Cyan: Annually (2.0/1.0)
+
+Color = Lavender AND
+Item_Purchased = Jacket: Monthly (4.0/1.0)
+
+Color = Lavender AND
+Location = Hawaii: Weekly (2.0)
+
+Color = Lavender AND
+Location = Kentucky AND
+Purchase_Amount_(USD) <= 44: Bi-Weekly (2.0)
+
+Color = Lavender AND
+Location = Arkansas AND
+Customer_ID > 1353: Quarterly (3.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Alaska: Every_3_Months (2.0/1.0)
+
+Color = Brown AND
+Location = Connecticut: Bi-Weekly (2.0/1.0)
+
+Color = Brown AND
+Location = Hawaii: Quarterly (2.0/1.0)
+
+Color = Brown AND
+Location = Indiana: Every_3_Months (2.0/1.0)
+
+Color = Brown AND
+Item_Purchased = Hat: Monthly (6.0/2.0)
+
+Location = Alaska AND
+Item_Purchased = Sneakers: Fortnightly (3.0/2.0)
+
+Color = Brown AND
+Location = Idaho AND
+Customer_ID <= 1422: Annually (2.0/1.0)
+
+Location = Alaska AND
+Season = Fall: Fortnightly (3.0/1.0)
+
+Location = Alaska AND
+Season = Summer AND
+Review_Rating <= 4.5: Weekly (2.0)
+
+Location = Alaska AND
+Season = Winter AND
+Previous_Purchases <= 13: Fortnightly (3.0/1.0)
+
+Location = Alaska AND
+Season = Winter: Bi-Weekly (3.0)
+
+Location = Alaska AND
+Gender = Female: Quarterly (4.0/1.0)
+
+Location = Alaska AND
+Shipping_Type = 2-Day_Shipping: Every_3_Months (2.0)
+
+Location = Alaska AND
+Customer_ID <= 1598: Annually (2.0/1.0)
+
+Location = Idaho AND
+Item_Purchased = Blouse: Every_3_Months (5.0/2.0)
+
+Location = South_Dakota AND
+Color = Charcoal: Bi-Weekly (4.0/1.0)
+
+Location = South_Dakota AND
+Item_Purchased = Blouse: Annually (3.0/1.0)
+
+Location = Tennessee AND
+Color = Blue: Fortnightly (5.0/2.0)
+
+Location = Tennessee AND
+Color = Black: Weekly (4.0/2.0)
+
+Location = Tennessee AND
+Color = Charcoal: Bi-Weekly (3.0/1.0)
+
+Location = Tennessee AND
+Item_Purchased = Handbag: Weekly (3.0/1.0)
+
+Location = Minnesota AND
+Item_Purchased = Backpack: Monthly (3.0/1.0)
+
+Location = Alaska: Weekly (2.0)
+
+Item_Purchased = Dress AND
+Location = Illinois: Bi-Weekly (3.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Kentucky: Annually (3.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Nevada: Monthly (3.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Ohio: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Dress AND
+Location = South_Dakota: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Arkansas AND
+Previous_Purchases <= 33: Every_3_Months (2.0)
+
+Item_Purchased = Dress AND
+Location = Arkansas: Fortnightly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Colorado AND
+Purchase_Amount_(USD) <= 36: Annually (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Colorado: Every_3_Months (2.0)
+
+Item_Purchased = Dress AND
+Location = Idaho: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Kansas: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Maryland AND
+Customer_ID <= 2274: Monthly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Maryland: Annually (2.0)
+
+Item_Purchased = Dress AND
+Location = Massachusetts AND
+Size = M: Fortnightly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Massachusetts: Monthly (2.0)
+
+Item_Purchased = Dress AND
+Color = Blue: Annually (3.0/1.0)
+
+Item_Purchased = Dress AND
+Color = Olive AND
+Age <= 44: Bi-Weekly (3.0)
+
+Item_Purchased = Dress AND
+Location = Minnesota AND
+Purchase_Amount_(USD) <= 57: Fortnightly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Minnesota: Every_3_Months (2.0)
+
+Item_Purchased = Dress AND
+Color = Turquoise: Annually (3.0/1.0)
+
+Item_Purchased = Dress AND
+Color = White: Monthly (3.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Montana: Monthly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = New_Hampshire: Monthly (2.0/1.0)
+
+Item_Purchased = Dress AND
+Location = Tennessee AND
+Review_Rating <= 3: Monthly (2.0)
+
+Item_Purchased = Boots AND
+Color = Peach: Fortnightly (3.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Utah: Fortnightly (3.0/1.0)
+
+Item_Purchased = Boots AND
+Color = Violet: Bi-Weekly (6.0/2.0)
+
+Location = Montana AND
+Color = Black: Weekly (4.0/1.0)
+
+Location = Montana AND
+Color = Indigo: Fortnightly (4.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Backpack: Every_3_Months (3.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Blouse: Annually (2.0/1.0)
+
+Location = Montana AND
+Color = Purple: Annually (3.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Gloves: Bi-Weekly (2.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Hat: Every_3_Months (2.0/1.0)
+
+Location = Montana AND
+Color = Silver: Every_3_Months (3.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Boots: Annually (2.0/1.0)
+
+Location = Montana AND
+Color = Gold: Every_3_Months (2.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Hoodie: Annually (2.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Jewelry: Fortnightly (2.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Pants: Annually (2.0/1.0)
+
+Item_Purchased = Boots AND
+Location = Nevada AND
+Review_Rating <= 4.6: Quarterly (2.0)
+
+Location = Montana AND
+Item_Purchased = Shoes: Annually (2.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Shorts AND
+Customer_ID <= 2406: Fortnightly (2.0)
+
+Location = Montana AND
+Item_Purchased = Sandals: Annually (4.0/2.0)
+
+Location = Montana AND
+Color = Orange: Fortnightly (4.0/2.0)
+
+Location = Montana AND
+Item_Purchased = Belt: Monthly (2.0/1.0)
+
+Location = Montana AND
+Item_Purchased = Jeans AND
+Age <= 32: Quarterly (2.0)
+
+Location = Montana AND
+Color = Cyan: Every_3_Months (3.0/1.0)
+
+Color = Green AND
+Location = Alabama: Annually (2.0/1.0)
+
+Color = Green AND
+Item_Purchased = Gloves: Every_3_Months (3.0/1.0)
+
+Location = Montana AND
+Color = Olive AND
+Age <= 52: Monthly (3.0/1.0)
+
+Location = Montana AND
+Color = Gray AND
+Age <= 56: Annually (3.0/2.0)
+
+Location = Montana: Annually (29.0/22.0)
+
+Item_Purchased = Blouse AND
+Location = Illinois: Bi-Weekly (4.0/1.0)
+
+Color = Green AND
+Location = Arkansas: Monthly (4.0/2.0)
+
+Color = Green AND
+Item_Purchased = Skirt: Every_3_Months (3.0/1.0)
+
+Color = Green AND
+Location = Nevada: Every_3_Months (2.0/1.0)
+
+Color = Green AND
+Location = South_Dakota AND
+Previous_Purchases <= 34: Bi-Weekly (2.0)
+
+Color = Green AND
+Item_Purchased = Backpack: Quarterly (4.0/2.0)
+
+Item_Purchased = Backpack AND
+Location = Kentucky: Fortnightly (4.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = South_Dakota: Annually (3.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Virginia AND
+Customer_ID > 1967: Quarterly (3.0)
+
+Item_Purchased = Backpack AND
+Location = Washington: Weekly (3.0/1.0)
+
+Color = Green AND
+Payment_Method = PayPal AND
+Category = Clothing: Annually (5.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = California: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Connecticut: Annually (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Illinois: Quarterly (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Color = Silver AND
+Customer_ID > 1950: Every_3_Months (3.0)
+
+Item_Purchased = Backpack AND
+Color = Blue AND
+Purchase_Amount_(USD) <= 64: Fortnightly (2.0/1.0)
+
+Color = Green AND
+Location = California: Annually (2.0/1.0)
+
+Color = Green AND
+Location = Oklahoma AND
+Customer_ID <= 2857: Every_3_Months (2.0)
+
+Color = Green AND
+Item_Purchased = Jacket: Annually (3.0/1.0)
+
+Color = Green AND
+Location = Utah: Quarterly (4.0/2.0)
+
+Item_Purchased = Backpack AND
+Color = Blue: Every_3_Months (2.0)
+
+Item_Purchased = Backpack AND
+Location = Arkansas: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Colorado AND
+Age <= 43: Annually (2.0)
+
+Item_Purchased = Backpack AND
+Location = Colorado: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Iowa: Bi-Weekly (2.0/1.0)
+
+Color = Green AND
+Item_Purchased = Boots: Bi-Weekly (2.0/1.0)
+
+Color = Green AND
+Item_Purchased = Handbag AND
+Customer_ID <= 1405: Every_3_Months (2.0/1.0)
+
+Color = Green AND
+Item_Purchased = Belt: Annually (3.0/2.0)
+
+Color = Green AND
+Item_Purchased = Coat: Every_3_Months (3.0/2.0)
+
+Color = Green AND
+Item_Purchased = Scarf AND
+Gender = Female: Annually (3.0/1.0)
+
+Color = Green AND
+Item_Purchased = Scarf: Every_3_Months (3.0/1.0)
+
+Color = Green AND
+Item_Purchased = Shirt: Annually (3.0/2.0)
+
+Color = Green AND
+Payment_Method = Cash: Bi-Weekly (8.0/4.0)
+
+Color = Green AND
+Payment_Method = Credit_Card: Bi-Weekly (4.0/1.0)
+
+Color = Green AND
+Shipping_Type = 2-Day_Shipping: Quarterly (3.0/1.0)
+
+Item_Purchased = Backpack AND
+Color = Lavender: Weekly (2.0)
+
+Color = Green AND
+Season = Spring: Fortnightly (3.0/1.0)
+
+Color = Lavender AND
+Location = Idaho: Quarterly (4.0/2.0)
+
+Item_Purchased = Backpack AND
+Location = Idaho: Monthly (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Massachusetts: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Color = Gray: Annually (6.0/3.0)
+
+Item_Purchased = Backpack AND
+Location = Louisiana: Every_3_Months (3.0/2.0)
+
+Color = Blue AND
+Location = Illinois: Monthly (3.0/1.0)
+
+Color = Green: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Backpack AND
+Color = Cyan AND
+Review_Rating <= 3.3: Fortnightly (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Color = Cyan: Annually (2.0)
+
+Item_Purchased = Backpack AND
+Location = Mississippi: Annually (3.0/2.0)
+
+Item_Purchased = Backpack AND
+Location = Nevada AND
+Season = Summer: Bi-Weekly (3.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = New_Hampshire: Annually (3.0/2.0)
+
+Item_Purchased = Backpack AND
+Location = New_Mexico: Annually (3.0/2.0)
+
+Item_Purchased = Backpack AND
+Location = Michigan: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Backpack AND
+Location = Nevada AND
+Customer_ID <= 2000: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Backpack: Fortnightly (23.0/17.0)
+
+Location = Michigan AND
+Color = Black: Every_3_Months (3.0/2.0)
+
+Location = Michigan AND
+Item_Purchased = Belt: Monthly (3.0/1.0)
+
+Location = Michigan AND
+Item_Purchased = Hoodie: Every_3_Months (2.0/1.0)
+
+Location = Michigan AND
+Item_Purchased = Jeans: Annually (2.0/1.0)
+
+Location = Michigan AND
+Color = Magenta: Annually (5.0/3.0)
+
+Location = Michigan AND
+Item_Purchased = Jacket AND
+Customer_ID <= 1930: Quarterly (3.0)
+
+Item_Purchased = Sunglasses AND
+Location = New_Hampshire: Monthly (4.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Color = Indigo: Quarterly (5.0/1.0)
+
+Location = Michigan AND
+Color = Violet: Monthly (3.0/2.0)
+
+Location = Michigan AND
+Color = Yellow: Annually (3.0/2.0)
+
+Location = Michigan AND
+Color = Charcoal: Annually (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = South_Dakota: Fortnightly (3.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Idaho: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Indiana AND
+Age <= 48: Weekly (2.0)
+
+Item_Purchased = Jeans AND
+Location = Alabama AND
+Review_Rating <= 4.5: Every_3_Months (2.0)
+
+Item_Purchased = Jeans AND
+Location = Alabama: Monthly (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Indiana: Annually (2.0)
+
+Item_Purchased = Jeans AND
+Location = Iowa: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Kentucky: Annually (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Color = Brown: Monthly (3.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Mississippi: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Color = Maroon: Monthly (3.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = Massachusetts: Annually (2.0/1.0)
+
+Item_Purchased = Jeans AND
+Location = New_Hampshire: Monthly (2.0)
+
+Color = Lavender AND
+Location = California AND
+Gender = Male: Monthly (3.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Location = South_Dakota: Bi-Weekly (3.0/1.0)
+
+Location = Massachusetts AND
+Color = Blue: Fortnightly (3.0/2.0)
+
+Color = Blue AND
+Item_Purchased = Sunglasses: Quarterly (4.0/1.0)
+
+Color = Blue AND
+Item_Purchased = Sweater: Bi-Weekly (4.0/1.0)
+
+Location = Massachusetts AND
+Color = Purple: Annually (3.0/2.0)
+
+Location = Michigan AND
+Color = Cyan: Bi-Weekly (2.0/1.0)
+
+Location = Michigan AND
+Color = Gold: Annually (2.0/1.0)
+
+Location = Michigan AND
+Color = Indigo: Every_3_Months (2.0/1.0)
+
+Color = Lavender AND
+Location = Connecticut AND
+Size = M: Bi-Weekly (3.0/2.0)
+
+Location = Michigan AND
+Color = Lavender: Quarterly (2.0)
+
+Location = Massachusetts AND
+Color = White: Monthly (3.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Vermont: Every_3_Months (4.0/2.0)
+
+Item_Purchased = Socks AND
+Location = Illinois: Annually (3.0/1.0)
+
+Color = Blue AND
+Location = North_Carolina: Bi-Weekly (3.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Color = Cyan: Weekly (4.0/1.0)
+
+Location = Utah AND
+Item_Purchased = Blouse: Fortnightly (3.0)
+
+Location = Utah AND
+Color = Black: Annually (2.0/1.0)
+
+Location = Utah AND
+Color = Peach: Annually (2.0)
+
+Location = Utah AND
+Color = Red: Bi-Weekly (2.0/1.0)
+
+Location = Utah AND
+Color = Teal: Annually (2.0/1.0)
+
+Location = Utah AND
+Color = Turquoise: Fortnightly (2.0)
+
+Location = Utah AND
+Color = White: Every_3_Months (2.0)
+
+Location = Utah AND
+Item_Purchased = Handbag: Every_3_Months (4.0/1.0)
+
+Location = Utah AND
+Color = Beige AND
+Review_Rating <= 3.8: Every_3_Months (3.0)
+
+Location = South_Carolina AND
+Color = Orange: Weekly (3.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Blouse AND
+Customer_ID <= 1191: Fortnightly (2.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Blouse: Annually (2.0)
+
+Location = South_Carolina AND
+Item_Purchased = Boots: Bi-Weekly (2.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Hat: Monthly (2.0)
+
+Location = South_Carolina AND
+Color = Black: Bi-Weekly (2.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Jeans: Annually (2.0/1.0)
+
+Location = South_Carolina AND
+Item_Purchased = Jewelry: Quarterly (2.0)
+
+Location = South_Carolina AND
+Color = Cyan: Annually (3.0/2.0)
+
+Location = South_Carolina AND
+Shipping_Type = Next_Day_Air: Every_3_Months (6.0/2.0)
+
+Color = Lavender AND
+Location = Indiana: Bi-Weekly (3.0/2.0)
+
+Color = Lavender AND
+Location = Louisiana: Annually (3.0/2.0)
+
+Color = Lavender AND
+Location = Mississippi: Monthly (3.0/2.0)
+
+Color = Lavender AND
+Location = North_Carolina AND
+Size = M: Annually (3.0/2.0)
+
+Color = Lavender AND
+Location = Tennessee: Bi-Weekly (3.0/2.0)
+
+Location = South_Carolina AND
+Shipping_Type = Store_Pickup: Weekly (5.0/2.0)
+
+Location = South_Carolina: Annually (20.0/13.0)
+
+Color = Lavender AND
+Location = Vermont: Annually (3.0/2.0)
+
+Color = Lavender AND
+Item_Purchased = Blouse: Annually (3.0/1.0)
+
+Color = Lavender AND
+Location = Nevada: Fortnightly (3.0/2.0)
+
+Color = Lavender AND
+Location = Arkansas: Bi-Weekly (2.0/1.0)
+
+Color = Lavender AND
+Location = California: Annually (2.0/1.0)
+
+Color = Lavender AND
+Location = Connecticut: Fortnightly (2.0)
+
+Color = Lavender AND
+Location = Kentucky: Monthly (2.0/1.0)
+
+Color = Lavender AND
+Item_Purchased = Sandals: Bi-Weekly (3.0/2.0)
+
+Color = Lavender AND
+Location = Maine AND
+Customer_ID <= 1747: Every_3_Months (2.0/1.0)
+
+Color = Lavender AND
+Location = Maine: Annually (2.0/1.0)
+
+Color = Lavender AND
+Location = Missouri: Annually (2.0/1.0)
+
+Color = Lavender AND
+Item_Purchased = Scarf: Bi-Weekly (3.0/1.0)
+
+Color = Lavender AND
+Location = North_Carolina: Fortnightly (2.0)
+
+Color = Lavender AND
+Item_Purchased = Skirt: Every_3_Months (3.0/2.0)
+
+Color = Lavender AND
+Payment_Method = Cash AND
+Review_Rating > 2.7: Quarterly (4.0/1.0)
+
+Location = North_Carolina AND
+Color = Beige: Monthly (3.0)
+
+Location = South_Dakota AND
+Color = Gold: Annually (3.0/2.0)
+
+Color = Lavender AND
+Payment_Method = Debit_Card: Fortnightly (3.0/1.0)
+
+Location = South_Dakota AND
+Item_Purchased = Shorts: Annually (3.0/1.0)
+
+Location = South_Dakota AND
+Item_Purchased = Gloves: Annually (2.0/1.0)
+
+Location = South_Dakota AND
+Item_Purchased = Jacket: Fortnightly (2.0/1.0)
+
+Item_Purchased = Jeans: Monthly (42.0/33.0)
+
+Location = South_Dakota AND
+Item_Purchased = Jewelry AND
+Age <= 51: Bi-Weekly (2.0)
+
+Location = South_Dakota AND
+Item_Purchased = Jewelry: Annually (2.0/1.0)
+
+Location = South_Dakota AND
+Payment_Method = PayPal: Every_3_Months (5.0/1.0)
+
+Location = South_Dakota AND
+Item_Purchased = Sneakers: Annually (3.0/2.0)
+
+Location = South_Dakota AND
+Item_Purchased = Socks: Every_3_Months (3.0/2.0)
+
+Location = South_Dakota AND
+Item_Purchased = Pants: Fortnightly (2.0/1.0)
+
+Location = South_Dakota AND
+Discount_Applied = Yes: Fortnightly (4.0)
+
+Location = South_Dakota AND
+Payment_Method = Credit_Card: Weekly (3.0/1.0)
+
+Location = South_Dakota AND
+Customer_ID <= 3308: Monthly (3.0)
+
+Location = Utah AND
+Color = Brown AND
+Purchase_Amount_(USD) > 63: Weekly (3.0/1.0)
+
+Location = North_Carolina AND
+Item_Purchased = Shirt: Monthly (3.0/1.0)
+
+Location = Alabama AND
+Color = Black: Annually (4.0/1.0)
+
+Location = Alabama AND
+Color = Olive: Every_3_Months (4.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Belt: Every_3_Months (2.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Blouse: Bi-Weekly (2.0)
+
+Location = Alabama AND
+Color = Orange: Fortnightly (3.0/1.0)
+
+Location = Alabama AND
+Color = Peach: Monthly (3.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Dress: Weekly (4.0/2.0)
+
+Location = Alabama AND
+Item_Purchased = Hat: Monthly (2.0/1.0)
+
+Location = Alabama AND
+Color = Pink: Bi-Weekly (3.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Hoodie: Monthly (2.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Shirt AND
+Purchase_Amount_(USD) <= 42: Weekly (2.0)
+
+Location = Alabama AND
+Color = Purple: Bi-Weekly (3.0/1.0)
+
+Location = Alabama AND
+Color = Silver: Every_3_Months (3.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Pants: Monthly (3.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Coat AND
+Customer_ID <= 2266: Annually (2.0/1.0)
+
+Location = Alabama AND
+Item_Purchased = Coat: Fortnightly (2.0)
+
+Location = Alabama AND
+Review_Rating <= 3.6 AND
+Gender = Male: Fortnightly (7.0)
+
+Location = Alabama AND
+Review_Rating > 3.6: Every_3_Months (12.0/6.0)
+
+Color = Lavender AND
+Payment_Method = Cash: Bi-Weekly (2.0)
+
+Location = Alabama AND
+Age <= 32: Quarterly (2.0)
+
+Location = Alabama AND
+Customer_ID <= 3112: Bi-Weekly (2.0/1.0)
+
+Location = Utah AND
+Color = Blue: Annually (3.0/2.0)
+
+Location = Utah AND
+Color = Lavender: Every_3_Months (3.0/2.0)
+
+Location = Utah AND
+Color = Maroon AND
+Purchase_Amount_(USD) <= 79: Every_3_Months (3.0/2.0)
+
+Location = Utah AND
+Color = Olive: Annually (3.0/2.0)
+
+Location = Utah AND
+Color = Yellow: Annually (3.0/1.0)
+
+Location = Alabama: Fortnightly (2.0)
+
+Item_Purchased = Socks AND
+Color = Maroon: Every_3_Months (6.0/2.0)
+
+Item_Purchased = Socks AND
+Location = Ohio: Annually (3.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Tennessee: Annually (3.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Arkansas: Quarterly (2.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Idaho: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Maine AND
+Age <= 32: Fortnightly (2.0)
+
+Item_Purchased = Socks AND
+Location = Maine: Annually (2.0/1.0)
+
+Item_Purchased = Socks AND
+Color = Pink: Bi-Weekly (6.0/3.0)
+
+Item_Purchased = Socks AND
+Location = Washington AND
+Age <= 59: Quarterly (3.0)
+
+Item_Purchased = Socks AND
+Location = Massachusetts: Annually (2.0/1.0)
+
+Color = Lavender AND
+Shipping_Type = 2-Day_Shipping: Monthly (3.0/2.0)
+
+Color = Lavender AND
+Shipping_Type = Free_Shipping: Monthly (3.0/1.0)
+
+Color = Lavender AND
+Age <= 47: Bi-Weekly (3.0)
+
+Color = Pink AND
+Location = Virginia: Fortnightly (4.0/1.0)
+
+Color = Lavender: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Minnesota: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Socks AND
+Location = New_Hampshire: Annually (2.0/1.0)
+
+Item_Purchased = Socks AND
+Location = New_Mexico AND
+Purchase_Amount_(USD) <= 42: Monthly (2.0)
+
+Item_Purchased = Socks AND
+Location = Indiana AND
+Discount_Applied = No: Annually (3.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Maryland: Annually (3.0/2.0)
+
+Item_Purchased = Socks AND
+Location = Missouri: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Socks AND
+Color = Violet: Annually (3.0/1.0)
+
+Item_Purchased = Socks AND
+Location = Nevada: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Socks AND
+Location = North_Carolina: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Socks AND
+Location = Indiana: Monthly (2.0)
+
+Color = Pink AND
+Location = Arkansas: Bi-Weekly (2.0/1.0)
+
+Color = Pink AND
+Location = California AND
+Purchase_Amount_(USD) <= 49: Every_3_Months (2.0/1.0)
+
+Color = Pink AND
+Location = California: Quarterly (2.0)
+
+Color = Pink AND
+Location = Colorado: Quarterly (2.0/1.0)
+
+Location = South_Dakota: Quarterly (2.0/1.0)
+
+Color = Pink AND
+Location = Connecticut: Annually (2.0/1.0)
+
+Color = Violet AND
+Location = Arkansas: Weekly (3.0/1.0)
+
+Color = Violet AND
+Location = Kansas: Bi-Weekly (3.0/1.0)
+
+Item_Purchased = Socks AND
+Size = L: Quarterly (3.0/1.0)
+
+Item_Purchased = Socks AND
+Size = XL: Weekly (3.0/1.0)
+
+Item_Purchased = Socks AND
+Color = Purple: Monthly (3.0/1.0)
+
+Item_Purchased = Socks AND
+Color = Red: Annually (3.0/2.0)
+
+Item_Purchased = Socks AND
+Color = Gold: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Socks AND
+Season = Fall: Weekly (3.0/1.0)
+
+Item_Purchased = Socks AND
+Age > 59: Quarterly (3.0/1.0)
+
+Item_Purchased = Shoes AND
+Location = Hawaii: Annually (3.0/1.0)
+
+Item_Purchased = Shoes AND
+Location = Oklahoma: Every_3_Months (3.0/1.0)
+
+Location = Utah AND
+Color = Beige: Quarterly (2.0/1.0)
+
+Location = Utah AND
+Color = Brown: Monthly (2.0)
+
+Item_Purchased = Shoes AND
+Location = Colorado: Every_3_Months (2.0/1.0)
+
+Location = Utah: Annually (9.0/7.0)
+
+Item_Purchased = Shoes AND
+Location = Indiana: Annually (2.0/1.0)
+
+Item_Purchased = Shoes AND
+Location = Louisiana: Annually (2.0/1.0)
+
+Item_Purchased = Scarf AND
+Location = Mississippi: Fortnightly (3.0/1.0)
+
+Location = Maine AND
+Item_Purchased = Jacket AND
+Review_Rating <= 3.8: Weekly (2.0)
+
+Location = Maine AND
+Color = Brown: Annually (3.0/2.0)
+
+Location = Maine AND
+Shipping_Type = Next_Day_Air: Annually (4.0/1.0)
+
+Location = Maine AND
+Item_Purchased = Sweater AND
+Subscription_Status = No: Every_3_Months (4.0/1.0)
+
+Item_Purchased = Sweater AND
+Location = Idaho: Every_3_Months (4.0/2.0)
+
+Item_Purchased = Sweater AND
+Location = Colorado: Bi-Weekly (3.0/1.0)
+
+Location = Maine: Monthly (28.0/21.0)
+
+Item_Purchased = Sunglasses AND
+Location = Wyoming AND
+Customer_ID <= 2854: Fortnightly (3.0)
+
+Item_Purchased = Sunglasses AND
+Color = Maroon: Quarterly (4.0/1.0)
+
+Item_Purchased = Sneakers AND
+Location = Iowa: Every_3_Months (3.0/1.0)
+
+Location = North_Carolina AND
+Color = Orange: Bi-Weekly (3.0/1.0)
+
+Location = North_Carolina AND
+Item_Purchased = T-shirt: Quarterly (3.0/1.0)
+
+Location = North_Carolina AND
+Color = Cyan: Fortnightly (2.0/1.0)
+
+Location = North_Carolina AND
+Color = Gray AND
+Review_Rating <= 4.5: Every_3_Months (2.0/1.0)
+
+Location = North_Carolina AND
+Color = Gray: Weekly (2.0)
+
+Location = North_Carolina AND
+Item_Purchased = Handbag: Annually (3.0/1.0)
+
+Location = North_Carolina AND
+Color = Indigo: Every_3_Months (2.0/1.0)
+
+Location = North_Carolina AND
+Item_Purchased = Hat: Quarterly (2.0)
+
+Location = North_Carolina AND
+Item_Purchased = Jacket: Every_3_Months (2.0/1.0)
+
+Location = North_Carolina AND
+Color = Magenta AND
+Purchase_Amount_(USD) <= 71: Fortnightly (2.0/1.0)
+
+Location = North_Carolina AND
+Color = Magenta: Weekly (2.0)
+
+Location = North_Carolina AND
+Item_Purchased = Pants AND
+Age <= 48: Annually (2.0/1.0)
+
+Location = North_Carolina AND
+Item_Purchased = Hoodie: Annually (3.0/2.0)
+
+Location = North_Carolina AND
+Item_Purchased = Sneakers: Every_3_Months (3.0/2.0)
+
+Location = North_Carolina AND
+Item_Purchased = Gloves AND
+Season = Fall: Fortnightly (2.0/1.0)
+
+Location = North_Carolina AND
+Item_Purchased = Gloves: Quarterly (3.0/1.0)
+
+Location = North_Carolina AND
+Size = L AND
+Purchase_Amount_(USD) > 41: Weekly (4.0)
+
+Location = North_Carolina AND
+Shipping_Type = Standard: Annually (3.0/2.0)
+
+Location = North_Carolina AND
+Age > 22 AND
+Shipping_Type = Store_Pickup: Monthly (3.0/1.0)
+
+Location = North_Carolina AND
+Previous_Purchases <= 46: Fortnightly (3.0/1.0)
+
+Location = Kansas AND
+Color = Maroon: Annually (3.0/1.0)
+
+Location = Kansas AND
+Color = Gray AND
+Previous_Purchases <= 17: Quarterly (2.0/1.0)
+
+Location = New_Jersey AND
+Color = Maroon: Quarterly (2.0/1.0)
+
+Location = New_Jersey AND
+Color = Peach: Annually (2.0/1.0)
+
+Location = Colorado AND
+Item_Purchased = Jacket: Quarterly (5.0/2.0)
+
+Location = Arkansas AND
+Item_Purchased = Pants: Quarterly (4.0/1.0)
+
+Location = Arkansas AND
+Color = Olive: Bi-Weekly (3.0/1.0)
+
+Location = Connecticut AND
+Color = Yellow AND
+Previous_Purchases <= 32: Annually (5.0/1.0)
+
+Item_Purchased = Sneakers AND
+Location = Texas: Fortnightly (3.0/1.0)
+
+Location = New_Jersey AND
+Color = Silver: Annually (2.0/1.0)
+
+Location = New_Jersey AND
+Color = Teal: Annually (2.0/1.0)
+
+Location = New_Jersey AND
+Color = Turquoise: Every_3_Months (2.0/1.0)
+
+Location = New_Jersey AND
+Category = Clothing AND
+Age <= 40: Every_3_Months (2.0/1.0)
+
+Location = New_Jersey AND
+Category = Accessories AND
+Purchase_Amount_(USD) > 53: Bi-Weekly (3.0/1.0)
+
+Location = New_Jersey AND
+Category = Accessories: Quarterly (2.0/1.0)
+
+Location = Colorado AND
+Item_Purchased = Pants: Annually (4.0/2.0)
+
+Location = Colorado AND
+Item_Purchased = Belt: Bi-Weekly (2.0/1.0)
+
+Location = Colorado AND
+Item_Purchased = Blouse: Annually (2.0/1.0)
+
+Location = Colorado AND
+Item_Purchased = Gloves: Quarterly (2.0/1.0)
+
+Location = Colorado AND
+Item_Purchased = Hat: Every_3_Months (2.0/1.0)
+
+Location = Colorado AND
+Item_Purchased = Jewelry: Fortnightly (2.0)
+
+Location = Colorado: Fortnightly (26.0/20.0)
+
+Location = California AND
+Color = Peach: Every_3_Months (3.0/1.0)
+
+Location = Illinois AND
+Color = Red: Bi-Weekly (3.0/1.0)
+
+Location = Illinois AND
+Color = Yellow: Weekly (3.0/1.0)
+
+Location = Illinois AND
+Color = Beige: Bi-Weekly (2.0/1.0)
+
+Location = Illinois AND
+Color = Black AND
+Customer_ID <= 1167: Every_3_Months (2.0/1.0)
+
+Location = Illinois AND
+Color = Black: Fortnightly (2.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Skirt: Monthly (3.0/1.0)
+
+Location = New_Jersey: Monthly (2.0)
+
+Location = North_Carolina: Every_3_Months (2.0)
+
+Item_Purchased = Sunglasses AND
+Color = Charcoal: Fortnightly (4.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Location = California: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Location = Idaho: Annually (3.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Color = Teal: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Location = Louisiana: Every_3_Months (3.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Location = Minnesota: Every_3_Months (3.0/2.0)
+
+Color = Maroon AND
+Location = Virginia: Fortnightly (4.0/1.0)
+
+Color = Maroon AND
+Item_Purchased = Blouse AND
+Discount_Applied = No: Bi-Weekly (3.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Coat: Annually (2.0/1.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Hoodie: Weekly (2.0)
+
+Color = Maroon AND
+Item_Purchased = Shorts: Annually (4.0/2.0)
+
+Color = Maroon AND
+Location = West_Virginia: Weekly (3.0/1.0)
+
+Location = California AND
+Color = Gray: Annually (2.0/1.0)
+
+Location = California AND
+Shipping_Type = Store_Pickup AND
+Review_Rating > 3.5: Monthly (4.0/1.0)
+
+Color = Maroon AND
+Item_Purchased = Dress: Annually (3.0/1.0)
+
+Color = Maroon AND
+Location = California: Annually (2.0/1.0)
+
+Location = California AND
+Shipping_Type = 2-Day_Shipping AND
+Review_Rating > 3.3: Weekly (5.0/2.0)
+
+Item_Purchased = Socks: Every_3_Months (2.0/1.0)
+
+Color = Maroon AND
+Location = Connecticut: Fortnightly (2.0/1.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Jewelry: Bi-Weekly (2.0/1.0)
+
+Location = Pennsylvania AND
+Color = Beige: Monthly (2.0/1.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Hat: Bi-Weekly (2.0/1.0)
+
+Location = Pennsylvania AND
+Item_Purchased = Pants: Monthly (2.0/1.0)
+
+Location = Pennsylvania AND
+Color = Blue: Every_3_Months (2.0/1.0)
+
+Location = Pennsylvania AND
+Season = Summer AND
+Age <= 40: Quarterly (4.0/1.0)
+
+Location = Pennsylvania AND
+Season = Summer: Annually (3.0)
+
+Location = Pennsylvania AND
+Color = Gold: Every_3_Months (2.0/1.0)
+
+Location = Pennsylvania AND
+Color = Gray: Fortnightly (2.0/1.0)
+
+Location = Pennsylvania AND
+Color = Magenta: Every_3_Months (2.0/1.0)
+
+Location = Pennsylvania AND
+Season = Spring: Every_3_Months (3.0)
+
+Location = Pennsylvania: Weekly (7.0/4.0)
+
+Location = Connecticut AND
+Color = Black: Quarterly (3.0/1.0)
+
+Location = Connecticut AND
+Item_Purchased = Jewelry: Annually (3.0/1.0)
+
+Location = California AND
+Shipping_Type = Express AND
+Previous_Purchases <= 36: Bi-Weekly (6.0/2.0)
+
+Location = California AND
+Shipping_Type = Free_Shipping AND
+Age > 46: Annually (5.0/1.0)
+
+Location = California AND
+Shipping_Type = Free_Shipping: Monthly (4.0/1.0)
+
+Location = California AND
+Shipping_Type = Express: Weekly (3.0)
+
+Location = California AND
+Shipping_Type = Standard AND
+Season = Spring: Fortnightly (3.0/1.0)
+
+Location = California AND
+Shipping_Type = Next_Day_Air: Every_3_Months (10.0/6.0)
+
+Location = California AND
+Shipping_Type = Standard: Weekly (6.0/2.0)
+
+Location = California AND
+Shipping_Type = 2-Day_Shipping: Bi-Weekly (2.0)
+
+Location = California: Quarterly (2.0)
+
+Item_Purchased = Sunglasses AND
+Color = Beige: Bi-Weekly (2.0/1.0)
+
+Location = Kentucky AND
+Color = Black: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Shorts AND
+Location = Idaho: Bi-Weekly (4.0/2.0)
+
+Location = Kentucky AND
+Color = Charcoal: Monthly (2.0)
+
+Location = Kentucky AND
+Item_Purchased = Blouse: Fortnightly (3.0/1.0)
+
+Location = Kentucky AND
+Color = Beige: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Blouse AND
+Color = Turquoise: Annually (4.0/1.0)
+
+Location = Kentucky AND
+Color = Blue: Bi-Weekly (3.0/2.0)
+
+Location = Kentucky AND
+Color = Cyan: Every_3_Months (3.0/2.0)
+
+Location = Kentucky AND
+Color = Gold: Bi-Weekly (3.0/2.0)
+
+Location = Kentucky AND
+Color = Maroon: Annually (3.0/2.0)
+
+Location = Kentucky AND
+Color = Yellow AND
+Gender = Female: Fortnightly (3.0)
+
+Location = Kentucky AND
+Color = Yellow: Annually (3.0/2.0)
+
+Location = Kentucky AND
+Color = Gray: Annually (2.0)
+
+Location = Kentucky AND
+Color = Olive: Every_3_Months (2.0/1.0)
+
+Location = Kentucky AND
+Color = Orange: Bi-Weekly (2.0/1.0)
+
+Location = Kentucky AND
+Color = Peach: Annually (2.0/1.0)
+
+Location = Kentucky AND
+Season = Winter AND
+Age <= 38: Bi-Weekly (3.0)
+
+Location = Kentucky AND
+Customer_ID > 3362 AND
+Age > 31: Bi-Weekly (3.0/1.0)
+
+Location = Kentucky AND
+Season = Spring: Annually (4.0/1.0)
+
+Location = Kentucky: Weekly (10.0/5.0)
+
+Item_Purchased = Shoes AND
+Color = Blue: Annually (3.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Color = Peach: Bi-Weekly (2.0)
+
+Item_Purchased = Sunglasses AND
+Color = Pink: Annually (2.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Location = Arkansas: Annually (2.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Location = Kansas: Monthly (2.0/1.0)
+
+Location = Oregon AND
+Color = Olive: Weekly (4.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Location = Missouri: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Season = Fall AND
+Size = S: Quarterly (3.0)
+
+Location = Idaho AND
+Color = Cyan: Quarterly (4.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Location = Oklahoma: Annually (3.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Location = Texas: Bi-Weekly (3.0/2.0)
+
+Location = Idaho AND
+Color = Blue: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Sunglasses AND
+Location = Vermont: Every_3_Months (3.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Season = Fall: Weekly (5.0/2.0)
+
+Item_Purchased = Sunglasses AND
+Color = Olive: Annually (3.0/2.0)
+
+Item_Purchased = Sunglasses: Bi-Weekly (12.0/8.0)
+
+Location = Kansas AND
+Color = White AND
+Size = L: Monthly (3.0/2.0)
+
+Location = Kansas AND
+Color = Gray: Bi-Weekly (2.0)
+
+Location = Kansas AND
+Color = Purple: Quarterly (2.0)
+
+Location = Kansas AND
+Season = Spring AND
+Gender = Male: Every_3_Months (4.0/1.0)
+
+Location = Oregon: Bi-Weekly (39.0/31.0)
+
+Item_Purchased = Jacket AND
+Location = Nevada: Every_3_Months (3.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Maroon: Bi-Weekly (6.0/3.0)
+
+Item_Purchased = Shirt AND
+Color = Purple: Annually (3.0/1.0)
+
+Item_Purchased = Shirt AND
+Location = Hawaii: Annually (3.0/1.0)
+
+Location = Kansas: Annually (9.0/6.0)
+
+Item_Purchased = Shirt AND
+Color = Turquoise: Monthly (3.0/1.0)
+
+Item_Purchased = Shorts AND
+Location = West_Virginia: Bi-Weekly (4.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Blue: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Location = Connecticut: Annually (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Teal AND
+Gender = Male: Annually (5.0/1.0)
+
+Item_Purchased = Shorts AND
+Color = Orange: Monthly (3.0/1.0)
+
+Location = Michigan AND
+Item_Purchased = Sandals AND
+Customer_ID <= 1525: Fortnightly (3.0/1.0)
+
+Location = Michigan AND
+Payment_Method = Cash: Fortnightly (3.0/1.0)
+
+Location = Michigan AND
+Size = L AND
+Purchase_Amount_(USD) <= 73: Quarterly (3.0/1.0)
+
+Location = Michigan AND
+Size = M: Every_3_Months (3.0/1.0)
+
+Location = Michigan: Monthly (4.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Sweater: Fortnightly (3.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Hoodie: Quarterly (4.0/2.0)
+
+Color = Pink AND
+Item_Purchased = Scarf: Annually (3.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Boots: Fortnightly (2.0)
+
+Color = Pink AND
+Location = Illinois: Fortnightly (2.0/1.0)
+
+Color = Pink AND
+Location = Iowa: Fortnightly (2.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Coat: Annually (2.0/1.0)
+
+Location = Nevada AND
+Item_Purchased = Belt AND
+Size = L: Annually (3.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Dress: Every_3_Months (2.0/1.0)
+
+Color = Pink AND
+Location = Maryland: Every_3_Months (2.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Skirt: Annually (3.0/2.0)
+
+Location = Hawaii AND
+Color = Black: Bi-Weekly (4.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Sneakers AND
+Gender = Male: Every_3_Months (3.0/1.0)
+
+Color = Pink AND
+Item_Purchased = T-shirt: Annually (3.0/1.0)
+
+Color = Pink AND
+Item_Purchased = Blouse AND
+Customer_ID <= 2163: Annually (2.0/1.0)
+
+Color = Pink: Quarterly (18.0/13.0)
+
+Location = Connecticut AND
+Item_Purchased = Blouse AND
+Customer_ID <= 2158: Every_3_Months (2.0)
+
+Item_Purchased = Blouse AND
+Color = Magenta: Bi-Weekly (3.0/1.0)
+
+Location = Louisiana AND
+Color = Indigo: Quarterly (3.0/1.0)
+
+Location = Wisconsin AND
+Color = Purple: Fortnightly (3.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Belt: Annually (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Location = Arkansas: Quarterly (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Location = Idaho: Fortnightly (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Location = Indiana: Monthly (2.0/1.0)
+
+Location = Nevada AND
+Item_Purchased = Hoodie: Monthly (3.0/1.0)
+
+Color = Turquoise AND
+Location = Arkansas: Monthly (3.0)
+
+Location = Arkansas AND
+Item_Purchased = Gloves AND
+Age > 36: Fortnightly (3.0/1.0)
+
+Location = Arkansas AND
+Item_Purchased = Sandals: Bi-Weekly (3.0/1.0)
+
+Location = Arkansas: Annually (31.0/24.0)
+
+Item_Purchased = Jacket AND
+Color = Maroon: Every_3_Months (3.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Gloves: Quarterly (3.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Blouse AND
+Purchase_Amount_(USD) <= 66: Annually (2.0)
+
+Location = Louisiana AND
+Color = White: Quarterly (3.0/1.0)
+
+Location = Missouri AND
+Color = Charcoal: Fortnightly (2.0/1.0)
+
+Item_Purchased = Skirt AND
+Location = Indiana AND
+Review_Rating <= 4: Bi-Weekly (3.0)
+
+Item_Purchased = Skirt AND
+Location = West_Virginia: Weekly (3.0/1.0)
+
+Location = Indiana AND
+Item_Purchased = Coat: Weekly (3.0/1.0)
+
+Item_Purchased = Skirt AND
+Color = Gray: Quarterly (4.0/1.0)
+
+Location = Missouri AND
+Color = Gray: Fortnightly (2.0/1.0)
+
+Location = Illinois AND
+Color = Brown AND
+Customer_ID <= 2647: Every_3_Months (2.0/1.0)
+
+Location = Missouri AND
+Color = Orange: Bi-Weekly (2.0/1.0)
+
+Location = Missouri AND
+Color = Peach: Weekly (2.0)
+
+Location = Missouri AND
+Item_Purchased = Jewelry: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Skirt AND
+Location = Maryland AND
+Gender = Male: Every_3_Months (4.0/1.0)
+
+Item_Purchased = Skirt AND
+Location = Connecticut AND
+Purchase_Amount_(USD) <= 58: Weekly (2.0)
+
+Location = Indiana AND
+Item_Purchased = Pants: Weekly (3.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Blouse: Every_3_Months (2.0)
+
+Color = Beige AND
+Location = Minnesota: Fortnightly (3.0/1.0)
+
+Item_Purchased = Blouse AND
+Color = Silver: Quarterly (3.0/1.0)
+
+Item_Purchased = Blouse AND
+Location = Maryland: Bi-Weekly (4.0/2.0)
+
+Color = Beige AND
+Item_Purchased = Dress: Fortnightly (2.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Handbag AND
+Review_Rating <= 3.9: Bi-Weekly (2.0)
+
+Color = Beige AND
+Item_Purchased = Coat AND
+Season = Fall: Quarterly (3.0/1.0)
+
+Color = Beige AND
+Item_Purchased = Sandals AND
+Size = L: Annually (3.0/1.0)
+
+Color = Beige: Monthly (25.0/17.0)
+
+Item_Purchased = Skirt AND
+Location = Connecticut: Annually (2.0/1.0)
+
+Item_Purchased = Skirt AND
+Location = Hawaii: Weekly (2.0)
+
+Item_Purchased = Skirt AND
+Color = Orange: Every_3_Months (5.0/2.0)
+
+Item_Purchased = Skirt AND
+Location = Minnesota: Monthly (6.0/3.0)
+
+Item_Purchased = Skirt AND
+Location = Idaho: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Skirt AND
+Location = Indiana: Fortnightly (2.0/1.0)
+
+Item_Purchased = Skirt AND
+Color = Black AND
+Age > 48: Monthly (3.0)
+
+Item_Purchased = Skirt AND
+Color = Maroon: Annually (3.0/2.0)
+
+Item_Purchased = Skirt AND
+Color = Peach: Annually (3.0/2.0)
+
+Item_Purchased = Skirt AND
+Color = Silver: Quarterly (3.0/1.0)
+
+Location = Massachusetts AND
+Color = Brown: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = Skirt AND
+Color = Black: Weekly (2.0)
+
+Location = Tennessee AND
+Gender = Female: Bi-Weekly (10.0/5.0)
+
+Location = Tennessee AND
+Item_Purchased = Gloves: Fortnightly (3.0/1.0)
+
+Location = Tennessee AND
+Item_Purchased = Belt: Monthly (2.0/1.0)
+
+Location = Tennessee AND
+Color = Olive: Fortnightly (3.0/1.0)
+
+Location = Tennessee AND
+Item_Purchased = Boots: Monthly (2.0/1.0)
+
+Location = Tennessee AND
+Previous_Purchases <= 25 AND
+Category = Clothing: Monthly (4.0/1.0)
+
+Location = Tennessee AND
+Item_Purchased = Hat AND
+Customer_ID <= 1899: Annually (2.0)
+
+Location = Tennessee: Quarterly (14.0/9.0)
+
+Color = Orange AND
+Location = Hawaii: Annually (2.0/1.0)
+
+Color = Maroon AND
+Location = Illinois: Every_3_Months (3.0/2.0)
+
+Color = Maroon AND
+Location = Vermont: Every_3_Months (3.0/2.0)
+
+Color = Maroon AND
+Shipping_Type = 2-Day_Shipping: Bi-Weekly (4.0/1.0)
+
+Color = Maroon: Quarterly (25.0/16.0)
+
+Item_Purchased = Skirt: Weekly (17.0/12.0)
+
+Location = Hawaii AND
+Color = Teal: Bi-Weekly (4.0/1.0)
+
+Location = Hawaii AND
+Item_Purchased = Handbag: Monthly (4.0/1.0)
+
+Location = Hawaii AND
+Item_Purchased = Jacket: Every_3_Months (3.0/1.0)
+
+Location = Hawaii AND
+Item_Purchased = Belt: Every_3_Months (2.0/1.0)
+
+Location = Hawaii AND
+Color = Purple: Quarterly (3.0/1.0)
+
+Location = Hawaii: Fortnightly (11.0/6.0)
+
+Location = Louisiana AND
+Color = Brown: Monthly (2.0/1.0)
+
+Location = Louisiana AND
+Color = Olive: Bi-Weekly (2.0)
+
+Location = Louisiana AND
+Item_Purchased = Belt AND
+Customer_ID <= 1105: Weekly (2.0)
+
+Location = Louisiana AND
+Item_Purchased = Belt: Bi-Weekly (2.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Jewelry: Annually (2.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Pants AND
+Customer_ID <= 758: Every_3_Months (2.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = T-shirt: Fortnightly (4.0/2.0)
+
+Location = Louisiana AND
+Item_Purchased = Pants: Weekly (2.0)
+
+Color = Orange AND
+Location = Idaho: Every_3_Months (2.0/1.0)
+
+Color = Orange AND
+Location = Illinois: Fortnightly (2.0/1.0)
+
+Color = Orange AND
+Location = Iowa: Quarterly (2.0/1.0)
+
+Color = Orange AND
+Location = Massachusetts: Annually (2.0)
+
+Location = Massachusetts AND
+Color = Olive AND
+Category = Accessories: Fortnightly (2.0/1.0)
+
+Location = Massachusetts AND
+Color = Olive: Every_3_Months (3.0/1.0)
+
+Location = Massachusetts AND
+Color = Red: Monthly (2.0)
+
+Location = Massachusetts AND
+Category = Accessories: Bi-Weekly (3.0/1.0)
+
+Color = Magenta AND
+Item_Purchased = Sneakers: Annually (3.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Sandals AND
+Customer_ID <= 3654: Every_3_Months (2.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Hoodie AND
+Size = L: Fortnightly (2.0/1.0)
+
+Location = Louisiana AND
+Item_Purchased = Hoodie AND
+Customer_ID <= 3061: Monthly (3.0/1.0)
+
+Color = Magenta AND
+Item_Purchased = Boots: Fortnightly (2.0/1.0)
+
+Location = Louisiana AND
+Season = Spring AND
+Review_Rating <= 4.2: Monthly (4.0/1.0)
+
+Location = Louisiana AND
+Season = Fall: Annually (3.0/1.0)
+
+Location = Louisiana AND
+Age <= 53: Weekly (5.0/1.0)
+
+Location = Louisiana: Bi-Weekly (3.0/1.0)
+
+Location = Nevada AND
+Item_Purchased = Pants: Weekly (3.0/1.0)
+
+Location = Nevada AND
+Item_Purchased = Shoes: Bi-Weekly (3.0/1.0)
+
+Location = Nevada AND
+Item_Purchased = Belt AND
+Customer_ID <= 2884: Annually (2.0/1.0)
+
+Location = Nevada: Monthly (26.0/19.0)
+
+Color = Orange AND
+Item_Purchased = Sandals: Monthly (3.0/1.0)
+
+Color = Orange AND
+Location = Minnesota: Annually (3.0/1.0)
+
+Item_Purchased = Boots AND
+Color = Yellow: Weekly (4.0/1.0)
+
+Location = Ohio AND
+Color = Indigo: Monthly (3.0/1.0)
+
+Location = Ohio AND
+Item_Purchased = Sandals: Bi-Weekly (4.0/2.0)
+
+Item_Purchased = Boots AND
+Payment_Method = Debit_Card AND
+Age > 42: Every_3_Months (5.0)
+
+Location = Ohio AND
+Color = White: Fortnightly (3.0/1.0)
+
+Color = Orange AND
+Location = Wisconsin: Weekly (3.0/1.0)
+
+Color = Orange AND
+Item_Purchased = Sweater: Weekly (3.0/1.0)
+
+Color = Orange AND
+Location = New_Mexico: Quarterly (3.0/1.0)
+
+Color = Orange AND
+Location = Indiana: Bi-Weekly (2.0/1.0)
+
+Color = Orange AND
+Location = Mississippi AND
+Purchase_Amount_(USD) <= 59: Monthly (2.0)
+
+Color = Orange AND
+Location = Mississippi: Every_3_Months (2.0/1.0)
+
+Color = Orange: Quarterly (22.0/16.0)
+
+Location = Oklahoma AND
+Item_Purchased = Belt: Bi-Weekly (2.0/1.0)
+
+Location = Oklahoma AND
+Item_Purchased = Coat: Annually (2.0/1.0)
+
+Location = Oklahoma AND
+Item_Purchased = Scarf: Quarterly (2.0/1.0)
+
+Location = Oklahoma AND
+Color = Brown: Monthly (3.0/1.0)
+
+Item_Purchased = T-shirt AND
+Location = Idaho AND
+Season = Spring: Annually (2.0)
+
+Location = Oklahoma AND
+Item_Purchased = Hoodie: Weekly (3.0/1.0)
+
+Item_Purchased = Blouse AND
+Location = Wisconsin: Fortnightly (4.0/2.0)
+
+Item_Purchased = Blouse AND
+Location = Mississippi AND
+Gender = Male: Annually (3.0/2.0)
+
+Location = Oklahoma AND
+Color = Charcoal AND
+Gender = Male: Every_3_Months (3.0/2.0)
+
+Location = Oklahoma: Weekly (25.0/18.0)
+
+Item_Purchased = Boots AND
+Color = Silver: Annually (3.0/2.0)
+
+Item_Purchased = Boots AND
+Color = Teal: Fortnightly (3.0/1.0)
+
+Item_Purchased = Boots AND
+Payment_Method = Bank_Transfer: Monthly (2.0/1.0)
+
+Item_Purchased = Boots AND
+Customer_ID <= 1329: Annually (3.0/1.0)
+
+Item_Purchased = T-shirt AND
+Location = Indiana: Annually (4.0/2.0)
+
+Item_Purchased = Boots: Every_3_Months (2.0/1.0)
+
+Color = Charcoal AND
+Item_Purchased = Hoodie: Fortnightly (3.0/1.0)
+
+Color = Charcoal AND
+Item_Purchased = Scarf: Annually (3.0/1.0)
+
+Item_Purchased = T-shirt AND
+Location = Idaho: Bi-Weekly (2.0/1.0)
+
+Item_Purchased = T-shirt AND
+Location = Maryland: Annually (2.0/1.0)
+
+Item_Purchased = T-shirt AND
+Location = Minnesota AND
+Customer_ID <= 2427: Bi-Weekly (2.0)
+
+Item_Purchased = T-shirt AND
+Location = Minnesota: Every_3_Months (2.0/1.0)
+
+Item_Purchased = T-shirt AND
+Location = New_Hampshire: Annually (2.0/1.0)
+
+Item_Purchased = Scarf AND
+Location = New_Hampshire: Annually (3.0/1.0)
+
+Location = Massachusetts AND
+Category = Clothing AND
+Purchase_Amount_(USD) <= 56: Bi-Weekly (2.0/1.0)
+
+Location = Massachusetts AND
+Category = Clothing: Weekly (2.0)
+
+Location = Massachusetts: Annually (3.0/2.0)
+
+Color = Charcoal AND
+Location = Vermont: Annually (3.0/2.0)
+
+Item_Purchased = Scarf AND
+Location = West_Virginia: Bi-Weekly (3.0)
+
+Item_Purchased = Scarf AND
+Location = Connecticut AND
+Age <= 46: Fortnightly (2.0)
+
+Location = New_Hampshire AND
+Color = Blue: Every_3_Months (3.0/1.0)
+
+Location = New_Hampshire AND
+Color = Charcoal: Every_3_Months (2.0/1.0)
+
+Location = New_Hampshire AND
+Color = Gold AND
+Customer_ID <= 2192: Quarterly (2.0)
+
+Item_Purchased = Scarf AND
+Size = S: Monthly (8.0/4.0)
+
+Item_Purchased = Scarf AND
+Size = L: Fortnightly (7.0/4.0)
+
+Item_Purchased = Scarf: Quarterly (15.0/9.0)
+
+Location = New_Hampshire AND
+Color = Cyan AND
+Size = L: Fortnightly (2.0)
+
+Color = Charcoal AND
+Item_Purchased = Blouse AND
+Customer_ID <= 2844: Annually (2.0/1.0)
+
+Color = Charcoal AND
+Item_Purchased = Pants: Bi-Weekly (3.0/2.0)
+
+Color = Charcoal AND
+Item_Purchased = Sandals: Annually (3.0/2.0)
+
+Color = Charcoal: Every_3_Months (21.0/15.0)
+
+Location = New_Hampshire AND
+Payment_Method = Venmo: Fortnightly (5.0/2.0)
+
+Location = New_Hampshire AND
+Payment_Method = Debit_Card: Quarterly (4.0/1.0)
+
+Location = West_Virginia AND
+Item_Purchased = Sandals: Monthly (3.0/1.0)
+
+Color = Cyan AND
+Item_Purchased = Jacket: Annually (3.0/1.0)
+
+Color = Cyan AND
+Item_Purchased = Pants: Monthly (3.0/1.0)
+
+Location = Indiana AND
+Payment_Method = Bank_Transfer AND
+Category = Accessories AND
+Age > 35: Every_3_Months (3.0)
+
+Location = Indiana AND
+Payment_Method = Bank_Transfer AND
+Customer_ID <= 2956: Fortnightly (4.0)
+
+Color = Indigo AND
+Location = Maryland: Bi-Weekly (3.0/1.0)
+
+Item_Purchased = Blouse AND
+Location = Connecticut: Annually (2.0/1.0)
+
+Item_Purchased = Blouse AND
+Location = Minnesota: Fortnightly (2.0/1.0)
+
+Item_Purchased = Blouse AND
+Location = New_Hampshire: Quarterly (2.0)
+
+Item_Purchased = Blouse AND
+Shipping_Type = Express AND
+Purchase_Amount_(USD) <= 62: Monthly (4.0)
+
+Item_Purchased = Blouse AND
+Purchase_Amount_(USD) <= 86 AND
+Purchase_Amount_(USD) <= 69: Annually (2.0)
+
+Item_Purchased = Blouse AND
+Previous_Purchases <= 30: Weekly (3.0/1.0)
+
+Item_Purchased = Blouse AND
+Review_Rating <= 4.1: Quarterly (2.0)
+
+Item_Purchased = Shirt AND
+Color = Silver AND
+Purchase_Amount_(USD) > 45: Monthly (3.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Brown: Annually (3.0/2.0)
+
+Item_Purchased = Shirt AND
+Season = Spring: Weekly (5.0/1.0)
+
+Item_Purchased = Jacket AND
+Color = Blue: Quarterly (3.0/1.0)
+
+Item_Purchased = Blouse: Bi-Weekly (2.0)
+
+Location = Washington AND
+Color = Gold: Annually (3.0/2.0)
+
+Location = Washington AND
+Color = Teal: Annually (3.0/1.0)
+
+Location = Washington AND
+Color = Turquoise: Every_3_Months (3.0/1.0)
+
+Color = Cyan AND
+Item_Purchased = Belt: Monthly (2.0/1.0)
+
+Location = Connecticut AND
+Color = Gold AND
+Customer_ID <= 2131: Bi-Weekly (2.0/1.0)
+
+Payment_Method = Venmo AND
+Location = Ohio: Bi-Weekly (4.0)
+
+Location = Ohio AND
+Item_Purchased = Gloves: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Olive: Fortnightly (3.0/2.0)
+
+Item_Purchased = Shirt AND
+Color = Indigo: Annually (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Magenta: Annually (2.0)
+
+Item_Purchased = Shirt AND
+Color = Peach: Quarterly (2.0/1.0)
+
+Item_Purchased = Shirt AND
+Color = Silver: Quarterly (2.0)
+
+Item_Purchased = Shirt: Bi-Weekly (6.0/3.0)
+
+Color = Cyan AND
+Item_Purchased = Coat AND
+Customer_ID <= 1784: Monthly (2.0)
+
+Item_Purchased = Jacket AND
+Color = Gray: Bi-Weekly (3.0/1.0)
+
+Item_Purchased = Jacket AND
+Location = Connecticut: Every_3_Months (3.0/1.0)
+
+Color = Magenta AND
+Shipping_Type = 2-Day_Shipping: Weekly (4.0)
+
+Color = Magenta AND
+Item_Purchased = Coat: Every_3_Months (2.0/1.0)
+
+Color = Magenta AND
+Item_Purchased = Hat AND
+Customer_ID <= 2411: Every_3_Months (2.0/1.0)
+
+Color = Magenta AND
+Item_Purchased = Gloves: Bi-Weekly (3.0/2.0)
+
+Color = Magenta AND
+Item_Purchased = Hat: Annually (2.0)
+
+Color = Magenta AND
+Payment_Method = Venmo: Quarterly (4.0/1.0)
+
+Color = Magenta AND
+Customer_ID > 2173: Every_3_Months (4.0)
+
+Color = Silver AND
+Item_Purchased = Hat: Fortnightly (3.0/1.0)
+
+Color = Silver AND
+Item_Purchased = Jewelry: Weekly (3.0/1.0)
+
+Color = Magenta: Fortnightly (2.0/1.0)
+
+Location = Ohio AND
+Item_Purchased = Jewelry AND
+Customer_ID <= 1248: Monthly (2.0)
+
+Location = Ohio: Fortnightly (12.0/8.0)
+
+Color = Silver AND
+Item_Purchased = Sneakers: Annually (3.0/1.0)
+
+Item_Purchased = T-shirt AND
+Shipping_Type = Free_Shipping AND
+Previous_Purchases > 4 AND
+Age > 23: Fortnightly (3.0/1.0)
+
+Item_Purchased = T-shirt AND
+Shipping_Type = Express: Fortnightly (2.0/1.0)
+
+Item_Purchased = T-shirt AND
+Shipping_Type = Free_Shipping AND
+Age <= 29: Every_3_Months (2.0)
+
+Item_Purchased = T-shirt AND
+Shipping_Type = Free_Shipping: Quarterly (2.0)
+
+Location = Washington AND
+Color = Yellow: Every_3_Months (3.0/1.0)
+
+Color = Cyan AND
+Item_Purchased = Sweater AND
+Previous_Purchases > 20: Monthly (5.0/2.0)
+
+Location = Connecticut AND
+Color = Peach: Bi-Weekly (3.0/2.0)
+
+Location = Connecticut AND
+Color = Gold: Quarterly (2.0)
+
+Item_Purchased = T-shirt AND
+Shipping_Type = Next_Day_Air: Every_3_Months (2.0)
+
+Item_Purchased = T-shirt AND
+Shipping_Type = Standard: Annually (2.0)
+
+Location = Connecticut AND
+Color = Indigo: Annually (2.0/1.0)
+
+Location = Connecticut AND
+Color = White: Annually (2.0/1.0)
+
+Location = Connecticut AND
+Size = L AND
+Purchase_Amount_(USD) <= 35: Monthly (2.0)
+
+Location = Connecticut AND
+Size = L: Every_3_Months (2.0)
+
+Location = Connecticut AND
+Gender = Female: Bi-Weekly (3.0/2.0)
+
+Location = Missouri AND
+Color = Brown: Every_3_Months (5.0/2.0)
+
+Location = Connecticut: Quarterly (2.0)
+
+Item_Purchased = T-shirt AND
+Customer_ID <= 1943: Fortnightly (2.0/1.0)
+
+Item_Purchased = Sweater: Bi-Weekly (26.0/19.0)
+
+Location = Missouri AND
+Size = M: Fortnightly (6.0/2.0)
+
+Location = Missouri AND
+Shipping_Type = Express: Annually (3.0/2.0)
+
+Location = Missouri AND
+Shipping_Type = Standard: Every_3_Months (3.0/2.0)
+
+Location = Wyoming AND
+Color = Black: Weekly (3.0/1.0)
+
+Location = Washington AND
+Size = M AND
+Season = Summer: Bi-Weekly (4.0/1.0)
+
+Location = Wisconsin AND
+Purchase_Amount_(USD) <= 64 AND
+Gender = Male AND
+Purchase_Amount_(USD) <= 37: Annually (4.0/1.0)
+
+Location = Maryland AND
+Item_Purchased = Gloves: Monthly (3.0)
+
+Location = Wisconsin AND
+Item_Purchased = Hat: Fortnightly (3.0/1.0)
+
+Location = Wisconsin AND
+Color = Teal: Monthly (3.0/1.0)
+
+Location = Wisconsin: Every_3_Months (8.0/5.0)
+
+Item_Purchased = Shorts: Bi-Weekly (28.0/20.0)
+
+Color = White: Every_3_Months (18.0/11.0)
+
+Location = West_Virginia: Bi-Weekly (22.0/16.0)
+
+Color = Teal: Weekly (20.0/14.0)
+
+Color = Blue AND
+Category = Accessories AND
+Location = Mississippi: Every_3_Months (3.0/1.0)
+
+Color = Blue AND
+Category = Accessories: Quarterly (9.0/5.0)
+
+Color = Blue AND
+Previous_Purchases > 36: Monthly (3.0/1.0)
+
+Color = Gold: Weekly (18.0/13.0)
+
+Location = Virginia: Every_3_Months (16.0/12.0)
+
+Item_Purchased = Sandals AND
+Color = Brown: Weekly (3.0/1.0)
+
+Item_Purchased = Sandals AND
+Color = Purple: Annually (3.0/2.0)
+
+Item_Purchased = Sandals AND
+Color = Blue: Weekly (2.0)
+
+Item_Purchased = Sandals AND
+Location = Iowa: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Sandals AND
+Location = Maryland: Annually (3.0/1.0)
+
+Location = Maryland AND
+Season = Summer AND
+Customer_ID <= 2850: Bi-Weekly (2.0)
+
+Location = Maryland AND
+Shipping_Type = 2-Day_Shipping: Weekly (5.0/2.0)
+
+Location = Maryland: Fortnightly (6.0/2.0)
+
+Color = Silver: Bi-Weekly (13.0/8.0)
+
+Color = Brown AND
+Location = New_Mexico AND
+Subscription_Status = No: Fortnightly (4.0/1.0)
+
+Color = Brown AND
+Location = Illinois: Annually (2.0)
+
+Payment_Method = Bank_Transfer AND
+Location = Idaho: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Sandals AND
+Age <= 37: Annually (4.0/2.0)
+
+Item_Purchased = Coat: Weekly (16.0/11.0)
+
+Payment_Method = Bank_Transfer AND
+Item_Purchased = Pants AND
+Purchase_Amount_(USD) <= 75: Quarterly (3.0)
+
+Payment_Method = Bank_Transfer AND
+Shipping_Type = Free_Shipping: Weekly (3.0/1.0)
+
+Item_Purchased = Belt AND
+Location = Iowa: Quarterly (4.0/2.0)
+
+Item_Purchased = Belt AND
+Shipping_Type = Store_Pickup: Bi-Weekly (3.0/2.0)
+
+Item_Purchased = Sandals: Every_3_Months (3.0/1.0)
+
+Payment_Method = Cash AND
+Location = Iowa: Bi-Weekly (2.0/1.0)
+
+Payment_Method = Cash AND
+Item_Purchased = Handbag: Bi-Weekly (3.0/1.0)
+
+Subscription_Status = Yes AND
+Location = Wyoming: Annually (4.0/1.0)
+
+Location = Wyoming AND
+Color = Indigo: Weekly (2.0)
+
+Location = Wyoming AND
+Previous_Purchases > 17: Monthly (3.0/1.0)
+
+Location = New_Hampshire AND
+Customer_ID <= 1690: Quarterly (2.0/1.0)
+
+Location = Illinois: Quarterly (7.0/4.0)
+
+Payment_Method = Cash: Monthly (21.0/13.0)
+
+Location = Indiana AND
+Customer_ID <= 1543: Annually (2.0/1.0)
+
+Location = Indiana: Fortnightly (2.0/1.0)
+
+Location = Minnesota AND
+Shipping_Type = 2-Day_Shipping: Fortnightly (2.0/1.0)
+
+Location = Minnesota AND
+Shipping_Type = Express: Weekly (2.0)
+
+Location = Minnesota AND
+Shipping_Type = Next_Day_Air: Weekly (2.0)
+
+Payment_Method = Bank_Transfer AND
+Season = Winter AND
+Customer_ID <= 1817: Every_3_Months (2.0)
+
+Location = Minnesota AND
+Previous_Purchases <= 29: Quarterly (2.0)
+
+Location = New_Mexico AND
+Size = M: Annually (10.0/5.0)
+
+Payment_Method = Bank_Transfer AND
+Shipping_Type = Express: Quarterly (2.0/1.0)
+
+Payment_Method = Bank_Transfer AND
+Customer_ID <= 1364: Fortnightly (2.0/1.0)
+
+Payment_Method = Venmo AND
+Item_Purchased = Dress: Annually (3.0/1.0)
+
+Payment_Method = Venmo AND
+Color = Yellow AND
+Review_Rating > 3.6: Every_3_Months (3.0/1.0)
+
+Payment_Method = Venmo AND
+Category = Accessories AND
+Previous_Purchases > 17: Monthly (8.0/3.0)
+
+Payment_Method = Venmo AND
+Subscription_Status = No: Fortnightly (7.0/2.0)
+
+Payment_Method = Debit_Card AND
+Item_Purchased = Jewelry: Quarterly (4.0/1.0)
+
+Location = New_Mexico: Bi-Weekly (3.0/2.0)
+
+Color = Black AND
+Customer_ID > 641: Annually (3.0)
+
+Color = Olive AND
+Season = Spring: Annually (4.0/1.0)
+
+Location = Washington AND
+Review_Rating > 4: Every_3_Months (3.0/1.0)
+
+Location = Mississippi AND
+Gender = Male: Every_3_Months (3.0/1.0)
+
+Location = Iowa AND
+Customer_ID <= 2903: Monthly (2.0/1.0)
+
+Location = Texas: Every_3_Months (11.0/7.0)
+
+Item_Purchased = Belt: Every_3_Months (2.0/1.0)
+
+Item_Purchased = Gloves: Fortnightly (2.0)
+
+Color = Brown: Annually (5.0/2.0)
+
+Item_Purchased = Shoes: Quarterly (3.0/1.0)
+
+Location = Rhode_Island AND
+Subscription_Status = No: Every_3_Months (3.0/1.0)
+
+Location = Vermont AND
+Category = Clothing: Bi-Weekly (4.0/1.0)
+
+Location = Vermont AND
+Review_Rating <= 4: Annually (4.0/1.0)
+
+Location = Idaho AND
+Shipping_Type = 2-Day_Shipping: Annually (3.0/1.0)
+
+Previous_Purchases > 34 AND
+Gender = Male: Every_3_Months (3.0/1.0)
+
+Location = Idaho AND
+Previous_Purchases <= 17: Bi-Weekly (2.0)
+
+Location = Idaho: Weekly (2.0)
+
+Shipping_Type = Store_Pickup: Annually (3.0/1.0)
+
+Location = Mississippi: Monthly (2.0/1.0)
+
+Shipping_Type = 2-Day_Shipping: Bi-Weekly (2.0)
+
+: Fortnightly (4.0/1.0)
+
+Number of Rules  : 	1110
+
+
+Time taken to build model: 1.38 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.11 seconds
+
+=== Summary ===
+
+Correctly Classified Instances        2226               57.0769 %
+Incorrectly Classified Instances      1674               42.9231 %
+Kappa statistic                          0.4989
+Mean absolute error                      0.1429
+Root mean squared error                  0.2673
+Relative absolute error                 58.3499 %
+Root relative squared error             76.3871 %
+Total Number of Instances             3900     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.710    0.108    0.530      0.710    0.607      0.536    0.926     0.650     Annually
+                 0.642    0.087    0.546      0.642    0.590      0.519    0.931     0.671     Bi-Weekly
+                 0.628    0.084    0.569      0.628    0.597      0.523    0.926     0.662     Every_3_Months
+                 0.554    0.061    0.594      0.554    0.573      0.507    0.931     0.667     Fortnightly
+                 0.528    0.065    0.573      0.528    0.549      0.479    0.927     0.653     Monthly
+                 0.490    0.049    0.627      0.490    0.550      0.490    0.927     0.669     Quarterly
+                 0.434    0.047    0.598      0.434    0.503      0.445    0.927     0.651     Weekly
+Weighted Avg.    0.571    0.072    0.577      0.571    0.568      0.500    0.928     0.660     
+
+=== Confusion Matrix ===
+
+   a   b   c   d   e   f   g   <-- classified as
+ 406  28  18  30  32  29  29 |   a = Annually
+  64 351  37  25  31  16  23 |   b = Bi-Weekly
+  70  46 367  23  31  26  21 |   c = Every_3_Months
+  54  54  47 300  32  24  31 |   d = Fortnightly
+  52  54  64  36 292  27  28 |   e = Monthly
+  66  49  57  38  52 276  25 |   f = Quarterly
+  54  61  55  53  40  42 234 |   g = Weekly
+
+=== Run information ===
+
+Scheme:       weka.classifiers.trees.J48 -R -N 3 -Q 1 -M 2
+Relation:     shopping_trends
+Instances:    3900
+Attributes:   18
+              Customer_ID
+              Age
+              Gender
+              Item_Purchased
+              Category
+              Purchase_Amount_(USD)
+              Location
+              Size
+              Color
+              Season
+              Review_Rating
+              Subscription_Status
+              Shipping_Type
+              Discount_Applied
+              Promo_Code_Used
+              Previous_Purchases
+              Payment_Method
+              Frequency_of_Purchases
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+------------------
+
+Location = Alabama: Every_3_Months (68.0/54.0)
+Location = Alaska: Fortnightly (46.0/33.0)
+Location = Arizona: Bi-Weekly (45.0/35.0)
+Location = Arkansas
+|   Item_Purchased = Backpack: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Belt: Bi-Weekly (3.0/1.0)
+|   Item_Purchased = Blouse: Weekly (3.0/1.0)
+|   Item_Purchased = Boots: Every_3_Months (1.0)
+|   Item_Purchased = Coat: Fortnightly (3.0/1.0)
+|   Item_Purchased = Dress: Every_3_Months (3.0/2.0)
+|   Item_Purchased = Gloves: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Handbag: Bi-Weekly (0.0)
+|   Item_Purchased = Hat: Fortnightly (1.0)
+|   Item_Purchased = Hoodie: Monthly (3.0/1.0)
+|   Item_Purchased = Jacket: Annually (1.0)
+|   Item_Purchased = Jeans: Every_3_Months (2.0)
+|   Item_Purchased = Jewelry: Annually (5.0/3.0)
+|   Item_Purchased = Pants: Quarterly (4.0/1.0)
+|   Item_Purchased = Sandals: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Scarf: Fortnightly (1.0)
+|   Item_Purchased = Shirt: Annually (3.0/2.0)
+|   Item_Purchased = Shoes: Annually (4.0/3.0)
+|   Item_Purchased = Shorts: Quarterly (3.0/1.0)
+|   Item_Purchased = Skirt: Annually (2.0/1.0)
+|   Item_Purchased = Sneakers: Bi-Weekly (0.0)
+|   Item_Purchased = Socks: Weekly (1.0)
+|   Item_Purchased = Sunglasses: Annually (1.0)
+|   Item_Purchased = Sweater: Annually (3.0/2.0)
+|   Item_Purchased = T-shirt: Bi-Weekly (2.0/1.0)
+Location = California: Monthly (64.0/49.0)
+Location = Colorado
+|   Item_Purchased = Backpack
+|   |   Customer_ID <= 2522: Annually (2.0/1.0)
+|   |   Customer_ID > 2522: Every_3_Months (2.0)
+|   Item_Purchased = Belt: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Blouse: Every_3_Months (1.0)
+|   Item_Purchased = Boots: Every_3_Months (0.0)
+|   Item_Purchased = Coat: Weekly (1.0)
+|   Item_Purchased = Dress: Annually (2.0/1.0)
+|   Item_Purchased = Gloves: Quarterly (2.0/1.0)
+|   Item_Purchased = Handbag: Every_3_Months (2.0)
+|   Item_Purchased = Hat: Every_3_Months (3.0/2.0)
+|   Item_Purchased = Hoodie: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Jacket: Quarterly (3.0/1.0)
+|   Item_Purchased = Jeans: Every_3_Months (0.0)
+|   Item_Purchased = Jewelry: Fortnightly (2.0)
+|   Item_Purchased = Pants: Annually (3.0/2.0)
+|   Item_Purchased = Sandals: Fortnightly (1.0)
+|   Item_Purchased = Scarf: Monthly (1.0)
+|   Item_Purchased = Shirt: Annually (3.0/2.0)
+|   Item_Purchased = Shoes: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Shorts: Monthly (1.0)
+|   Item_Purchased = Skirt: Fortnightly (4.0/1.0)
+|   Item_Purchased = Sneakers: Fortnightly (3.0/2.0)
+|   Item_Purchased = Socks: Every_3_Months (0.0)
+|   Item_Purchased = Sunglasses: Monthly (1.0)
+|   Item_Purchased = Sweater: Bi-Weekly (1.0)
+|   Item_Purchased = T-shirt: Monthly (2.0/1.0)
+Location = Connecticut: Annually (47.0/39.0)
+Location = Delaware: Quarterly (49.0/38.0)
+Location = Florida: Annually (37.0/30.0)
+Location = Georgia
+|   Color = Beige: Quarterly (0.0)
+|   Color = Black: Fortnightly (2.0)
+|   Color = Blue: Bi-Weekly (1.0)
+|   Color = Brown: Annually (2.0)
+|   Color = Charcoal: Every_3_Months (2.0/1.0)
+|   Color = Cyan: Annually (3.0/2.0)
+|   Color = Gold: Every_3_Months (2.0/1.0)
+|   Color = Gray: Every_3_Months (3.0/2.0)
+|   Color = Green: Bi-Weekly (3.0/2.0)
+|   Color = Indigo: Quarterly (0.0)
+|   Color = Lavender: Every_3_Months (2.0/1.0)
+|   Color = Magenta: Quarterly (0.0)
+|   Color = Maroon: Annually (2.0/1.0)
+|   Color = Olive
+|   |   Discount_Applied = No: Quarterly (4.0/1.0)
+|   |   Discount_Applied = Yes: Every_3_Months (4.0/2.0)
+|   Color = Orange: Weekly (2.0)
+|   Color = Peach: Bi-Weekly (4.0/3.0)
+|   Color = Pink: Quarterly (1.0)
+|   Color = Purple: Annually (4.0/3.0)
+|   Color = Red: Quarterly (2.0)
+|   Color = Silver: Every_3_Months (2.0/1.0)
+|   Color = Teal: Weekly (1.0)
+|   Color = Turquoise: Quarterly (0.0)
+|   Color = Violet: Weekly (1.0)
+|   Color = White: Annually (4.0/3.0)
+|   Color = Yellow: Annually (1.0)
+Location = Hawaii
+|   Item_Purchased = Backpack: Fortnightly (1.0)
+|   Item_Purchased = Belt: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Blouse: Bi-Weekly (3.0/1.0)
+|   Item_Purchased = Boots: Quarterly (2.0)
+|   Item_Purchased = Coat: Every_3_Months (1.0)
+|   Item_Purchased = Dress: Weekly (1.0)
+|   Item_Purchased = Gloves: Weekly (1.0)
+|   Item_Purchased = Handbag: Monthly (5.0/2.0)
+|   Item_Purchased = Hat: Weekly (4.0/2.0)
+|   Item_Purchased = Hoodie: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Jacket: Every_3_Months (3.0)
+|   Item_Purchased = Jeans: Quarterly (1.0)
+|   Item_Purchased = Jewelry: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Pants: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Sandals: Weekly (1.0)
+|   Item_Purchased = Scarf: Bi-Weekly (0.0)
+|   Item_Purchased = Shirt: Annually (2.0)
+|   Item_Purchased = Shoes: Annually (1.0)
+|   Item_Purchased = Shorts: Fortnightly (1.0)
+|   Item_Purchased = Skirt: Weekly (3.0/1.0)
+|   Item_Purchased = Sneakers: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Socks: Weekly (1.0)
+|   Item_Purchased = Sunglasses: Annually (1.0)
+|   Item_Purchased = Sweater: Annually (3.0/2.0)
+|   Item_Purchased = T-shirt: Bi-Weekly (1.0)
+Location = Idaho: Every_3_Months (58.0/44.0)
+Location = Illinois: Bi-Weekly (56.0/44.0)
+Location = Indiana
+|   Item_Purchased = Backpack: Annually (1.0)
+|   Item_Purchased = Belt
+|   |   Review_Rating <= 4.8: Bi-Weekly (2.0/1.0)
+|   |   Review_Rating > 4.8: Every_3_Months (2.0)
+|   Item_Purchased = Blouse: Every_3_Months (3.0/1.0)
+|   Item_Purchased = Boots: Fortnightly (2.0/1.0)
+|   Item_Purchased = Coat: Weekly (1.0)
+|   Item_Purchased = Dress: Annually (0.0)
+|   Item_Purchased = Gloves: Annually (1.0)
+|   Item_Purchased = Handbag: Fortnightly (1.0)
+|   Item_Purchased = Hat: Every_3_Months (1.0)
+|   Item_Purchased = Hoodie: Annually (0.0)
+|   Item_Purchased = Jacket: Annually (4.0/2.0)
+|   Item_Purchased = Jeans: Annually (4.0/2.0)
+|   Item_Purchased = Jewelry: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Pants: Fortnightly (1.0)
+|   Item_Purchased = Sandals: Weekly (3.0/1.0)
+|   Item_Purchased = Scarf: Quarterly (2.0)
+|   Item_Purchased = Shirt: Annually (3.0/2.0)
+|   Item_Purchased = Shoes: Annually (2.0/1.0)
+|   Item_Purchased = Shorts: Annually (0.0)
+|   Item_Purchased = Skirt: Bi-Weekly (3.0)
+|   Item_Purchased = Sneakers: Annually (1.0)
+|   Item_Purchased = Socks: Annually (3.0/1.0)
+|   Item_Purchased = Sunglasses: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Sweater: Fortnightly (4.0/2.0)
+|   Item_Purchased = T-shirt: Annually (3.0/1.0)
+Location = Iowa: Quarterly (51.0/38.0)
+Location = Kansas
+|   Color = Beige: Bi-Weekly (3.0/1.0)
+|   Color = Black: Every_3_Months (2.0/1.0)
+|   Color = Blue: Bi-Weekly (0.0)
+|   Color = Brown: Monthly (1.0)
+|   Color = Charcoal: Bi-Weekly (0.0)
+|   Color = Cyan: Bi-Weekly (0.0)
+|   Color = Gold: Every_3_Months (1.0)
+|   Color = Gray: Bi-Weekly (3.0/2.0)
+|   Color = Green: Monthly (1.0)
+|   Color = Indigo: Bi-Weekly (1.0)
+|   Color = Lavender: Annually (1.0)
+|   Color = Magenta: Quarterly (3.0/1.0)
+|   Color = Maroon: Annually (2.0/1.0)
+|   Color = Olive: Bi-Weekly (2.0/1.0)
+|   Color = Orange: Bi-Weekly (0.0)
+|   Color = Peach: Weekly (1.0)
+|   Color = Pink: Bi-Weekly (0.0)
+|   Color = Purple: Quarterly (2.0)
+|   Color = Red: Weekly (2.0)
+|   Color = Silver: Annually (2.0/1.0)
+|   Color = Teal: Bi-Weekly (2.0/1.0)
+|   Color = Turquoise: Monthly (1.0)
+|   Color = Violet: Bi-Weekly (5.0/3.0)
+|   Color = White: Bi-Weekly (5.0/4.0)
+|   Color = Yellow: Bi-Weekly (0.0)
+Location = Kentucky
+|   Item_Purchased = Backpack: Bi-Weekly (1.0)
+|   Item_Purchased = Belt: Annually (1.0)
+|   Item_Purchased = Blouse: Fortnightly (3.0/1.0)
+|   Item_Purchased = Boots: Quarterly (1.0)
+|   Item_Purchased = Coat: Every_3_Months (5.0/3.0)
+|   Item_Purchased = Dress: Annually (2.0)
+|   Item_Purchased = Gloves: Quarterly (2.0/1.0)
+|   Item_Purchased = Handbag: Monthly (3.0/1.0)
+|   Item_Purchased = Hat: Monthly (2.0/1.0)
+|   Item_Purchased = Hoodie: Annually (0.0)
+|   Item_Purchased = Jacket: Fortnightly (3.0/2.0)
+|   Item_Purchased = Jeans: Annually (2.0/1.0)
+|   Item_Purchased = Jewelry: Bi-Weekly (5.0/2.0)
+|   Item_Purchased = Pants: Fortnightly (3.0/2.0)
+|   Item_Purchased = Sandals: Bi-Weekly (1.0)
+|   Item_Purchased = Scarf: Annually (1.0)
+|   Item_Purchased = Shirt: Bi-Weekly (3.0/1.0)
+|   Item_Purchased = Shoes: Fortnightly (1.0)
+|   Item_Purchased = Shorts: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Skirt: Annually (1.0)
+|   Item_Purchased = Sneakers: Annually (0.0)
+|   Item_Purchased = Socks: Quarterly (1.0)
+|   Item_Purchased = Sunglasses: Quarterly (1.0)
+|   Item_Purchased = Sweater: Weekly (6.0/4.0)
+|   Item_Purchased = T-shirt: Annually (0.0)
+Location = Louisiana: Weekly (56.0/42.0)
+Location = Maine: Every_3_Months (51.0/40.0)
+Location = Maryland
+|   Item_Purchased = Backpack: Bi-Weekly (0.0)
+|   Item_Purchased = Belt: Quarterly (4.0/2.0)
+|   Item_Purchased = Blouse: Bi-Weekly (4.0/2.0)
+|   Item_Purchased = Boots: Every_3_Months (3.0/2.0)
+|   Item_Purchased = Coat: Monthly (1.0)
+|   Item_Purchased = Dress: Annually (3.0/2.0)
+|   Item_Purchased = Gloves: Monthly (4.0/1.0)
+|   Item_Purchased = Handbag: Weekly (1.0)
+|   Item_Purchased = Hat: Fortnightly (1.0)
+|   Item_Purchased = Hoodie: Fortnightly (1.0)
+|   Item_Purchased = Jacket: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Jeans: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Jewelry: Bi-Weekly (3.0/1.0)
+|   Item_Purchased = Pants: Bi-Weekly (0.0)
+|   Item_Purchased = Sandals: Annually (4.0/3.0)
+|   Item_Purchased = Scarf: Quarterly (3.0/1.0)
+|   Item_Purchased = Shirt: Bi-Weekly (1.0)
+|   Item_Purchased = Shoes: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Shorts: Monthly (1.0)
+|   Item_Purchased = Skirt: Every_3_Months (5.0/3.0)
+|   Item_Purchased = Sneakers: Annually (4.0/3.0)
+|   Item_Purchased = Socks: Annually (4.0/3.0)
+|   Item_Purchased = Sunglasses: Bi-Weekly (4.0/2.0)
+|   Item_Purchased = Sweater: Annually (1.0)
+|   Item_Purchased = T-shirt: Every_3_Months (3.0)
+Location = Massachusetts
+|   Color = Beige: Weekly (5.0/3.0)
+|   Color = Black: Fortnightly (2.0/1.0)
+|   Color = Blue: Weekly (1.0)
+|   Color = Brown: Bi-Weekly (1.0)
+|   Color = Charcoal: Bi-Weekly (0.0)
+|   Color = Cyan: Weekly (1.0)
+|   Color = Gold: Annually (1.0)
+|   Color = Gray: Every_3_Months (1.0)
+|   Color = Green: Bi-Weekly (5.0/3.0)
+|   Color = Indigo: Fortnightly (2.0/1.0)
+|   Color = Lavender: Bi-Weekly (0.0)
+|   Color = Magenta: Quarterly (3.0/1.0)
+|   Color = Maroon: Bi-Weekly (0.0)
+|   Color = Olive: Every_3_Months (2.0)
+|   Color = Orange: Annually (1.0)
+|   Color = Peach: Every_3_Months (2.0/1.0)
+|   Color = Pink: Bi-Weekly (1.0)
+|   Color = Purple: Bi-Weekly (3.0/2.0)
+|   Color = Red: Monthly (1.0)
+|   Color = Silver: Bi-Weekly (2.0)
+|   Color = Teal: Monthly (2.0/1.0)
+|   Color = Turquoise: Quarterly (1.0)
+|   Color = Violet: Bi-Weekly (2.0/1.0)
+|   Color = White: Monthly (3.0/1.0)
+|   Color = Yellow: Annually (3.0/2.0)
+Location = Michigan
+|   Item_Purchased = Backpack: Bi-Weekly (2.0)
+|   Item_Purchased = Belt: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Blouse: Annually (3.0/1.0)
+|   Item_Purchased = Boots: Annually (2.0/1.0)
+|   Item_Purchased = Coat: Annually (0.0)
+|   Item_Purchased = Dress: Annually (2.0/1.0)
+|   Item_Purchased = Gloves: Annually (0.0)
+|   Item_Purchased = Handbag: Weekly (1.0)
+|   Item_Purchased = Hat: Bi-Weekly (1.0)
+|   Item_Purchased = Hoodie: Weekly (1.0)
+|   Item_Purchased = Jacket: Quarterly (3.0/1.0)
+|   Item_Purchased = Jeans: Annually (2.0/1.0)
+|   Item_Purchased = Jewelry: Fortnightly (1.0)
+|   Item_Purchased = Pants: Every_3_Months (3.0/1.0)
+|   Item_Purchased = Sandals: Every_3_Months (8.0/5.0)
+|   Item_Purchased = Scarf: Monthly (1.0)
+|   Item_Purchased = Shirt: Bi-Weekly (4.0/2.0)
+|   Item_Purchased = Shoes: Annually (0.0)
+|   Item_Purchased = Shorts: Annually (0.0)
+|   Item_Purchased = Skirt: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Sneakers: Monthly (2.0/1.0)
+|   Item_Purchased = Socks: Annually (0.0)
+|   Item_Purchased = Sunglasses: Fortnightly (5.0/3.0)
+|   Item_Purchased = Sweater: Annually (2.0/1.0)
+|   Item_Purchased = T-shirt: Annually (2.0/1.0)
+Location = Minnesota: Fortnightly (64.0/51.0)
+Location = Mississippi: Fortnightly (60.0/49.0)
+Location = Missouri: Quarterly (54.0/36.0)
+Location = Montana
+|   Color = Beige: Fortnightly (0.0)
+|   Color = Black: Weekly (2.0)
+|   Color = Blue: Fortnightly (1.0)
+|   Color = Brown: Annually (3.0/2.0)
+|   Color = Charcoal: Fortnightly (3.0/2.0)
+|   Color = Cyan: Every_3_Months (2.0/1.0)
+|   Color = Gold: Every_3_Months (1.0)
+|   Color = Gray: Quarterly (7.0/5.0)
+|   Color = Green: Monthly (2.0)
+|   Color = Indigo: Fortnightly (3.0)
+|   Color = Lavender: Every_3_Months (1.0)
+|   Color = Magenta: Bi-Weekly (4.0/1.0)
+|   Color = Maroon: Annually (3.0/2.0)
+|   Color = Olive: Annually (3.0/2.0)
+|   Color = Orange: Fortnightly (3.0/1.0)
+|   Color = Peach: Quarterly (1.0)
+|   Color = Pink: Annually (3.0/2.0)
+|   Color = Purple: Bi-Weekly (1.0)
+|   Color = Red: Every_3_Months (2.0/1.0)
+|   Color = Silver: Every_3_Months (3.0/1.0)
+|   Color = Teal: Annually (2.0/1.0)
+|   Color = Turquoise: Fortnightly (1.0)
+|   Color = Violet: Annually (5.0/3.0)
+|   Color = White: Annually (3.0/2.0)
+|   Color = Yellow: Annually (3.0/2.0)
+Location = Nebraska
+|   Color = Beige: Every_3_Months (1.0)
+|   Color = Black: Every_3_Months (1.0)
+|   Color = Blue: Annually (3.0/2.0)
+|   Color = Brown: Fortnightly (3.0/2.0)
+|   Color = Charcoal: Every_3_Months (2.0/1.0)
+|   Color = Cyan: Bi-Weekly (3.0/1.0)
+|   Color = Gold: Fortnightly (3.0/1.0)
+|   Color = Gray: Annually (2.0/1.0)
+|   Color = Green: Monthly (1.0)
+|   Color = Indigo: Annually (2.0/1.0)
+|   Color = Lavender: Fortnightly (0.0)
+|   Color = Magenta: Fortnightly (0.0)
+|   Color = Maroon: Fortnightly (2.0/1.0)
+|   Color = Olive: Annually (3.0/1.0)
+|   Color = Orange: Annually (3.0/2.0)
+|   Color = Peach: Monthly (3.0/1.0)
+|   Color = Pink: Every_3_Months (2.0/1.0)
+|   Color = Purple: Monthly (1.0)
+|   Color = Red: Monthly (3.0/1.0)
+|   Color = Silver: Fortnightly (3.0/1.0)
+|   Color = Teal: Annually (2.0)
+|   Color = Turquoise: Every_3_Months (6.0/4.0)
+|   Color = Violet: Bi-Weekly (2.0/1.0)
+|   Color = White: Fortnightly (2.0/1.0)
+|   Color = Yellow: Fortnightly (2.0/1.0)
+Location = Nevada: Annually (63.0/52.0)
+Location = New_Hampshire: Monthly (45.0/35.0)
+Location = New_Jersey: Bi-Weekly (45.0/35.0)
+Location = New_Mexico
+|   Color = Beige: Monthly (1.0)
+|   Color = Black: Bi-Weekly (2.0/1.0)
+|   Color = Blue: Fortnightly (1.0)
+|   Color = Brown: Bi-Weekly (4.0/3.0)
+|   Color = Charcoal: Bi-Weekly (5.0/3.0)
+|   Color = Cyan: Annually (4.0/3.0)
+|   Color = Gold: Weekly (2.0)
+|   Color = Gray: Annually (2.0/1.0)
+|   Color = Green: Fortnightly (1.0)
+|   Color = Indigo: Annually (3.0/1.0)
+|   Color = Lavender: Bi-Weekly (2.0/1.0)
+|   Color = Magenta: Fortnightly (1.0)
+|   Color = Maroon: Bi-Weekly (2.0/1.0)
+|   Color = Olive: Fortnightly (6.0/3.0)
+|   Color = Orange: Quarterly (4.0/2.0)
+|   Color = Peach: Annually (3.0)
+|   Color = Pink: Annually (3.0/1.0)
+|   Color = Purple: Quarterly (1.0)
+|   Color = Red: Annually (1.0)
+|   Color = Silver: Bi-Weekly (2.0/1.0)
+|   Color = Teal: Every_3_Months (3.0/1.0)
+|   Color = Turquoise: Every_3_Months (2.0/1.0)
+|   Color = Violet: Every_3_Months (1.0)
+|   Color = White: Every_3_Months (2.0)
+|   Color = Yellow: Weekly (1.0)
+Location = New_York
+|   Item_Purchased = Backpack: Fortnightly (1.0)
+|   Item_Purchased = Belt: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Blouse: Annually (4.0/2.0)
+|   Item_Purchased = Boots: Weekly (1.0)
+|   Item_Purchased = Coat: Monthly (3.0/1.0)
+|   Item_Purchased = Dress: Annually (3.0/2.0)
+|   Item_Purchased = Gloves: Monthly (4.0/1.0)
+|   Item_Purchased = Handbag: Every_3_Months (3.0/2.0)
+|   Item_Purchased = Hat: Weekly (2.0)
+|   Item_Purchased = Hoodie: Monthly (0.0)
+|   Item_Purchased = Jacket: Every_3_Months (3.0/2.0)
+|   Item_Purchased = Jeans: Annually (3.0/2.0)
+|   Item_Purchased = Jewelry: Monthly (1.0)
+|   Item_Purchased = Pants: Monthly (0.0)
+|   Item_Purchased = Sandals: Monthly (2.0/1.0)
+|   Item_Purchased = Scarf: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Shirt: Every_3_Months (4.0/2.0)
+|   Item_Purchased = Shoes: Monthly (3.0/1.0)
+|   Item_Purchased = Shorts: Annually (2.0/1.0)
+|   Item_Purchased = Skirt: Bi-Weekly (2.0)
+|   Item_Purchased = Sneakers: Every_3_Months (1.0)
+|   Item_Purchased = Socks: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Sunglasses: Fortnightly (2.0)
+|   Item_Purchased = Sweater: Bi-Weekly (1.0)
+|   Item_Purchased = T-shirt: Annually (3.0/2.0)
+Location = North_Carolina: Monthly (51.0/40.0)
+Location = North_Dakota
+|   Color = Beige: Bi-Weekly (4.0/1.0)
+|   Color = Black: Every_3_Months (0.0)
+|   Color = Blue: Every_3_Months (2.0/1.0)
+|   Color = Brown: Quarterly (2.0)
+|   Color = Charcoal: Every_3_Months (3.0/1.0)
+|   Color = Cyan: Annually (2.0/1.0)
+|   Color = Gold: Monthly (1.0)
+|   Color = Gray: Every_3_Months (0.0)
+|   Color = Green: Fortnightly (3.0/2.0)
+|   Color = Indigo: Every_3_Months (2.0/1.0)
+|   Color = Lavender: Weekly (1.0)
+|   Color = Magenta: Annually (2.0/1.0)
+|   Color = Maroon: Bi-Weekly (1.0)
+|   Color = Olive: Fortnightly (5.0/2.0)
+|   Color = Orange: Annually (1.0)
+|   Color = Peach: Bi-Weekly (2.0/1.0)
+|   Color = Pink: Quarterly (2.0/1.0)
+|   Color = Purple: Fortnightly (1.0)
+|   Color = Red: Every_3_Months (0.0)
+|   Color = Silver: Annually (3.0/2.0)
+|   Color = Teal: Annually (3.0/2.0)
+|   Color = Turquoise: Annually (2.0/1.0)
+|   Color = Violet: Annually (3.0/2.0)
+|   Color = White: Bi-Weekly (6.0/4.0)
+|   Color = Yellow: Every_3_Months (1.0)
+Location = Ohio: Fortnightly (51.0/39.0)
+Location = Oklahoma: Weekly (55.0/42.0)
+Location = Oregon: Bi-Weekly (52.0/40.0)
+Location = Pennsylvania: Every_3_Months (48.0/39.0)
+Location = Rhode_Island
+|   Item_Purchased = Backpack: Annually (1.0)
+|   Item_Purchased = Belt: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Blouse: Monthly (2.0/1.0)
+|   Item_Purchased = Boots: Annually (2.0)
+|   Item_Purchased = Coat: Every_3_Months (1.0)
+|   Item_Purchased = Dress: Every_3_Months (4.0/2.0)
+|   Item_Purchased = Gloves: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = Handbag: Annually (2.0/1.0)
+|   Item_Purchased = Hat: Annually (1.0)
+|   Item_Purchased = Hoodie: Quarterly (1.0)
+|   Item_Purchased = Jacket: Annually (0.0)
+|   Item_Purchased = Jeans: Fortnightly (1.0)
+|   Item_Purchased = Jewelry: Annually (4.0/3.0)
+|   Item_Purchased = Pants: Bi-Weekly (5.0/3.0)
+|   Item_Purchased = Sandals: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Scarf: Bi-Weekly (1.0)
+|   Item_Purchased = Shirt: Annually (2.0/1.0)
+|   Item_Purchased = Shoes: Monthly (1.0)
+|   Item_Purchased = Shorts: Bi-Weekly (4.0/2.0)
+|   Item_Purchased = Skirt: Fortnightly (2.0/1.0)
+|   Item_Purchased = Sneakers: Annually (1.0)
+|   Item_Purchased = Socks: Fortnightly (1.0)
+|   Item_Purchased = Sunglasses: Fortnightly (1.0)
+|   Item_Purchased = Sweater: Bi-Weekly (2.0/1.0)
+|   Item_Purchased = T-shirt: Fortnightly (1.0)
+Location = South_Carolina: Annually (50.0/36.0)
+Location = South_Dakota
+|   Color = Beige: Fortnightly (1.0)
+|   Color = Black: Quarterly (0.0)
+|   Color = Blue: Quarterly (2.0)
+|   Color = Brown: Quarterly (1.0)
+|   Color = Charcoal: Bi-Weekly (3.0/1.0)
+|   Color = Cyan: Annually (3.0/2.0)
+|   Color = Gold: Annually (3.0/2.0)
+|   Color = Gray: Bi-Weekly (1.0)
+|   Color = Green: Bi-Weekly (2.0/1.0)
+|   Color = Indigo: Every_3_Months (3.0/1.0)
+|   Color = Lavender: Bi-Weekly (2.0/1.0)
+|   Color = Magenta: Quarterly (3.0/1.0)
+|   Color = Maroon: Fortnightly (3.0/1.0)
+|   Color = Olive: Every_3_Months (1.0)
+|   Color = Orange: Annually (1.0)
+|   Color = Peach: Fortnightly (2.0/1.0)
+|   Color = Pink: Annually (2.0/1.0)
+|   Color = Purple: Weekly (1.0)
+|   Color = Red: Quarterly (0.0)
+|   Color = Silver: Weekly (2.0)
+|   Color = Teal: Monthly (3.0/1.0)
+|   Color = Turquoise: Annually (2.0/1.0)
+|   Color = Violet: Annually (3.0/2.0)
+|   Color = White: Every_3_Months (1.0)
+|   Color = Yellow: Fortnightly (1.0)
+Location = Tennessee
+|   Color = Beige: Annually (3.0/2.0)
+|   Color = Black: Annually (3.0/2.0)
+|   Color = Blue: Fortnightly (3.0/1.0)
+|   Color = Brown: Annually (0.0)
+|   Color = Charcoal: Bi-Weekly (2.0)
+|   Color = Cyan
+|   |   Review_Rating <= 3.7: Fortnightly (3.0/1.0)
+|   |   Review_Rating > 3.7: Weekly (2.0)
+|   Color = Gold: Monthly (1.0)
+|   Color = Gray: Annually (0.0)
+|   Color = Green: Weekly (1.0)
+|   Color = Indigo: Annually (2.0/1.0)
+|   Color = Lavender: Fortnightly (3.0/2.0)
+|   Color = Magenta: Annually (5.0/2.0)
+|   Color = Maroon: Annually (2.0/1.0)
+|   Color = Olive: Annually (2.0/1.0)
+|   Color = Orange: Bi-Weekly (3.0/1.0)
+|   Color = Peach: Fortnightly (2.0/1.0)
+|   Color = Pink: Annually (0.0)
+|   Color = Purple: Annually (2.0)
+|   Color = Red: Annually (2.0/1.0)
+|   Color = Silver: Bi-Weekly (2.0)
+|   Color = Teal: Quarterly (1.0)
+|   Color = Turquoise: Bi-Weekly (1.0)
+|   Color = Violet: Annually (0.0)
+|   Color = White: Monthly (1.0)
+|   Color = Yellow: Weekly (1.0)
+Location = Texas: Monthly (43.0/34.0)
+Location = Utah: Every_3_Months (52.0/42.0)
+Location = Vermont: Quarterly (49.0/38.0)
+Location = Virginia
+|   Color = Beige: Weekly (0.0)
+|   Color = Black: Weekly (0.0)
+|   Color = Blue: Annually (3.0/1.0)
+|   Color = Brown: Every_3_Months (3.0/2.0)
+|   Color = Charcoal: Bi-Weekly (2.0/1.0)
+|   Color = Cyan: Annually (2.0/1.0)
+|   Color = Gold: Weekly (3.0/1.0)
+|   Color = Gray: Quarterly (1.0)
+|   Color = Green: Bi-Weekly (3.0/2.0)
+|   Color = Indigo: Annually (1.0)
+|   Color = Lavender: Bi-Weekly (2.0/1.0)
+|   Color = Magenta: Quarterly (1.0)
+|   Color = Maroon: Fortnightly (4.0/1.0)
+|   Color = Olive: Annually (2.0/1.0)
+|   Color = Orange: Bi-Weekly (2.0/1.0)
+|   Color = Peach: Quarterly (3.0/1.0)
+|   Color = Pink: Fortnightly (4.0/2.0)
+|   Color = Purple: Weekly (3.0/1.0)
+|   Color = Red: Every_3_Months (2.0/1.0)
+|   Color = Silver: Quarterly (3.0/1.0)
+|   Color = Teal: Fortnightly (2.0/1.0)
+|   Color = Turquoise: Annually (3.0/2.0)
+|   Color = Violet: Annually (3.0/1.0)
+|   Color = White: Monthly (1.0)
+|   Color = Yellow: Annually (1.0)
+Location = Washington
+|   Item_Purchased = Backpack: Weekly (3.0/1.0)
+|   Item_Purchased = Belt: Annually (2.0/1.0)
+|   Item_Purchased = Blouse: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Boots: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Coat: Weekly (3.0/1.0)
+|   Item_Purchased = Dress: Annually (4.0/2.0)
+|   Item_Purchased = Gloves: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Handbag: Annually (2.0/1.0)
+|   Item_Purchased = Hat: Annually (0.0)
+|   Item_Purchased = Hoodie: Annually (0.0)
+|   Item_Purchased = Jacket: Quarterly (1.0)
+|   Item_Purchased = Jeans: Quarterly (1.0)
+|   Item_Purchased = Jewelry: Annually (4.0/3.0)
+|   Item_Purchased = Pants: Quarterly (1.0)
+|   Item_Purchased = Sandals: Annually (3.0/2.0)
+|   Item_Purchased = Scarf: Every_3_Months (2.0/1.0)
+|   Item_Purchased = Shirt: Monthly (3.0/1.0)
+|   Item_Purchased = Shoes: Every_3_Months (1.0)
+|   Item_Purchased = Shorts: Annually (2.0/1.0)
+|   Item_Purchased = Skirt: Annually (3.0/2.0)
+|   Item_Purchased = Sneakers: Bi-Weekly (1.0)
+|   Item_Purchased = Socks: Quarterly (5.0/3.0)
+|   Item_Purchased = Sunglasses: Weekly (1.0)
+|   Item_Purchased = Sweater: Weekly (1.0)
+|   Item_Purchased = T-shirt: Annually (2.0/1.0)
+Location = West_Virginia: Quarterly (59.0/47.0)
+Location = Wisconsin: Annually (55.0/44.0)
+Location = Wyoming
+|   Item_Purchased = Backpack: Annually (2.0/1.0)
+|   Item_Purchased = Belt: Annually (1.0)
+|   Item_Purchased = Blouse: Fortnightly (2.0)
+|   Item_Purchased = Boots: Weekly (1.0)
+|   Item_Purchased = Coat: Annually (3.0/2.0)
+|   Item_Purchased = Dress: Weekly (1.0)
+|   Item_Purchased = Gloves: Weekly (2.0)
+|   Item_Purchased = Handbag: Annually (2.0/1.0)
+|   Item_Purchased = Hat: Every_3_Months (1.0)
+|   Item_Purchased = Hoodie: Bi-Weekly (3.0/2.0)
+|   Item_Purchased = Jacket: Weekly (0.0)
+|   Item_Purchased = Jeans: Every_3_Months (3.0/2.0)
+|   Item_Purchased = Jewelry: Weekly (0.0)
+|   Item_Purchased = Pants: Annually (2.0/1.0)
+|   Item_Purchased = Sandals: Monthly (1.0)
+|   Item_Purchased = Scarf: Annually (2.0/1.0)
+|   Item_Purchased = Shirt: Annually (4.0/3.0)
+|   Item_Purchased = Shoes: Weekly (0.0)
+|   Item_Purchased = Shorts: Annually (1.0)
+|   Item_Purchased = Skirt: Quarterly (2.0)
+|   Item_Purchased = Sneakers: Weekly (5.0/2.0)
+|   Item_Purchased = Socks: Weekly (1.0)
+|   Item_Purchased = Sunglasses: Fortnightly (4.0/1.0)
+|   Item_Purchased = Sweater: Weekly (0.0)
+|   Item_Purchased = T-shirt: Fortnightly (1.0)
+
+Number of Leaves  : 	558
+
+Size of the tree : 	584
+
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances        1204               30.8718 %
+Incorrectly Classified Instances      2696               69.1282 %
+Kappa statistic                          0.1928
+Mean absolute error                      0.2105
+Root mean squared error                  0.3388
+Relative absolute error                 85.9701 %
+Root relative squared error             96.8195 %
+Total Number of Instances             3900     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.441    0.176    0.301      0.441    0.357      0.228    0.705     0.322     Annually
+                 0.373    0.129    0.321      0.373    0.345      0.230    0.720     0.319     Bi-Weekly
+                 0.330    0.137    0.299      0.330    0.314      0.186    0.698     0.311     Every_3_Months
+                 0.304    0.106    0.317      0.304    0.311      0.202    0.712     0.319     Fortnightly
+                 0.221    0.096    0.275      0.221    0.245      0.137    0.693     0.284     Monthly
+                 0.286    0.114    0.298      0.286    0.292      0.175    0.689     0.297     Quarterly
+                 0.199    0.051    0.386      0.199    0.262      0.199    0.702     0.326     Weekly
+Weighted Avg.    0.309    0.116    0.313      0.309    0.304      0.194    0.702     0.311     
+
+=== Confusion Matrix ===
+
+   a   b   c   d   e   f   g   <-- classified as
+ 252  61  61  55  56  60  27 |   a = Annually
+  90 204  69  42  51  65  26 |   b = Bi-Weekly
+ 107  82 193  64  54  59  25 |   c = Every_3_Months
+  80  69  90 165  45  67  26 |   d = Fortnightly
+ 104  74  83  68 122  68  34 |   e = Monthly
+ 108  75  70  57  60 161  32 |   f = Quarterly
+  97  70  80  69  56  60 107 |   g = Weekly
+

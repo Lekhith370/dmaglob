@@ -1,0 +1,3395 @@
+
+
+oner and part algorithm and j48 explain in data mining
+
+Here’s a clear, exam-ready explanation of OneR, PART, and J48 algorithms in Data Mining / Machine Learning (Classification).
+
+🔹 1. OneR Algorithm (One Rule)
+📌 Definition
+OneR (One Rule) is a simple classification algorithm that generates one rule based on a single attribute to predict the target class.
+
+📌 Working Steps
+For each attribute:
+
+Create a frequency table (attribute value vs class).
+
+For each value of the attribute:
+
+Assign the most frequent class.
+
+Calculate total error for that attribute.
+
+Select the attribute with minimum error.
+
+Generate rules.
+
+📌 Example
+If attribute = Weather:
+
+Sunny → Play = No
+
+Rainy → Play = Yes
+
+📌 Advantages
+Very simple and fast
+
+Works as a baseline model
+
+Easy to interpret
+
+📌 Disadvantages
+Uses only one attribute → low accuracy
+
+Cannot capture complex relationships
+
+🔹 2. PART Algorithm (Partial Decision Tree)
+📌 Definition
+PART is a rule-based classifier that combines:
+
+Decision Trees (like C4.5/J48)
+
+Rule-based learning (like RIPPER)
+
+It generates rules without building a full decision tree.
+
+📌 Working Steps
+Build a partial decision tree.
+
+Select the best leaf (highest confidence rule).
+
+Convert that path into a rule.
+
+Remove covered instances.
+
+Repeat until all data is covered.
+
+📌 Key Idea
+👉 “Build tree → extract best rule → discard tree → repeat”
+
+📌 Advantages
+Avoids global optimization (faster)
+
+Produces accurate and readable rules
+
+No need for pruning entire tree
+
+📌 Disadvantages
+Can be slower than simple methods
+
+May generate many rules
+
+🔹 3. J48 Algorithm (C4.5 Decision Tree)
+📌 Definition
+J48 is the Java implementation of the C4.5 algorithm, used to build decision trees for classification.
+
+📌 Core Concept
+It uses Information Gain / Gain Ratio to select the best attribute.
+
+📌 Entropy Formula
+E
+n
+t
+r
+o
+p
+y
+(
+S
+)
+=
+−
+∑
+i
+=
+1
+n
+p
+i
+log
+⁡
+2
+p
+i
+Entropy(S)=−∑ 
+i=1
+n
+​
+ p 
+i
+​
+ log 
+2
+​
+ p 
+i
+​
+ 
+
+📌 Information Gain
+G
+a
+i
+n
+(
+S
+,
+A
+)
+=
+E
+n
+t
+r
+o
+p
+y
+(
+S
+)
+−
+∑
+v
+∈
+V
+a
+l
+u
+e
+s
+(
+A
+)
+∣
+S
+v
+∣
+∣
+S
+∣
+E
+n
+t
+r
+o
+p
+y
+(
+S
+v
+)
+Gain(S,A)=Entropy(S)−∑ 
+v∈Values(A)
+​
+  
+∣S∣
+∣S 
+v
+​
+ ∣
+​
+ Entropy(S 
+v
+​
+ )
+
+📌 Working Steps
+Calculate entropy of dataset
+
+Compute information gain for all attributes
+
+Select attribute with highest gain
+
+Split dataset
+
+Repeat recursively
+
+Apply pruning to avoid overfitting
+
+📌 Features
+Handles continuous and categorical data
+
+Deals with missing values
+
+Uses pruning to improve accuracy
+
+📌 Advantages
+High accuracy
+
+Easy to interpret (tree structure)
+
+Handles large datasets
+
+📌 Disadvantages
+Can overfit without pruning
+
+Complex trees reduce interpretability
+
+🔹 Comparison Table
+Feature	OneR	PART	J48 (C4.5)
+Type	Rule-based	Rule-based	Decision Tree
+Complexity	Very Low	Medium	High
+Accuracy	Low	Medium–High	High
+Interpretability	Very Easy	Easy	Moderate
+Overfitting	No	Less	Possible
+🔹 Final Summary (Exam Point)
+OneR → simplest rule using one attribute
+
+PART → generates rules from partial decision trees
+
+J48 → builds full decision tree using information gain
+
+If you want, I can also give:
+
+✔️ Weka implementation steps
+
+✔️ Numerical example for entropy & gain
+
+✔️ Short 5-mark answer version
+
+
+
+Pasted text.txt
+Document
+
+what is output
+
+Here’s a clear explanation of the OUTPUT of your OneR algorithm (WEKA result) 👇
+
+🔹 1. What is the Output?
+The output shows the final classification rule + performance evaluation of the OneR model.
+
+👉 From your file 
+
+:
+
+✅ Main Output (Model)
+Customer_ID:
+   < 15.5  -> Weekly
+   < 43.5  -> Annually
+   < 61.5  -> Weekly
+   ...
+   >= 3877.5 -> Quarterly
+📌 Meaning
+OneR selected Customer_ID as the best attribute
+
+It created rules based only on this attribute
+
+Each range of Customer_ID predicts a class like:
+
+Weekly
+
+Monthly
+
+Annually
+
+Quarterly
+
+👉 So the output = set of IF–THEN rules
+
+🔹 2. Final Prediction (Target Variable)
+From dataset:
+
+👉 Target class = Frequency_of_Purchases
+
+So model predicts:
+
+Weekly
+
+Monthly
+
+Quarterly
+
+Annually
+
+etc.
+
+🔹 3. Accuracy Output
+📊 Summary
+Correctly Classified = 1077
+
+Total Instances = 3900
+
+Accuracy = 27.61%
+
+👉 This is very low accuracy
+
+📌 Why?
+OneR uses only one attribute (Customer_ID)
+
+Customer_ID is not meaningful for prediction
+
+So model performs poorly
+
+🔹 4. Error Metrics
+Mean Absolute Error = 0.2068
+
+RMSE = 0.4548
+
+Kappa = 0.1548
+
+👉 Indicates weak model performance
+
+🔹 5. Confusion Matrix Output
+Example:
+
+a = Annually
+b = Bi-Weekly
+...
+👉 Shows:
+
+How many instances are correctly predicted
+
+How many are misclassified
+
+Example:
+
+205 correctly predicted as Annually
+62 wrongly predicted as Bi-Weekly
+🔹 6. Final Interpretation (Important for Exam)
+👉 Output of OneR =
+
+Best attribute selected → Customer_ID
+
+Rule set generated
+
+Classification predictions
+
+Performance metrics (accuracy, error)
+
+🔹 7. Key Conclusion
+OneR created simple rules
+
+But model is not reliable (low accuracy)
+
+Better algorithms like J48 or PART will perform better
+
+If you want next:
+✔ I can explain why Customer_ID was selected (mathematically)
+✔ Or give PART / J48 output comparison for same dataset
+
+
+
+Pasted text(1).txt
+Document
+what i sthe output
+
+✅ Output of PART Algorithm (Your Result)
+From your file 
+
+, the output of PART algorithm is:
+
+🔹 1. Main Output = Rule-Based Model
+👉 PART produces a decision list (set of IF–THEN rules)
+
+📌 Example Rules from your output:
+Location = Missouri AND Color = Blue → Annually
+Location = Nebraska AND Item_Purchased = Jeans → Monthly
+Location = New_Jersey AND Color = Indigo → Bi-Weekly
+Location = Delaware → Quarterly
+👉 Each rule means:
+
+If conditions are true → predict class (Frequency_of_Purchases)
+
+🔹 2. What is Predicted?
+👉 Target variable = Frequency_of_Purchases
+
+Predicted classes:
+
+Weekly
+
+Monthly
+
+Quarterly
+
+Annually
+
+Bi-Weekly
+
+Fortnightly
+
+Every_3_Months
+
+🔹 3. Structure of Output
+PART output has:
+
+✔ Rule List (Decision List)
+Rules are applied top to bottom
+
+First matching rule is used
+
+✔ Format:
+IF condition1 AND condition2 → Class
+🔹 4. Meaning of Numbers (Important)
+Example:
+
+Annually (4.0/1.0)
+👉 Meaning:
+
+4 instances covered by rule
+
+1 instance misclassified
+
+🔹 5. Key Understanding (Exam Point)
+👉 Output of PART =
+
+Set of classification rules
+
+Each rule predicts a class
+
+Rules are derived from partial decision trees
+
+Ordered rule list (decision list)
+
+🔹 6. Final Simple Answer (Write in Exam)
+👉 The output of PART algorithm is a decision list consisting of IF–THEN rules used for classification. Each rule maps a set of attribute conditions to a class label. The model predicts the target variable (Frequency_of_Purchases) such as Weekly, Monthly, Quarterly, etc.
+
+🔹 7. Quick Comparison with OneR
+OneR → 1 attribute → simple rules
+
+PART → multiple attributes → complex rules (better accuracy)
+
+If you want, I can also give:
+✔ Short 2-mark answer
+✔ J48 output explanation
+✔ Accuracy comparison (OneR vs PART vs J48)
+
+
+
+Pasted text(2).txt
+Document
+what is output
+
+✅ Output of J48 Algorithm (Your Result)
+From your file 
+
+, the output of J48 algorithm is:
+
+🔹 1. Main Output = Decision Tree
+👉 J48 produces a pruned decision tree
+
+📌 Example from your output:
+Location = Alabama
+   → Item_Purchased = Backpack → Weekly
+   → Item_Purchased = Belt → Every_3_Months
+   → Item_Purchased = Boots → Fortnightly
+👉 This means:
+
+Start from root (Location)
+
+Follow conditions (branches)
+
+End at leaf node = class prediction
+
+🔹 2. What is Predicted?
+👉 Target variable = Frequency_of_Purchases
+
+Predicted classes:
+
+Weekly
+
+Monthly
+
+Quarterly
+
+Annually
+
+Bi-Weekly
+
+Fortnightly
+
+Every_3_Months
+
+🔹 3. Structure of Output
+✔ Tree Components:
+Root Node → e.g., Location
+
+Internal Nodes → conditions (Item, Color, Age, etc.)
+
+Leaf Nodes → final class (prediction)
+
+🔹 4. Meaning of Numbers
+Example:
+
+Weekly (2.0)
+Monthly (3.0/1.0)
+👉 Meaning:
+
+3.0 = total instances
+
+1.0 = misclassified
+
+🔹 5. Key Idea
+👉 J48 builds:
+
+A hierarchical tree
+
+Using information gain
+
+With pruning to avoid overfitting
+
+🔹 6. Final Simple Answer (Exam Ready)
+👉 The output of J48 algorithm is a pruned decision tree, where each internal node represents an attribute test and each leaf node represents a class label. The model predicts the target variable (Frequency_of_Purchases) based on attribute conditions.
+
+🔹 7. Quick Comparison
+OneR → single rule
+
+PART → rule list
+
+J48 → decision tree (best structured output)
+
+If you want, I can give:
+✔ Short 2-mark / 5-mark answer
+✔ Accuracy comparison of all 3 outputs
+✔ Diagram of J48 tree (easy for exam drawing)
+
+
+convert this info into paragraph ,
+Retail businesses generate massive transactional data 
+Difficult to extract meaningful insights manually 
+Lack of tools for: 
+Customer behavior prediction 
+Product association discovery 
+Impact:
+Poor decision making 
+Inefficient marketing strategies 
+Missed business opportunities
+
+Retail businesses generate massive volumes of transactional data, making it difficult to extract meaningful insights through manual analysis. There is often a lack of effective tools to support critical tasks such as customer behavior prediction and product association discovery. As a result, organizations face several challenges, including poor decision-making, inefficient marketing strategies, and missed business opportunities.
+
+
+how to add weka project in git
+
+Here’s a clear, practical guide to add your WEKA project to Git (GitHub). I’ll assume you have your .arff, results, and maybe reports/code.
+
+🔹 1. Prepare Your WEKA Project Folder
+Make sure your project folder contains:
+
+Dataset files → .arff / .csv
+
+Output files → .txt (WEKA results like OneR, PART, J48)
+
+Any reports / screenshots
+
+Optional: Java code (if used)
+
+Example structure:
+
+weka-project/
+ ├── data/
+ │    └── shopping_trends.arff
+ ├── outputs/
+ │    ├── oner.txt
+ │    ├── part.txt
+ │    └── j48.txt
+ ├── report.pdf
+ └── README.md
+🔹 2. Install Git
+Download from 👉 Git
+Verify:
+
+git --version
+🔹 3. Initialize Git Repository
+Go to your project folder:
+
+cd weka-project
+git init
+👉 This creates a local Git repository
+
+🔹 4. Add Files to Git
+git add .
+👉 Adds all WEKA files (datasets, outputs, etc.)
+
+🔹 5. Commit Your Project
+git commit -m "Initial commit - WEKA project with OneR, PART, J48 results"
+🔹 6. Create GitHub Repository
+Go to 👉 GitHub
+
+Click New Repository
+
+Name it (e.g., weka-data-mining-project)
+
+Copy repository URL
+
+🔹 7. Connect Local Repo to GitHub
+git remote add origin https://github.com/your-username/weka-project.git
+🔹 8. Push Project to GitHub
+git branch -M main
+git push -u origin main
+👉 Your WEKA project is now online
+
+🔹 9. Add README (Important for Marks)
+Create README.md:
+
+# WEKA Data Mining Project
+
+## Algorithms Used
+- OneR
+- PART
+- J48
+
+## Dataset
+Shopping Trends Dataset
+
+## Output
+- Classification results
+- Accuracy metrics
+Then:
+
+git add README.md
+git commit -m "Added README"
+git push
+🔹 10. Optional (Best Practice)
+Add .gitignore:
+
+*.tmp
+*.log
+.DS_Store
+🔹 Final Summary
+👉 To add WEKA project to Git:
+
+Initialize repo → git init
+
+Add files → git add .
+
+Commit → git commit
+
+Connect to GitHub → git remote add
+
+Push → git push
+
+If you want, I can:
+✔ Create a ready-made README for your project
+✔ Show how to upload directly from VS Code
+✔ Help you push your actual project step-by-step
+
+
+
+=== Run information ===
+
+Scheme: weka.classifiers.trees.J48 -C 0.25 -M 2
+Relation: shopping_trends
+Instances: 3900
+Attributes: 18
+Customer_ID
+Age
+Gender
+Item_Purchased
+Category
+Purchase_Amount_(USD)
+Location
+Size
+Color
+Season
+Review_Rating
+Subscription_Status
+Shipping_Type
+Discount_Applied
+Promo_Code_Used
+Previous_Purchases
+Payment_Method
+Frequency_of_Purchases
+Test mode: evaluate on training data
+
+=== Classifier model (full training set) ===
+
+J48 pruned tree
+Location = Alabama
+| Item_Purchased = Backpack: Weekly (1.0)
+| Item_Purchased = Belt: Every_3_Months (2.0/1.0)
+| Item_Purchased = Blouse
+| | Customer_ID <= 2971: Quarterly (2.0)
+| | Customer_ID > 2971: Bi-Weekly (2.0)
+| Item_Purchased = Boots: Fortnightly (3.0/1.0)
+| Item_Purchased = Coat
+| | Customer_ID <= 2266: Bi-Weekly (3.0/1.0)
+| | Customer_ID > 2266: Fortnightly (3.0/1.0)
+| Item_Purchased = Dress
+| | Season = Fall: Annually (2.0/1.0)
+| | Season = Spring: Quarterly (1.0)
+| | Season = Summer: Weekly (2.0)
+| | Season = Winter: Weekly (0.0)
+| Item_Purchased = Gloves: Annually (2.0/1.0)
+| Item_Purchased = Handbag: Fortnightly (3.0/1.0)
+| Item_Purchased = Hat: Every_3_Months (3.0/2.0)
+| Item_Purchased = Hoodie: Every_3_Months (3.0/2.0)
+| Item_Purchased = Jacket: Fortnightly (2.0)
+| Item_Purchased = Jeans
+| | Review_Rating <= 4.5: Every_3_Months (2.0)
+| | Review_Rating > 4.5: Monthly (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Purchase_Amount_(USD) <= 48: Bi-Weekly (4.0/1.0)
+| | Purchase_Amount_(USD) > 48: Every_3_Months (4.0/1.0)
+| Item_Purchased = Pants
+| | Previous_Purchases <= 9: Annually (3.0/2.0)
+| | Previous_Purchases > 9: Monthly (2.0)
+| Item_Purchased = Sandals: Every_3_Months (4.0/1.0)
+| Item_Purchased = Scarf: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Shirt
+| | Purchase_Amount_(USD) <= 42: Weekly (2.0)
+| | Purchase_Amount_(USD) > 42: Every_3_Months (3.0/1.0)
+| Item_Purchased = Shoes: Monthly (6.0/4.0)
+| Item_Purchased = Shorts: Annually (3.0/2.0)
+| Item_Purchased = Skirt
+| | Color = Beige: Annually (0.0)
+| | Color = Black: Annually (2.0)
+| | Color = Blue: Annually (0.0)
+| | Color = Brown: Annually (0.0)
+| | Color = Charcoal: Annually (0.0)
+| | Color = Cyan: Annually (0.0)
+| | Color = Gold: Annually (0.0)
+| | Color = Gray: Annually (0.0)
+| | Color = Green: Annually (0.0)
+| | Color = Indigo: Annually (0.0)
+| | Color = Lavender: Annually (0.0)
+| | Color = Magenta: Annually (0.0)
+| | Color = Maroon: Annually (0.0)
+| | Color = Olive: Annually (0.0)
+| | Color = Orange: Fortnightly (1.0)
+| | Color = Peach: Annually (0.0)
+| | Color = Pink: Every_3_Months (1.0)
+| | Color = Purple: Annually (0.0)
+| | Color = Red: Bi-Weekly (2.0/1.0)
+| | Color = Silver: Annually (0.0)
+| | Color = Teal: Annually (0.0)
+| | Color = Turquoise: Annually (0.0)
+| | Color = Violet: Annually (0.0)
+| | Color = White: Annually (0.0)
+| | Color = Yellow: Annually (0.0)
+| Item_Purchased = Sneakers: Fortnightly (2.0)
+| Item_Purchased = Socks: Fortnightly (2.0)
+| Item_Purchased = Sunglasses: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sweater: Fortnightly (2.0/1.0)
+| Item_Purchased = T-shirt: Every_3_Months (2.0/1.0)
+Location = Alaska: Fortnightly (72.0/54.0)
+Location = Arizona
+| Color = Beige
+| | Customer_ID <= 1879: Bi-Weekly (2.0)
+| | Customer_ID > 1879: Annually (2.0/1.0)
+| Color = Black: Annually (2.0)
+| Color = Blue: Bi-Weekly (2.0/1.0)
+| Color = Brown: Bi-Weekly (2.0/1.0)
+| Color = Charcoal: Bi-Weekly (0.0)
+| Color = Cyan
+| | Customer_ID <= 1812: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1812: Annually (2.0/1.0)
+| Color = Gold: Monthly (4.0/1.0)
+| Color = Gray: Bi-Weekly (2.0/1.0)
+| Color = Green
+| | Customer_ID <= 2553: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2553: Annually (2.0/1.0)
+| Color = Indigo: Fortnightly (2.0/1.0)
+| Color = Lavender: Fortnightly (2.0/1.0)
+| Color = Magenta: Quarterly (1.0)
+| Color = Maroon: Quarterly (3.0/1.0)
+| Color = Olive: Bi-Weekly (3.0/2.0)
+| Color = Orange: Every_3_Months (1.0)
+| Color = Peach: Every_3_Months (5.0/2.0)
+| Color = Pink: Bi-Weekly (3.0/2.0)
+| Color = Purple
+| | Purchase_Amount_(USD) <= 60: Fortnightly (2.0/1.0)
+| | Purchase_Amount_(USD) > 60: Bi-Weekly (2.0)
+| Color = Red: Bi-Weekly (0.0)
+| Color = Silver
+| | Customer_ID <= 2038: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2038: Annually (2.0/1.0)
+| Color = Teal: Monthly (3.0/1.0)
+| Color = Turquoise: Monthly (1.0)
+| Color = Violet: Annually (1.0)
+| Color = White: Quarterly (2.0/1.0)
+| Color = Yellow
+| | Age <= 40: Every_3_Months (3.0/1.0)
+| | Age > 40: Fortnightly (3.0/1.0)
+Location = Arkansas
+| Item_Purchased = Backpack: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Belt
+| | Age <= 32: Bi-Weekly (2.0)
+| | Age > 32: Annually (2.0/1.0)
+| Item_Purchased = Blouse: Weekly (3.0/1.0)
+| Item_Purchased = Boots: Every_3_Months (1.0)
+| Item_Purchased = Coat
+| | Customer_ID <= 1273: Fortnightly (2.0)
+| | Customer_ID > 1273: Quarterly (2.0)
+| Item_Purchased = Dress
+| | Previous_Purchases <= 33: Every_3_Months (2.0)
+| | Previous_Purchases > 33: Quarterly (3.0/1.0)
+| Item_Purchased = Gloves
+| | Age <= 37: Every_3_Months (3.0/1.0)
+| | Age > 37: Fortnightly (3.0/1.0)
+| Item_Purchased = Handbag: Annually (2.0/1.0)
+| Item_Purchased = Hat: Fortnightly (2.0/1.0)
+| Item_Purchased = Hoodie
+| | Purchase_Amount_(USD) <= 54: Bi-Weekly (2.0/1.0)
+| | Purchase_Amount_(USD) > 54: Monthly (2.0)
+| Item_Purchased = Jacket: Annually (2.0)
+| Item_Purchased = Jeans: Every_3_Months (3.0/1.0)
+| Item_Purchased = Jewelry
+| | Season = Fall: Annually (0.0)
+| | Season = Spring: Bi-Weekly (2.0/1.0)
+| | Season = Summer: Annually (0.0)
+| | Season = Winter: Annually (3.0/1.0)
+| Item_Purchased = Pants: Quarterly (4.0/1.0)
+| Item_Purchased = Sandals
+| | Age <= 44: Monthly (2.0/1.0)
+| | Age > 44: Bi-Weekly (2.0)
+| Item_Purchased = Scarf: Fortnightly (2.0/1.0)
+| Item_Purchased = Shirt
+| | Gender = Female: Bi-Weekly (2.0/1.0)
+| | Gender = Male: Annually (3.0/2.0)
+| Item_Purchased = Shoes
+| | Customer_ID <= 2637: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2637: Annually (2.0/1.0)
+| Item_Purchased = Shorts: Quarterly (3.0/1.0)
+| Item_Purchased = Skirt: Annually (2.0/1.0)
+| Item_Purchased = Sneakers: Monthly (1.0)
+| Item_Purchased = Socks: Quarterly (2.0/1.0)
+| Item_Purchased = Sunglasses: Annually (2.0/1.0)
+| Item_Purchased = Sweater
+| | Customer_ID <= 1002: Every_3_Months (2.0/1.0)
+| | Customer_ID > 1002: Annually (2.0/1.0)
+| Item_Purchased = T-shirt: Bi-Weekly (2.0/1.0)
+Location = California
+| Color = Beige
+| | Previous_Purchases <= 27: Annually (3.0)
+| | Previous_Purchases > 27: Every_3_Months (3.0/2.0)
+| Color = Black
+| | Review_Rating <= 4.3: Annually (2.0/1.0)
+| | Review_Rating > 4.3: Monthly (2.0)
+| Color = Blue: Bi-Weekly (3.0/2.0)
+| Color = Brown: Monthly (2.0/1.0)
+| Color = Charcoal
+| | Age <= 52: Monthly (4.0/2.0)
+| | Age > 52: Bi-Weekly (2.0/1.0)
+| Color = Cyan: Every_3_Months (2.0/1.0)
+| Color = Gold: Fortnightly (3.0/2.0)
+| Color = Gray
+| | Previous_Purchases <= 34: Annually (2.0/1.0)
+| | Previous_Purchases > 34: Every_3_Months (2.0)
+| Color = Green
+| | Gender = Female: Annually (3.0/2.0)
+| | Gender = Male: Every_3_Months (3.0/1.0)
+| Color = Indigo
+| | Age <= 30: Bi-Weekly (2.0)
+| | Age > 30: Weekly (3.0/1.0)
+| Color = Lavender
+| | Gender = Female: Annually (2.0/1.0)
+| | Gender = Male: Monthly (3.0/1.0)
+| Color = Magenta: Annually (2.0/1.0)
+| Color = Maroon
+| | Customer_ID <= 1275: Fortnightly (2.0/1.0)
+| | Customer_ID > 1275: Annually (2.0/1.0)
+| Color = Olive: Fortnightly (2.0/1.0)
+| Color = Orange
+| | Customer_ID <= 2189: Annually (2.0/1.0)
+| | Customer_ID > 2189: Quarterly (2.0/1.0)
+| Color = Peach
+| | Customer_ID <= 1246: Annually (2.0/1.0)
+| | Customer_ID > 1246: Every_3_Months (2.0)
+| Color = Pink
+| | Purchase_Amount_(USD) <= 49: Every_3_Months (2.0/1.0)
+| | Purchase_Amount_(USD) > 49: Quarterly (2.0)
+| Color = Purple: Fortnightly (2.0/1.0)
+| Color = Red: Annually (3.0/2.0)
+| Color = Silver
+| | Discount_Applied = No: Fortnightly (3.0/1.0)
+| | Discount_Applied = Yes: Every_3_Months (2.0)
+| Color = Teal: Annually (2.0/1.0)
+| Color = Turquoise
+| | Season = Fall: Annually (2.0/1.0)
+| | Season = Spring
+| | | Customer_ID <= 2288: Fortnightly (2.0/1.0)
+| | | Customer_ID > 2288: Weekly (2.0)
+| | Season = Summer
+| | | Customer_ID <= 2078: Bi-Weekly (2.0/1.0)
+| | | Customer_ID > 2078: Annually (2.0)
+| | Season = Winter: Bi-Weekly (1.0)
+| Color = Violet: Annually (2.0/1.0)
+| Color = White: Quarterly (1.0)
+| Color = Yellow: Bi-Weekly (3.0/2.0)
+Location = Colorado
+| Item_Purchased = Backpack
+| | Gender = Female: Every_3_Months (2.0)
+| | Gender = Male: Annually (3.0/1.0)
+| Item_Purchased = Belt: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Blouse: Annually (2.0/1.0)
+| Item_Purchased = Boots: Fortnightly (0.0)
+| Item_Purchased = Coat: Weekly (1.0)
+| Item_Purchased = Dress
+| | Purchase_Amount_(USD) <= 36: Annually (2.0/1.0)
+| | Purchase_Amount_(USD) > 36: Every_3_Months (2.0)
+| Item_Purchased = Gloves
+| | Review_Rating <= 3.6: Annually (2.0/1.0)
+| | Review_Rating > 3.6: Quarterly (2.0)
+| Item_Purchased = Handbag: Every_3_Months (4.0/1.0)
+| Item_Purchased = Hat: Every_3_Months (3.0/2.0)
+| Item_Purchased = Hoodie
+| | Payment_Method = Bank_Transfer: Every_3_Months (2.0)
+| | Payment_Method = Cash: Bi-Weekly (1.0)
+| | Payment_Method = Credit_Card: Every_3_Months (0.0)
+| | Payment_Method = Debit_Card: Quarterly (1.0)
+| | Payment_Method = PayPal: Annually (2.0/1.0)
+| | Payment_Method = Venmo: Every_3_Months (0.0)
+| Item_Purchased = Jacket
+| | Gender = Female: Fortnightly (2.0/1.0)
+| | Gender = Male: Quarterly (4.0/1.0)
+| Item_Purchased = Jeans: Fortnightly (0.0)
+| Item_Purchased = Jewelry: Fortnightly (2.0)
+| Item_Purchased = Pants
+| | Age <= 45: Annually (3.0/1.0)
+| | Age > 45: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sandals: Fortnightly (2.0)
+| Item_Purchased = Scarf: Monthly (2.0)
+| Item_Purchased = Shirt
+| | Purchase_Amount_(USD) <= 66: Annually (2.0)
+| | Purchase_Amount_(USD) > 66: Fortnightly (2.0/1.0)
+| Item_Purchased = Shoes
+| | Customer_ID <= 2105: Every_3_Months (2.0/1.0)
+| | Customer_ID > 2105: Weekly (2.0)
+| Item_Purchased = Shorts: Monthly (1.0)
+| Item_Purchased = Skirt
+| | Customer_ID <= 2290: Fortnightly (3.0)
+| | Customer_ID > 2290: Annually (2.0/1.0)
+| Item_Purchased = Sneakers
+| | Subscription_Status = No: Fortnightly (2.0)
+| | Subscription_Status = Yes: Monthly (4.0/2.0)
+| Item_Purchased = Socks: Fortnightly (0.0)
+| Item_Purchased = Sunglasses: Monthly (2.0/1.0)
+| Item_Purchased = Sweater: Bi-Weekly (3.0/1.0)
+| Item_Purchased = T-shirt: Monthly (2.0/1.0)
+Location = Connecticut
+| Color = Beige
+| | Customer_ID <= 2043: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2043: Quarterly (2.0)
+| Color = Black: Quarterly (3.0/1.0)
+| Color = Blue: Annually (1.0)
+| Color = Brown: Bi-Weekly (2.0/1.0)
+| Color = Charcoal: Every_3_Months (2.0/1.0)
+| Color = Cyan
+| | Customer_ID <= 2109: Annually (2.0/1.0)
+| | Customer_ID > 2109: Bi-Weekly (2.0/1.0)
+| Color = Gold
+| | Customer_ID <= 2131: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2131: Quarterly (2.0)
+| Color = Gray: Bi-Weekly (3.0/2.0)
+| Color = Green: Annually (0.0)
+| Color = Indigo: Annually (3.0/2.0)
+| Color = Lavender
+| | Size = L: Fortnightly (0.0)
+| | Size = M: Bi-Weekly (3.0/2.0)
+| | Size = S: Fortnightly (2.0)
+| | Size = XL: Fortnightly (0.0)
+| Color = Magenta: Fortnightly (3.0/2.0)
+| Color = Maroon
+| | Gender = Female: Every_3_Months (3.0/2.0)
+| | Gender = Male: Bi-Weekly (2.0/1.0)
+| Color = Olive: Annually (3.0/2.0)
+| Color = Orange: Monthly (1.0)
+| Color = Peach
+| | Category = Accessories: Monthly (1.0)
+| | Category = Clothing: Bi-Weekly (2.0/1.0)
+| | Category = Footwear: Fortnightly (2.0/1.0)
+| | Category = Outerwear: Bi-Weekly (0.0)
+| Color = Pink: Annually (2.0/1.0)
+| Color = Purple
+| | Age <= 46: Bi-Weekly (2.0)
+| | Age > 46: Every_3_Months (2.0)
+| Color = Red: Annually (0.0)
+| Color = Silver: Annually (2.0/1.0)
+| Color = Teal: Monthly (3.0/1.0)
+| Color = Turquoise: Annually (2.0/1.0)
+| Color = Violet
+| | Purchase_Amount_(USD) <= 56: Weekly (2.0)
+| | Purchase_Amount_(USD) > 56: Annually (2.0/1.0)
+| Color = White
+| | Previous_Purchases <= 36: Annually (3.0)
+| | Previous_Purchases > 36: Bi-Weekly (3.0/2.0)
+| Color = Yellow
+| | Previous_Purchases <= 32: Annually (5.0/1.0)
+| | Previous_Purchases > 32: Quarterly (2.0)
+Location = Delaware
+| Color = Beige: Monthly (2.0/1.0)
+| Color = Black
+| | Discount_Applied = No: Bi-Weekly (2.0/1.0)
+| | Discount_Applied = Yes: Annually (3.0)
+| Color = Blue: Fortnightly (3.0)
+| Color = Brown
+| | Customer_ID <= 2313: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2313: Fortnightly (2.0/1.0)
+| Color = Charcoal: Every_3_Months (3.0/2.0)
+| Color = Cyan
+| | Previous_Purchases <= 33: Weekly (2.0)
+| | Previous_Purchases > 33: Fortnightly (2.0/1.0)
+| Color = Gold
+| | Customer_ID <= 87: Fortnightly (2.0)
+| | Customer_ID > 87: Every_3_Months (2.0)
+| Color = Gray: Fortnightly (2.0/1.0)
+| Color = Green: Quarterly (1.0)
+| Color = Indigo: Monthly (5.0/2.0)
+| Color = Lavender: Bi-Weekly (3.0/2.0)
+| Color = Magenta: Monthly (2.0/1.0)
+| Color = Maroon
+| | Previous_Purchases <= 22: Annually (2.0/1.0)
+| | Previous_Purchases > 22: Quarterly (2.0)
+| Color = Olive: Every_3_Months (3.0/2.0)
+| Color = Orange
+| | Category = Accessories: Every_3_Months (2.0/1.0)
+| | Category = Clothing: Every_3_Months (3.0/1.0)
+| | Category = Footwear: Quarterly (2.0)
+| | Category = Outerwear: Every_3_Months (0.0)
+| Color = Peach: Bi-Weekly (4.0)
+| Color = Pink: Annually (3.0/1.0)
+| Color = Purple: Bi-Weekly (2.0/1.0)
+| Color = Red
+| | Customer_ID <= 2219: Fortnightly (2.0/1.0)
+| | Customer_ID > 2219: Quarterly (2.0)
+| Color = Silver
+| | Review_Rating <= 3.4: Every_3_Months (3.0/1.0)
+| | Review_Rating > 3.4: Quarterly (4.0/1.0)
+| Color = Teal
+| | Gender = Female: Every_3_Months (2.0/1.0)
+| | Gender = Male
+| | | Review_Rating <= 3.5: Weekly (2.0)
+| | | Review_Rating > 3.5: Monthly (2.0)
+| Color = Turquoise: Fortnightly (1.0)
+| Color = Violet: Annually (3.0/2.0)
+| Color = White: Bi-Weekly (3.0/2.0)
+| Color = Yellow: Every_3_Months (1.0)
+Location = Florida
+| Item_Purchased = Backpack: Weekly (1.0)
+| Item_Purchased = Belt: Every_3_Months (1.0)
+| Item_Purchased = Blouse: Monthly (1.0)
+| Item_Purchased = Boots: Annually (2.0/1.0)
+| Item_Purchased = Coat
+| | Purchase_Amount_(USD) <= 53: Weekly (4.0/1.0)
+| | Purchase_Amount_(USD) > 53: Annually (2.0/1.0)
+| Item_Purchased = Dress: Every_3_Months (2.0)
+| Item_Purchased = Gloves
+| | Previous_Purchases <= 6: Every_3_Months (2.0/1.0)
+| | Previous_Purchases > 6: Bi-Weekly (4.0/1.0)
+| Item_Purchased = Handbag: Annually (2.0/1.0)
+| Item_Purchased = Hat
+| | Gender = Female: Annually (4.0/1.0)
+| | Gender = Male: Fortnightly (2.0/1.0)
+| Item_Purchased = Hoodie
+| | Customer_ID <= 1841: Annually (2.0/1.0)
+| | Customer_ID > 1841: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jacket: Every_3_Months (3.0/2.0)
+| Item_Purchased = Jeans: Annually (2.0/1.0)
+| Item_Purchased = Jewelry: Annually (2.0)
+| Item_Purchased = Pants: Every_3_Months (2.0/1.0)
+| Item_Purchased = Sandals: Annually (1.0)
+| Item_Purchased = Scarf: Fortnightly (2.0/1.0)
+| Item_Purchased = Shirt: Annually (3.0/2.0)
+| Item_Purchased = Shoes: Bi-Weekly (1.0)
+| Item_Purchased = Shorts: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Skirt
+| | Season = Fall: Fortnightly (2.0/1.0)
+| | Season = Spring: Every_3_Months (1.0)
+| | Season = Summer: Quarterly (0.0)
+| | Season = Winter: Quarterly (3.0/1.0)
+| Item_Purchased = Sneakers: Monthly (4.0/1.0)
+| Item_Purchased = Socks: Bi-Weekly (2.0)
+| Item_Purchased = Sunglasses: Quarterly (1.0)
+| Item_Purchased = Sweater: Annually (3.0/2.0)
+| Item_Purchased = T-shirt: Annually (3.0/2.0)
+Location = Georgia
+| Color = Beige: Weekly (0.0)
+| Color = Black: Fortnightly (2.0)
+| Color = Blue: Bi-Weekly (1.0)
+| Color = Brown: Annually (3.0/1.0)
+| Color = Charcoal
+| | Season = Fall: Every_3_Months (1.0)
+| | Season = Spring: Monthly (3.0/1.0)
+| | Season = Summer: Bi-Weekly (0.0)
+| | Season = Winter: Bi-Weekly (2.0)
+| Color = Cyan
+| | Customer_ID <= 1152: Annually (2.0/1.0)
+| | Customer_ID > 1152: Bi-Weekly (2.0/1.0)
+| Color = Gold: Every_3_Months (3.0/2.0)
+| Color = Gray: Weekly (5.0/3.0)
+| Color = Green
+| | Customer_ID <= 1559: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1559: Annually (2.0/1.0)
+| Color = Indigo: Weekly (0.0)
+| Color = Lavender
+| | Customer_ID <= 2898: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2898: Every_3_Months (2.0/1.0)
+| Color = Magenta: Annually (1.0)
+| Color = Maroon: Annually (2.0/1.0)
+| Color = Olive
+| | Discount_Applied = No
+| | | Age <= 40: Monthly (2.0/1.0)
+| | | Age > 40: Quarterly (3.0)
+| | Discount_Applied = Yes: Every_3_Months (6.0/2.0)
+| Color = Orange: Weekly (3.0/1.0)
+| Color = Peach
+| | Size = L: Bi-Weekly (0.0)
+| | Size = M: Bi-Weekly (3.0/1.0)
+| | Size = S: Fortnightly (2.0/1.0)
+| | Size = XL: Bi-Weekly (0.0)
+| Color = Pink: Fortnightly (2.0/1.0)
+| Color = Purple
+| | Customer_ID <= 2444: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2444: Annually (2.0/1.0)
+| Color = Red: Quarterly (3.0/1.0)
+| Color = Silver
+| | Review_Rating <= 3.8: Weekly (2.0)
+| | Review_Rating > 3.8: Every_3_Months (3.0/2.0)
+| Color = Teal: Weekly (1.0)
+| Color = Turquoise: Annually (2.0/1.0)
+| Color = Violet: Weekly (1.0)
+| Color = White
+| | Gender = Female: Weekly (3.0)
+| | Gender = Male: Annually (3.0/2.0)
+| Color = Yellow: Annually (1.0)
+Location = Hawaii
+| Item_Purchased = Backpack: Fortnightly (1.0)
+| Item_Purchased = Belt: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Blouse
+| | Customer_ID <= 1629: Quarterly (3.0/1.0)
+| | Customer_ID > 1629: Bi-Weekly (2.0)
+| Item_Purchased = Boots: Quarterly (2.0)
+| Item_Purchased = Coat: Every_3_Months (3.0/2.0)
+| Item_Purchased = Dress: Weekly (1.0)
+| Item_Purchased = Gloves: Weekly (1.0)
+| Item_Purchased = Handbag
+| | Review_Rating <= 3.6: Bi-Weekly (3.0/1.0)
+| | Review_Rating > 3.6: Monthly (3.0)
+| Item_Purchased = Hat
+| | Purchase_Amount_(USD) <= 45: Weekly (2.0)
+| | Purchase_Amount_(USD) > 45: Annually (2.0/1.0)
+| Item_Purchased = Hoodie: Weekly (4.0/1.0)
+| Item_Purchased = Jacket
+| | Review_Rating <= 2.9: Bi-Weekly (2.0/1.0)
+| | Review_Rating > 2.9: Every_3_Months (3.0)
+| Item_Purchased = Jeans: Fortnightly (2.0/1.0)
+| Item_Purchased = Jewelry: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Pants: Annually (3.0/2.0)
+| Item_Purchased = Sandals: Weekly (1.0)
+| Item_Purchased = Scarf: Weekly (0.0)
+| Item_Purchased = Shirt: Annually (3.0/1.0)
+| Item_Purchased = Shoes: Annually (3.0/1.0)
+| Item_Purchased = Shorts: Fortnightly (2.0)
+| Item_Purchased = Skirt: Weekly (3.0/1.0)
+| Item_Purchased = Sneakers: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Socks: Weekly (1.0)
+| Item_Purchased = Sunglasses: Annually (2.0/1.0)
+| Item_Purchased = Sweater: Annually (3.0/2.0)
+| Item_Purchased = T-shirt: Bi-Weekly (2.0/1.0)
+Location = Idaho
+| Item_Purchased = Backpack
+| | Customer_ID <= 1571: Fortnightly (2.0/1.0)
+| | Customer_ID > 1571: Monthly (2.0/1.0)
+| Item_Purchased = Belt
+| | Shipping_Type = 2-Day_Shipping: Every_3_Months (0.0)
+| | Shipping_Type = Express: Every_3_Months (2.0/1.0)
+| | Shipping_Type = Free_Shipping: Every_3_Months (0.0)
+| | Shipping_Type = Next_Day_Air: Every_3_Months (2.0)
+| | Shipping_Type = Standard: Annually (4.0/2.0)
+| | Shipping_Type = Store_Pickup: Every_3_Months (0.0)
+| Item_Purchased = Blouse: Every_3_Months (5.0/2.0)
+| Item_Purchased = Boots: Every_3_Months (3.0/2.0)
+| Item_Purchased = Coat
+| | Payment_Method = Bank_Transfer: Bi-Weekly (0.0)
+| | Payment_Method = Cash: Bi-Weekly (2.0)
+| | Payment_Method = Credit_Card: Every_3_Months (1.0)
+| | Payment_Method = Debit_Card: Bi-Weekly (0.0)
+| | Payment_Method = PayPal: Annually (2.0/1.0)
+| | Payment_Method = Venmo: Every_3_Months (3.0/2.0)
+| Item_Purchased = Dress: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Gloves
+| | Customer_ID <= 2859: Annually (2.0/1.0)
+| | Customer_ID > 2859: Quarterly (2.0)
+| Item_Purchased = Handbag: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Hat: Monthly (3.0/1.0)
+| Item_Purchased = Hoodie
+| | Gender = Female: Bi-Weekly (3.0/2.0)
+| | Gender = Male: Annually (2.0)
+| Item_Purchased = Jacket: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jeans: Every_3_Months (2.0/1.0)
+| Item_Purchased = Jewelry: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Pants: Quarterly (4.0/2.0)
+| Item_Purchased = Sandals: Fortnightly (2.0/1.0)
+| Item_Purchased = Scarf: Monthly (2.0)
+| Item_Purchased = Shirt
+| | Age <= 43: Fortnightly (2.0/1.0)
+| | Age > 43: Monthly (2.0)
+| Item_Purchased = Shoes: Fortnightly (3.0/2.0)
+| Item_Purchased = Shorts
+| | Gender = Female: Bi-Weekly (3.0/1.0)
+| | Gender = Male: Annually (2.0/1.0)
+| Item_Purchased = Skirt
+| | Customer_ID <= 2211: Monthly (2.0/1.0)
+| | Customer_ID > 2211: Every_3_Months (2.0)
+| Item_Purchased = Sneakers
+| | Age <= 24: Annually (2.0/1.0)
+| | Age > 24: Every_3_Months (2.0)
+| Item_Purchased = Socks: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sunglasses: Annually (3.0/2.0)
+| Item_Purchased = Sweater
+| | Season = Fall: Every_3_Months (0.0)
+| | Season = Spring: Every_3_Months (2.0)
+| | Season = Summer: Fortnightly (2.0/1.0)
+| | Season = Winter: Fortnightly (1.0)
+| Item_Purchased = T-shirt
+| | Season = Fall: Annually (0.0)
+| | Season = Spring: Annually (2.0)
+| | Season = Summer: Annually (0.0)
+| | Season = Winter: Bi-Weekly (2.0/1.0)
+Location = Illinois
+| Item_Purchased = Backpack: Quarterly (2.0/1.0)
+| Item_Purchased = Belt
+| | Size = L: Weekly (1.0)
+| | Size = M: Every_3_Months (2.0/1.0)
+| | Size = S: Bi-Weekly (2.0/1.0)
+| | Size = XL: Bi-Weekly (0.0)
+| Item_Purchased = Blouse: Bi-Weekly (4.0/1.0)
+| Item_Purchased = Boots: Bi-Weekly (4.0/1.0)
+| Item_Purchased = Coat: Annually (1.0)
+| Item_Purchased = Dress: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Gloves
+| | Purchase_Amount_(USD) <= 77: Annually (2.0)
+| | Purchase_Amount_(USD) > 77: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Handbag
+| | Season = Fall: Quarterly (0.0)
+| | Season = Spring: Quarterly (0.0)
+| | Season = Summer: Quarterly (3.0/1.0)
+| | Season = Winter: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Hat: Monthly (2.0)
+| Item_Purchased = Hoodie: Every_3_Months (2.0/1.0)
+| Item_Purchased = Jacket
+| | Gender = Female: Fortnightly (2.0)
+| | Gender = Male: Every_3_Months (5.0/2.0)
+| Item_Purchased = Jeans
+| | Customer_ID <= 1394: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1394: Annually (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Customer_ID <= 1773: Fortnightly (2.0/1.0)
+| | Customer_ID > 1773: Every_3_Months (2.0/1.0)
+| Item_Purchased = Pants
+| | Customer_ID <= 2588: Every_3_Months (2.0/1.0)
+| | Customer_ID > 2588: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sandals: Annually (2.0/1.0)
+| Item_Purchased = Scarf
+| | Customer_ID <= 2414: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2414: Weekly (3.0/1.0)
+| Item_Purchased = Shirt
+| | Shipping_Type = 2-Day_Shipping: Weekly (3.0/1.0)
+| | Shipping_Type = Express: Monthly (2.0/1.0)
+| | Shipping_Type = Free_Shipping: Every_3_Months (2.0/1.0)
+| | Shipping_Type = Next_Day_Air: Quarterly (2.0)
+| | Shipping_Type = Standard: Bi-Weekly (1.0)
+| | Shipping_Type = Store_Pickup: Weekly (0.0)
+| Item_Purchased = Shoes: Fortnightly (2.0/1.0)
+| Item_Purchased = Shorts
+| | Purchase_Amount_(USD) <= 44: Bi-Weekly (2.0/1.0)
+| | Purchase_Amount_(USD) > 44: Weekly (2.0)
+| Item_Purchased = Skirt: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sneakers: Annually (3.0/2.0)
+| Item_Purchased = Socks
+| | Age <= 32: Every_3_Months (2.0/1.0)
+| | Age > 32: Annually (2.0)
+| Item_Purchased = Sunglasses: Bi-Weekly (0.0)
+| Item_Purchased = Sweater
+| | Season = Fall: Weekly (1.0)
+| | Season = Spring: Bi-Weekly (3.0/1.0)
+| | Season = Summer: Fortnightly (2.0/1.0)
+| | Season = Winter: Fortnightly (1.0)
+| Item_Purchased = T-shirt: Fortnightly (2.0)
+Location = Indiana
+| Item_Purchased = Backpack: Annually (2.0/1.0)
+| Item_Purchased = Belt
+| | Purchase_Amount_(USD) <= 69: Every_3_Months (3.0/1.0)
+| | Purchase_Amount_(USD) > 69: Bi-Weekly (2.0)
+| Item_Purchased = Blouse: Every_3_Months (3.0/1.0)
+| Item_Purchased = Boots: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Coat: Weekly (3.0/1.0)
+| Item_Purchased = Dress: Weekly (0.0)
+| Item_Purchased = Gloves: Annually (3.0/2.0)
+| Item_Purchased = Handbag: Fortnightly (1.0)
+| Item_Purchased = Hat
+| | Customer_ID <= 1304: Every_3_Months (2.0/1.0)
+| | Customer_ID > 1304: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Hoodie: Monthly (1.0)
+| Item_Purchased = Jacket
+| | Age <= 58: Annually (2.0)
+| | Age > 58: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jeans
+| | Age <= 48: Weekly (2.0)
+| | Age > 48: Annually (2.0)
+| Item_Purchased = Jewelry
+| | Customer_ID <= 2713: Fortnightly (2.0)
+| | Customer_ID > 2713: Every_3_Months (2.0/1.0)
+| Item_Purchased = Pants: Weekly (3.0/1.0)
+| Item_Purchased = Sandals
+| | Customer_ID <= 2407: Weekly (2.0)
+| | Customer_ID > 2407: Quarterly (2.0)
+| Item_Purchased = Scarf
+| | Review_Rating <= 3.3: Bi-Weekly (2.0/1.0)
+| | Review_Rating > 3.3: Quarterly (2.0)
+| Item_Purchased = Shirt: Annually (3.0/2.0)
+| Item_Purchased = Shoes: Annually (2.0/1.0)
+| Item_Purchased = Shorts: Monthly (3.0/1.0)
+| Item_Purchased = Skirt
+| | Size = L: Bi-Weekly (3.0)
+| | Size = M: Annually (2.0/1.0)
+| | Size = S: Quarterly (1.0)
+| | Size = XL: Bi-Weekly (0.0)
+| Item_Purchased = Sneakers: Annually (1.0)
+| Item_Purchased = Socks
+| | Discount_Applied = No: Annually (3.0/1.0)
+| | Discount_Applied = Yes: Monthly (2.0)
+| Item_Purchased = Sunglasses: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sweater
+| | Gender = Female: Every_3_Months (2.0/1.0)
+| | Gender = Male: Fortnightly (3.0/1.0)
+| Item_Purchased = T-shirt: Annually (4.0/2.0)
+Location = Iowa
+| Color = Beige: Fortnightly (3.0/1.0)
+| Color = Black
+| | Purchase_Amount_(USD) <= 46: Monthly (2.0/1.0)
+| | Purchase_Amount_(USD) > 46: Annually (3.0/2.0)
+| Color = Blue: Quarterly (2.0)
+| Color = Brown: Quarterly (2.0)
+| Color = Charcoal: Annually (2.0/1.0)
+| Color = Cyan
+| | Size = L: Annually (0.0)
+| | Size = M: Every_3_Months (2.0/1.0)
+| | Size = S: Weekly (1.0)
+| | Size = XL: Annually (2.0/1.0)
+| Color = Gold: Weekly (1.0)
+| Color = Gray: Every_3_Months (2.0/1.0)
+| Color = Green
+| | Category = Accessories: Fortnightly (0.0)
+| | Category = Clothing: Monthly (2.0/1.0)
+| | Category = Footwear: Fortnightly (2.0)
+| | Category = Outerwear: Fortnightly (0.0)
+| Color = Indigo: Monthly (1.0)
+| Color = Lavender: Monthly (1.0)
+| Color = Magenta: Fortnightly (3.0/2.0)
+| Color = Maroon
+| | Purchase_Amount_(USD) <= 82: Bi-Weekly (2.0/1.0)
+| | Purchase_Amount_(USD) > 82: Every_3_Months (2.0)
+| Color = Olive
+| | Customer_ID <= 1305: Annually (2.0/1.0)
+| | Customer_ID > 1305: Bi-Weekly (2.0)
+| Color = Orange: Quarterly (2.0/1.0)
+| Color = Peach
+| | Category = Accessories: Annually (3.0/1.0)
+| | Category = Clothing: Quarterly (1.0)
+| | Category = Footwear: Every_3_Months (2.0/1.0)
+| | Category = Outerwear: Annually (0.0)
+| Color = Pink: Fortnightly (2.0/1.0)
+| Color = Purple: Annually (3.0/2.0)
+| Color = Red: Quarterly (3.0/1.0)
+| Color = Silver: Fortnightly (1.0)
+| Color = Teal: Weekly (3.0/1.0)
+| Color = Turquoise: Fortnightly (3.0/2.0)
+| Color = Violet: Bi-Weekly (1.0)
+| Color = White: Bi-Weekly (3.0/2.0)
+| Color = Yellow: Fortnightly (3.0/2.0)
+Location = Kansas
+| Item_Purchased = Backpack: Bi-Weekly (1.0)
+| Item_Purchased = Belt: Monthly (2.0/1.0)
+| Item_Purchased = Blouse
+| | Previous_Purchases <= 29: Bi-Weekly (3.0)
+| | Previous_Purchases > 29: Monthly (3.0/1.0)
+| Item_Purchased = Boots
+| | Shipping_Type = 2-Day_Shipping: Fortnightly (2.0/1.0)
+| | Shipping_Type = Express: Bi-Weekly (0.0)
+| | Shipping_Type = Free_Shipping: Bi-Weekly (0.0)
+| | Shipping_Type = Next_Day_Air: Bi-Weekly (0.0)
+| | Shipping_Type = Standard: Monthly (2.0/1.0)
+| | Shipping_Type = Store_Pickup: Bi-Weekly (1.0)
+| Item_Purchased = Coat: Every_3_Months (3.0/2.0)
+| Item_Purchased = Dress: Every_3_Months (2.0/1.0)
+| Item_Purchased = Gloves: Weekly (1.0)
+| Item_Purchased = Handbag: Bi-Weekly (0.0)
+| Item_Purchased = Hat: Monthly (3.0/1.0)
+| Item_Purchased = Hoodie: Annually (2.0/1.0)
+| Item_Purchased = Jacket: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Jeans: Bi-Weekly (0.0)
+| Item_Purchased = Jewelry
+| | Size = L: Quarterly (1.0)
+| | Size = M: Bi-Weekly (2.0)
+| | Size = S: Annually (0.0)
+| | Size = XL: Annually (2.0)
+| Item_Purchased = Pants: Weekly (3.0)
+| Item_Purchased = Sandals
+| | Gender = Female: Bi-Weekly (3.0/1.0)
+| | Gender = Male: Quarterly (3.0/1.0)
+| Item_Purchased = Scarf: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Shirt: Every_3_Months (3.0/2.0)
+| Item_Purchased = Shoes: Bi-Weekly (0.0)
+| Item_Purchased = Shorts: Annually (3.0/2.0)
+| Item_Purchased = Skirt: Bi-Weekly (0.0)
+| Item_Purchased = Sneakers: Annually (3.0/2.0)
+| Item_Purchased = Socks: Quarterly (3.0/1.0)
+| Item_Purchased = Sunglasses: Annually (3.0/2.0)
+| Item_Purchased = Sweater: Bi-Weekly (0.0)
+| Item_Purchased = T-shirt
+| | Age <= 41: Bi-Weekly (2.0/1.0)
+| | Age > 41: Fortnightly (2.0)
+Location = Kentucky
+| Item_Purchased = Backpack: Fortnightly (4.0/1.0)
+| Item_Purchased = Belt: Annually (3.0/2.0)
+| Item_Purchased = Blouse: Fortnightly (3.0/1.0)
+| Item_Purchased = Boots: Quarterly (2.0/1.0)
+| Item_Purchased = Coat
+| | Season = Fall: Bi-Weekly (1.0)
+| | Season = Spring: Every_3_Months (3.0/1.0)
+| | Season = Summer: Every_3_Months (0.0)
+| | Season = Winter: Fortnightly (2.0/1.0)
+| Item_Purchased = Dress: Annually (3.0/1.0)
+| Item_Purchased = Gloves: Monthly (3.0/2.0)
+| Item_Purchased = Handbag
+| | Season = Fall: Monthly (1.0)
+| | Season = Spring: Bi-Weekly (3.0/1.0)
+| | Season = Summer: Bi-Weekly (1.0)
+| | Season = Winter: Monthly (2.0)
+| Item_Purchased = Hat
+| | Previous_Purchases <= 21: Monthly (2.0)
+| | Previous_Purchases > 21: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Hoodie: Bi-Weekly (0.0)
+| Item_Purchased = Jacket
+| | Customer_ID <= 1611: Weekly (2.0)
+| | Customer_ID > 1611: Fortnightly (2.0/1.0)
+| Item_Purchased = Jeans: Annually (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Season = Fall: Bi-Weekly (0.0)
+| | Season = Spring: Annually (2.0)
+| | Season = Summer: Bi-Weekly (1.0)
+| | Season = Winter: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Pants: Fortnightly (3.0/2.0)
+| Item_Purchased = Sandals: Bi-Weekly (2.0)
+| Item_Purchased = Scarf
+| | Gender = Female: Annually (2.0/1.0)
+| | Gender = Male: Fortnightly (3.0/2.0)
+| Item_Purchased = Shirt
+| | Gender = Female: Fortnightly (3.0/2.0)
+| | Gender = Male: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Shoes: Fortnightly (1.0)
+| Item_Purchased = Shorts: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Skirt: Annually (2.0)
+| Item_Purchased = Sneakers: Bi-Weekly (0.0)
+| Item_Purchased = Socks: Quarterly (1.0)
+| Item_Purchased = Sunglasses: Quarterly (2.0)
+| Item_Purchased = Sweater
+| | Size = L: Bi-Weekly (2.0/1.0)
+| | Size = M
+| | | Customer_ID <= 2190: Annually (2.0/1.0)
+| | | Customer_ID > 2190: Weekly (2.0)
+| | Size = S: Monthly (1.0)
+| | Size = XL: Weekly (0.0)
+| Item_Purchased = T-shirt: Bi-Weekly (0.0)
+Location = Louisiana
+| Color = Beige: Annually (3.0/2.0)
+| Color = Black
+| | Size = L
+| | | Customer_ID <= 3055: Monthly (2.0)
+| | | Customer_ID > 3055: Quarterly (2.0/1.0)
+| | Size = M: Every_3_Months (2.0)
+| | Size = S: Every_3_Months (0.0)
+| | Size = XL: Every_3_Months (0.0)
+| Color = Blue: Monthly (2.0/1.0)
+| Color = Brown
+| | Customer_ID <= 1390: Quarterly (2.0/1.0)
+| | Customer_ID > 1390: Every_3_Months (2.0/1.0)
+| Color = Charcoal: Bi-Weekly (3.0/2.0)
+| Color = Cyan: Every_3_Months (2.0/1.0)
+| Color = Gold: Annually (2.0/1.0)
+| Color = Gray: Weekly (1.0)
+| Color = Green: Monthly (3.0/2.0)
+| Color = Indigo
+| | Gender = Female: Every_3_Months (2.0/1.0)
+| | Gender = Male: Quarterly (3.0/1.0)
+| Color = Lavender: Annually (3.0/2.0)
+| Color = Magenta: Fortnightly (2.0)
+| Color = Maroon: Quarterly (1.0)
+| Color = Olive
+| | Gender = Female: Every_3_Months (2.0/1.0)
+| | Gender = Male: Bi-Weekly (3.0/1.0)
+| Color = Orange: Annually (1.0)
+| Color = Peach: Annually (3.0/2.0)
+| Color = Pink: Quarterly (3.0/1.0)
+| Color = Purple
+| | Shipping_Type = 2-Day_Shipping: Every_3_Months (2.0/1.0)
+| | Shipping_Type = Express: Fortnightly (0.0)
+| | Shipping_Type = Free_Shipping: Fortnightly (0.0)
+| | Shipping_Type = Next_Day_Air
+| | | Customer_ID <= 746: Annually (2.0/1.0)
+| | | Customer_ID > 746: Fortnightly (2.0)
+| | Shipping_Type = Standard: Fortnightly (0.0)
+| | Shipping_Type = Store_Pickup: Fortnightly (0.0)
+| Color = Red: Annually (2.0/1.0)
+| Color = Silver
+| | Previous_Purchases <= 16: Fortnightly (3.0/1.0)
+| | Previous_Purchases > 16: Every_3_Months (4.0/2.0)
+| Color = Teal: Annually (2.0/1.0)
+| Color = Turquoise
+| | Shipping_Type = 2-Day_Shipping: Monthly (2.0)
+| | Shipping_Type = Express: Fortnightly (1.0)
+| | Shipping_Type = Free_Shipping: Weekly (1.0)
+| | Shipping_Type = Next_Day_Air: Fortnightly (2.0/1.0)
+| | Shipping_Type = Standard: Every_3_Months (1.0)
+| | Shipping_Type = Store_Pickup: Fortnightly (0.0)
+| Color = Violet: Quarterly (1.0)
+| Color = White
+| | Customer_ID <= 1303: Weekly (2.0)
+| | Customer_ID > 1303: Quarterly (2.0)
+| Color = Yellow
+| | Discount_Applied = No: Fortnightly (3.0/1.0)
+| | Discount_Applied = Yes: Weekly (3.0/1.0)
+Location = Maine
+| Item_Purchased = Backpack: Every_3_Months (0.0)
+| Item_Purchased = Belt: Fortnightly (1.0)
+| Item_Purchased = Blouse: Every_3_Months (4.0/1.0)
+| Item_Purchased = Boots: Quarterly (5.0/3.0)
+| Item_Purchased = Coat: Annually (3.0/2.0)
+| Item_Purchased = Dress: Monthly (1.0)
+| Item_Purchased = Gloves: Annually (2.0/1.0)
+| Item_Purchased = Handbag: Monthly (3.0/2.0)
+| Item_Purchased = Hat: Fortnightly (3.0/1.0)
+| Item_Purchased = Hoodie: Monthly (1.0)
+| Item_Purchased = Jacket
+| | Review_Rating <= 3.8: Weekly (2.0)
+| | Review_Rating > 3.8: Every_3_Months (2.0/1.0)
+| Item_Purchased = Jeans: Annually (3.0/2.0)
+| Item_Purchased = Jewelry: Every_3_Months (2.0/1.0)
+| Item_Purchased = Pants
+| | Customer_ID <= 3370: Annually (2.0/1.0)
+| | Customer_ID > 3370: Monthly (2.0)
+| Item_Purchased = Sandals: Fortnightly (2.0/1.0)
+| Item_Purchased = Scarf
+| | Purchase_Amount_(USD) <= 51: Every_3_Months (2.0)
+| | Purchase_Amount_(USD) > 51: Annually (2.0)
+| Item_Purchased = Shirt: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Shoes
+| | Purchase_Amount_(USD) <= 65: Fortnightly (4.0/1.0)
+| | Purchase_Amount_(USD) > 65: Every_3_Months (3.0/2.0)
+| Item_Purchased = Shorts: Every_3_Months (3.0/2.0)
+| Item_Purchased = Skirt: Quarterly (2.0/1.0)
+| Item_Purchased = Sneakers: Annually (3.0/2.0)
+| Item_Purchased = Socks
+| | Payment_Method = Bank_Transfer: Quarterly (1.0)
+| | Payment_Method = Cash: Fortnightly (0.0)
+| | Payment_Method = Credit_Card: Fortnightly (0.0)
+| | Payment_Method = Debit_Card: Annually (2.0/1.0)
+| | Payment_Method = PayPal: Fortnightly (0.0)
+| | Payment_Method = Venmo: Fortnightly (3.0/1.0)
+| Item_Purchased = Sunglasses
+| | Customer_ID <= 2283: Annually (2.0/1.0)
+| | Customer_ID > 2283: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sweater
+| | Subscription_Status = No: Every_3_Months (4.0/1.0)
+| | Subscription_Status = Yes: Fortnightly (2.0/1.0)
+| Item_Purchased = T-shirt: Bi-Weekly (2.0/1.0)
+Location = Maryland
+| Item_Purchased = Backpack: Quarterly (1.0)
+| Item_Purchased = Belt
+| | Discount_Applied = No: Annually (2.0/1.0)
+| | Discount_Applied = Yes: Quarterly (3.0/1.0)
+| Item_Purchased = Blouse: Bi-Weekly (4.0/2.0)
+| Item_Purchased = Boots: Every_3_Months (3.0/2.0)
+| Item_Purchased = Coat: Fortnightly (3.0/2.0)
+| Item_Purchased = Dress
+| | Customer_ID <= 2274: Monthly (2.0/1.0)
+| | Customer_ID > 2274: Annually (2.0)
+| Item_Purchased = Gloves: Monthly (4.0/1.0)
+| Item_Purchased = Handbag: Weekly (3.0/1.0)
+| Item_Purchased = Hat: Fortnightly (1.0)
+| Item_Purchased = Hoodie: Annually (3.0/2.0)
+| Item_Purchased = Jacket
+| | Age <= 41: Bi-Weekly (2.0/1.0)
+| | Age > 41: Monthly (3.0/1.0)
+| Item_Purchased = Jeans: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Jewelry: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Pants: Fortnightly (1.0)
+| Item_Purchased = Sandals
+| | Size = L: Annually (1.0)
+| | Size = M: Weekly (3.0/1.0)
+| | Size = S: Every_3_Months (2.0/1.0)
+| | Size = XL: Annually (0.0)
+| Item_Purchased = Scarf
+| | Gender = Female: Quarterly (2.0)
+| | Gender = Male: Annually (3.0/1.0)
+| Item_Purchased = Shirt: Bi-Weekly (1.0)
+| Item_Purchased = Shoes: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Shorts: Monthly (1.0)
+| Item_Purchased = Skirt
+| | Gender = Female: Weekly (2.0)
+| | Gender = Male
+| | | Season = Fall: Every_3_Months (3.0)
+| | | Season = Spring: Annually (2.0/1.0)
+| | | Season = Summer: Every_3_Months (0.0)
+| | | Season = Winter: Every_3_Months (0.0)
+| Item_Purchased = Sneakers
+| | Age <= 38: Annually (2.0/1.0)
+| | Age > 38: Weekly (3.0/1.0)
+| Item_Purchased = Socks
+| | Customer_ID <= 1838: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1838: Annually (2.0/1.0)
+| Item_Purchased = Sunglasses
+| | Shipping_Type = 2-Day_Shipping: Bi-Weekly (0.0)
+| | Shipping_Type = Express: Annually (2.0/1.0)
+| | Shipping_Type = Free_Shipping: Bi-Weekly (0.0)
+| | Shipping_Type = Next_Day_Air: Bi-Weekly (3.0/1.0)
+| | Shipping_Type = Standard: Bi-Weekly (0.0)
+| | Shipping_Type = Store_Pickup: Bi-Weekly (0.0)
+| Item_Purchased = Sweater: Annually (2.0/1.0)
+| Item_Purchased = T-shirt: Every_3_Months (4.0/1.0)
+Location = Massachusetts
+| Color = Beige
+| | Size = L: Monthly (1.0)
+| | Size = M: Weekly (2.0)
+| | Size = S: Fortnightly (3.0/1.0)
+| | Size = XL: Fortnightly (0.0)
+| Color = Black: Bi-Weekly (3.0/2.0)
+| Color = Blue: Fortnightly (3.0/2.0)
+| Color = Brown: Bi-Weekly (2.0/1.0)
+| Color = Charcoal: Monthly (2.0)
+| Color = Cyan: Bi-Weekly (2.0/1.0)
+| Color = Gold: Annually (1.0)
+| Color = Gray: Every_3_Months (1.0)
+| Color = Green
+| | Season = Fall: Fortnightly (2.0/1.0)
+| | Season = Spring: Annually (2.0/1.0)
+| | Season = Summer: Bi-Weekly (0.0)
+| | Season = Winter: Every_3_Months (3.0/1.0)
+| Color = Indigo: Fortnightly (2.0/1.0)
+| Color = Lavender: Weekly (1.0)
+| Color = Magenta
+| | Age <= 50: Quarterly (2.0)
+| | Age > 50: Annually (2.0/1.0)
+| Color = Maroon: Fortnightly (2.0/1.0)
+| Color = Olive
+| | Category = Accessories: Fortnightly (2.0/1.0)
+| | Category = Clothing: Every_3_Months (2.0)
+| | Category = Footwear: Monthly (1.0)
+| | Category = Outerwear: Every_3_Months (0.0)
+| Color = Orange: Annually (2.0)
+| Color = Peach: Every_3_Months (3.0/2.0)
+| Color = Pink: Bi-Weekly (1.0)
+| Color = Purple
+| | Customer_ID <= 975: Annually (2.0/1.0)
+| | Customer_ID > 975: Bi-Weekly (2.0/1.0)
+| Color = Red: Monthly (3.0/1.0)
+| Color = Silver: Bi-Weekly (3.0/1.0)
+| Color = Teal
+| | Category = Accessories: Monthly (0.0)
+| | Category = Clothing: Monthly (3.0/1.0)
+| | Category = Footwear: Every_3_Months (2.0/1.0)
+| | Category = Outerwear: Monthly (0.0)
+| Color = Turquoise: Fortnightly (2.0/1.0)
+| Color = Violet: Bi-Weekly (2.0/1.0)
+| Color = White: Monthly (3.0/1.0)
+| Color = Yellow: Annually (3.0/2.0)
+Location = Michigan
+| Item_Purchased = Backpack
+| | Customer_ID <= 1473: Bi-Weekly (2.0)
+| | Customer_ID > 1473: Annually (2.0/1.0)
+| Item_Purchased = Belt
+| | Customer_ID <= 1663: Monthly (2.0)
+| | Customer_ID > 1663: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Blouse: Annually (3.0/1.0)
+| Item_Purchased = Boots: Annually (2.0/1.0)
+| Item_Purchased = Coat: Quarterly (1.0)
+| Item_Purchased = Dress
+| | Customer_ID <= 1667: Monthly (2.0/1.0)
+| | Customer_ID > 1667: Annually (2.0/1.0)
+| Item_Purchased = Gloves: Quarterly (0.0)
+| Item_Purchased = Handbag: Fortnightly (2.0/1.0)
+| Item_Purchased = Hat: Bi-Weekly (1.0)
+| Item_Purchased = Hoodie: Every_3_Months (2.0/1.0)
+| Item_Purchased = Jacket
+| | Review_Rating <= 3.8: Annually (2.0/1.0)
+| | Review_Rating > 3.8: Quarterly (5.0/1.0)
+| Item_Purchased = Jeans: Annually (2.0/1.0)
+| Item_Purchased = Jewelry: Fortnightly (1.0)
+| Item_Purchased = Pants
+| | Purchase_Amount_(USD) <= 71: Every_3_Months (2.0)
+| | Purchase_Amount_(USD) > 71: Monthly (2.0/1.0)
+| Item_Purchased = Sandals
+| | Color = Beige: Every_3_Months (0.0)
+| | Color = Black: Every_3_Months (1.0)
+| | Color = Blue: Every_3_Months (0.0)
+| | Color = Brown: Every_3_Months (0.0)
+| | Color = Charcoal: Every_3_Months (0.0)
+| | Color = Cyan: Every_3_Months (0.0)
+| | Color = Gold: Every_3_Months (0.0)
+| | Color = Gray: Every_3_Months (0.0)
+| | Color = Green: Every_3_Months (0.0)
+| | Color = Indigo: Every_3_Months (0.0)
+| | Color = Lavender: Every_3_Months (0.0)
+| | Color = Magenta: Every_3_Months (0.0)
+| | Color = Maroon: Every_3_Months (0.0)
+| | Color = Olive: Every_3_Months (0.0)
+| | Color = Orange: Fortnightly (2.0/1.0)
+| | Color = Peach: Every_3_Months (0.0)
+| | Color = Pink: Every_3_Months (0.0)
+| | Color = Purple: Quarterly (1.0)
+| | Color = Red: Annually (1.0)
+| | Color = Silver: Every_3_Months (0.0)
+| | Color = Teal: Every_3_Months (2.0)
+| | Color = Turquoise: Fortnightly (1.0)
+| | Color = Violet: Monthly (1.0)
+| | Color = White: Every_3_Months (0.0)
+| | Color = Yellow: Every_3_Months (0.0)
+| Item_Purchased = Scarf: Monthly (1.0)
+| Item_Purchased = Shirt
+| | Customer_ID <= 2140: Annually (2.0/1.0)
+| | Customer_ID > 2140: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Shoes: Quarterly (1.0)
+| Item_Purchased = Shorts: Annually (2.0/1.0)
+| Item_Purchased = Skirt: Every_3_Months (3.0/1.0)
+| Item_Purchased = Sneakers: Every_3_Months (3.0/2.0)
+| Item_Purchased = Socks: Quarterly (0.0)
+| Item_Purchased = Sunglasses
+| | Review_Rating <= 3.9
+| | | Customer_ID <= 1641: Quarterly (2.0)
+| | | Customer_ID > 1641: Annually (2.0/1.0)
+| | Review_Rating > 3.9: Fortnightly (2.0)
+| Item_Purchased = Sweater: Annually (3.0/2.0)
+| Item_Purchased = T-shirt: Annually (3.0/2.0)
+Location = Minnesota
+| Color = Beige
+| | Gender = Female: Fortnightly (2.0)
+| | Gender = Male: Bi-Weekly (3.0/2.0)
+| Color = Black: Bi-Weekly (3.0/2.0)
+| Color = Blue
+| | Subscription_Status = No: Fortnightly (3.0/2.0)
+| | Subscription_Status = Yes: Quarterly (2.0)
+| Color = Brown
+| | Customer_ID <= 3454: Every_3_Months (2.0/1.0)
+| | Customer_ID > 3454: Fortnightly (2.0/1.0)
+| Color = Charcoal: Annually (3.0/2.0)
+| Color = Cyan: Monthly (0.0)
+| Color = Gold: Every_3_Months (3.0/2.0)
+| Color = Gray: Fortnightly (4.0/1.0)
+| Color = Green: Monthly (0.0)
+| Color = Indigo: Monthly (1.0)
+| Color = Lavender: Annually (3.0/2.0)
+| Color = Magenta
+| | Customer_ID <= 2586: Every_3_Months (3.0/1.0)
+| | Customer_ID > 2586: Annually (2.0/1.0)
+| Color = Maroon: Annually (3.0/2.0)
+| Color = Olive: Bi-Weekly (3.0/2.0)
+| Color = Orange
+| | Age <= 48
+| | | Purchase_Amount_(USD) <= 63: Every_3_Months (2.0/1.0)
+| | | Purchase_Amount_(USD) > 63: Annually (2.0)
+| | Age > 48: Quarterly (2.0)
+| Color = Peach: Monthly (2.0/1.0)
+| Color = Pink
+| | Review_Rating <= 4.3: Monthly (2.0)
+| | Review_Rating > 4.3: Bi-Weekly (2.0/1.0)
+| Color = Purple
+| | Payment_Method = Bank_Transfer: Fortnightly (1.0)
+| | Payment_Method = Cash: Fortnightly (1.0)
+| | Payment_Method = Credit_Card: Annually (0.0)
+| | Payment_Method = Debit_Card: Annually (2.0/1.0)
+| | Payment_Method = PayPal: Weekly (1.0)
+| | Payment_Method = Venmo
+| | | Customer_ID <= 1980: Bi-Weekly (2.0)
+| | | Customer_ID > 1980: Annually (2.0/1.0)
+| Color = Red: Quarterly (2.0/1.0)
+| Color = Silver
+| | Customer_ID <= 2161: Weekly (2.0)
+| | Customer_ID > 2161: Annually (2.0/1.0)
+| Color = Teal
+| | Season = Fall: Every_3_Months (0.0)
+| | Season = Spring: Fortnightly (2.0/1.0)
+| | Season = Summer: Every_3_Months (4.0/1.0)
+| | Season = Winter: Every_3_Months (0.0)
+| Color = Turquoise
+| | Size = L: Fortnightly (2.0/1.0)
+| | Size = M: Monthly (2.0)
+| | Size = S: Monthly (0.0)
+| | Size = XL: Monthly (0.0)
+| Color = Violet
+| | Gender = Female: Monthly (2.0)
+| | Gender = Male: Annually (3.0/2.0)
+| Color = White: Monthly (2.0)
+| Color = Yellow: Fortnightly (2.0/1.0)
+Location = Mississippi
+| Color = Beige: Fortnightly (3.0/2.0)
+| Color = Black: Fortnightly (2.0/1.0)
+| Color = Blue
+| | Age <= 67: Bi-Weekly (3.0/2.0)
+| | Age > 67: Every_3_Months (2.0)
+| Color = Brown: Weekly (1.0)
+| Color = Charcoal: Fortnightly (3.0/2.0)
+| Color = Cyan: Annually (3.0/2.0)
+| Color = Gold: Fortnightly (0.0)
+| Color = Gray: Monthly (2.0/1.0)
+| Color = Green: Every_3_Months (3.0/1.0)
+| Color = Indigo: Bi-Weekly (6.0/4.0)
+| Color = Lavender: Monthly (3.0/2.0)
+| Color = Magenta
+| | Review_Rating <= 3.5: Annually (2.0/1.0)
+| | Review_Rating > 3.5: Fortnightly (3.0/1.0)
+| Color = Maroon: Quarterly (5.0/1.0)
+| Color = Olive: Annually (3.0/2.0)
+| Color = Orange
+| | Purchase_Amount_(USD) <= 54: Monthly (2.0)
+| | Purchase_Amount_(USD) > 54: Fortnightly (3.0/1.0)
+| Color = Peach
+| | Review_Rating <= 4.2: Weekly (3.0/1.0)
+| | Review_Rating > 4.2: Bi-Weekly (2.0/1.0)
+| Color = Pink
+| | Review_Rating <= 4.1: Every_3_Months (2.0/1.0)
+| | Review_Rating > 4.1: Monthly (3.0/1.0)
+| Color = Purple
+| | Customer_ID <= 1655: Every_3_Months (2.0/1.0)
+| | Customer_ID > 1655: Annually (2.0/1.0)
+| Color = Red: Bi-Weekly (2.0/1.0)
+| Color = Silver: Annually (2.0/1.0)
+| Color = Teal: Quarterly (3.0/1.0)
+| Color = Turquoise: Fortnightly (4.0/1.0)
+| Color = Violet: Annually (3.0/2.0)
+| Color = White: Annually (2.0/1.0)
+| Color = Yellow: Quarterly (1.0)
+Location = Missouri
+| Color = Beige: Annually (3.0/2.0)
+| Color = Black
+| | Customer_ID <= 3064: Annually (2.0/1.0)
+| | Customer_ID > 3064: Quarterly (3.0/1.0)
+| Color = Blue: Annually (4.0/1.0)
+| Color = Brown
+| | Review_Rating <= 3.5: Fortnightly (3.0/2.0)
+| | Review_Rating > 3.5: Every_3_Months (4.0/1.0)
+| Color = Charcoal: Fortnightly (3.0/2.0)
+| Color = Cyan: Bi-Weekly (3.0/2.0)
+| Color = Gold: Quarterly (0.0)
+| Color = Gray: Fortnightly (2.0/1.0)
+| Color = Green: Annually (2.0/1.0)
+| Color = Indigo: Bi-Weekly (2.0/1.0)
+| Color = Lavender: Annually (3.0/2.0)
+| Color = Magenta
+| | Purchase_Amount_(USD) <= 46: Quarterly (2.0/1.0)
+| | Purchase_Amount_(USD) > 46: Annually (2.0)
+| Color = Maroon: Annually (3.0/2.0)
+| Color = Olive
+| | Purchase_Amount_(USD) <= 62: Bi-Weekly (2.0)
+| | Purchase_Amount_(USD) > 62: Quarterly (4.0)
+| Color = Orange: Bi-Weekly (3.0/2.0)
+| Color = Peach: Weekly (2.0)
+| Color = Pink
+| | Age <= 42: Annually (2.0/1.0)
+| | Age > 42: Quarterly (3.0)
+| Color = Purple: Bi-Weekly (1.0)
+| Color = Red: Quarterly (3.0/1.0)
+| Color = Silver: Annually (3.0/2.0)
+| Color = Teal: Quarterly (3.0/1.0)
+| Color = Turquoise: Fortnightly (1.0)
+| Color = Violet
+| | Age <= 59: Weekly (3.0/1.0)
+| | Age > 59: Monthly (2.0)
+| Color = White: Every_3_Months (2.0/1.0)
+| Color = Yellow
+| | Size = L: Monthly (1.0)
+| | Size = M: Fortnightly (3.0/1.0)
+| | Size = S: Quarterly (2.0/1.0)
+| | Size = XL: Fortnightly (0.0)
+Location = Montana
+| Color = Beige: Bi-Weekly (2.0/1.0)
+| Color = Black: Weekly (5.0/1.0)
+| Color = Blue: Fortnightly (1.0)
+| Color = Brown
+| | Season = Fall: Annually (2.0)
+| | Season = Spring: Fortnightly (3.0/1.0)
+| | Season = Summer: Annually (0.0)
+| | Season = Winter: Annually (0.0)
+| Color = Charcoal
+| | Customer_ID <= 1656: Fortnightly (2.0/1.0)
+| | Customer_ID > 1656: Every_3_Months (2.0/1.0)
+| Color = Cyan
+| | Size = L: Every_3_Months (2.0)
+| | Size = M: Every_3_Months (0.0)
+| | Size = S: Bi-Weekly (2.0/1.0)
+| | Size = XL: Every_3_Months (0.0)
+| Color = Gold: Every_3_Months (2.0/1.0)
+| Color = Gray
+| | Gender = Female: Annually (3.0/2.0)
+| | Gender = Male
+| | | Age <= 54: Every_3_Months (2.0/1.0)
+| | | Age > 54: Quarterly (2.0)
+| Color = Green
+| | Customer_ID <= 2537: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2537: Monthly (2.0)
+| Color = Indigo: Fortnightly (4.0/1.0)
+| Color = Lavender: Every_3_Months (1.0)
+| Color = Magenta: Bi-Weekly (4.0/1.0)
+| Color = Maroon: Annually (3.0/2.0)
+| Color = Olive: Monthly (6.0/3.0)
+| Color = Orange
+| | Size = L: Bi-Weekly (0.0)
+| | Size = M: Bi-Weekly (4.0/2.0)
+| | Size = S: Every_3_Months (2.0/1.0)
+| | Size = XL: Annually (1.0)
+| Color = Peach: Every_3_Months (2.0/1.0)
+| Color = Pink
+| | Gender = Female: Annually (3.0/1.0)
+| | Gender = Male: Monthly (2.0/1.0)
+| Color = Purple: Annually (3.0/1.0)
+| Color = Red
+| | Discount_Applied = No: Fortnightly (3.0/1.0)
+| | Discount_Applied = Yes: Annually (2.0/1.0)
+| Color = Silver: Every_3_Months (3.0/1.0)
+| Color = Teal: Annually (2.0/1.0)
+| Color = Turquoise: Fortnightly (2.0/1.0)
+| Color = Violet
+| | Payment_Method = Bank_Transfer: Annually (0.0)
+| | Payment_Method = Cash: Fortnightly (1.0)
+| | Payment_Method = Credit_Card: Monthly (1.0)
+| | Payment_Method = Debit_Card: Annually (0.0)
+| | Payment_Method = PayPal: Bi-Weekly (2.0/1.0)
+| | Payment_Method = Venmo: Annually (2.0)
+| Color = White
+| | Customer_ID <= 1259: Annually (2.0/1.0)
+| | Customer_ID > 1259: Every_3_Months (2.0/1.0)
+| Color = Yellow
+| | Purchase_Amount_(USD) <= 61: Annually (3.0/1.0)
+| | Purchase_Amount_(USD) > 61: Quarterly (2.0)
+Location = Nebraska
+| Item_Purchased = Backpack
+| | Gender = Female: Fortnightly (3.0/1.0)
+| | Gender = Male: Every_3_Months (5.0/1.0)
+| Item_Purchased = Belt
+| | Purchase_Amount_(USD) <= 68: Fortnightly (2.0/1.0)
+| | Purchase_Amount_(USD) > 68: Monthly (2.0)
+| Item_Purchased = Blouse: Annually (1.0)
+| Item_Purchased = Boots
+| | Purchase_Amount_(USD) <= 54: Quarterly (2.0)
+| | Purchase_Amount_(USD) > 54: Fortnightly (3.0/1.0)
+| Item_Purchased = Coat: Fortnightly (3.0/1.0)
+| Item_Purchased = Dress: Fortnightly (3.0/2.0)
+| Item_Purchased = Gloves
+| | Review_Rating <= 3.7: Fortnightly (2.0)
+| | Review_Rating > 3.7: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Handbag
+| | Purchase_Amount_(USD) <= 53: Annually (2.0/1.0)
+| | Purchase_Amount_(USD) > 53: Every_3_Months (2.0)
+| Item_Purchased = Hat: Annually (4.0/1.0)
+| Item_Purchased = Hoodie: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jacket: Fortnightly (1.0)
+| Item_Purchased = Jeans: Monthly (3.0/1.0)
+| Item_Purchased = Jewelry
+| | Size = L: Annually (2.0)
+| | Size = M: Bi-Weekly (2.0)
+| | Size = S: Annually (0.0)
+| | Size = XL: Monthly (2.0/1.0)
+| Item_Purchased = Pants
+| | Gender = Female: Monthly (2.0)
+| | Gender = Male: Every_3_Months (3.0/2.0)
+| Item_Purchased = Sandals
+| | Discount_Applied = No: Every_3_Months (4.0/1.0)
+| | Discount_Applied = Yes: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Scarf: Annually (3.0/1.0)
+| Item_Purchased = Shirt
+| | Purchase_Amount_(USD) <= 88: Annually (2.0)
+| | Purchase_Amount_(USD) > 88: Weekly (2.0)
+| Item_Purchased = Shoes
+| | Purchase_Amount_(USD) <= 80: Every_3_Months (3.0/1.0)
+| | Purchase_Amount_(USD) > 80: Annually (2.0/1.0)
+| Item_Purchased = Shorts: Every_3_Months (3.0/1.0)
+| Item_Purchased = Skirt: Fortnightly (2.0)
+| Item_Purchased = Sneakers: Every_3_Months (0.0)
+| Item_Purchased = Socks: Annually (3.0/2.0)
+| Item_Purchased = Sunglasses: Monthly (4.0/2.0)
+| Item_Purchased = Sweater: Annually (3.0/2.0)
+| Item_Purchased = T-shirt: Bi-Weekly (1.0)
+Location = Nevada
+| Item_Purchased = Backpack
+| | Shipping_Type = 2-Day_Shipping: Every_3_Months (0.0)
+| | Shipping_Type = Express: Annually (2.0/1.0)
+| | Shipping_Type = Free_Shipping: Weekly (1.0)
+| | Shipping_Type = Next_Day_Air: Every_3_Months (4.0/1.0)
+| | Shipping_Type = Standard: Fortnightly (2.0/1.0)
+| | Shipping_Type = Store_Pickup: Bi-Weekly (1.0)
+| Item_Purchased = Belt
+| | Size = L: Annually (3.0/1.0)
+| | Size = M: Annually (2.0/1.0)
+| | Size = S: Every_3_Months (2.0)
+| | Size = XL: Annually (0.0)
+| Item_Purchased = Blouse: Annually (3.0/1.0)
+| Item_Purchased = Boots
+| | Review_Rating <= 4.6: Quarterly (2.0)
+| | Review_Rating > 4.6: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Coat: Annually (2.0/1.0)
+| Item_Purchased = Dress: Monthly (3.0/1.0)
+| Item_Purchased = Gloves: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Handbag: Annually (3.0/2.0)
+| Item_Purchased = Hat: Quarterly (1.0)
+| Item_Purchased = Hoodie
+| | Customer_ID <= 2640: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2640: Monthly (2.0)
+| Item_Purchased = Jacket: Every_3_Months (3.0/1.0)
+| Item_Purchased = Jeans: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Size = L: Weekly (1.0)
+| | Size = M: Annually (2.0/1.0)
+| | Size = S: Monthly (2.0)
+| | Size = XL: Monthly (0.0)
+| Item_Purchased = Pants: Weekly (3.0/1.0)
+| Item_Purchased = Sandals: Monthly (1.0)
+| Item_Purchased = Scarf: Bi-Weekly (0.0)
+| Item_Purchased = Shirt: Monthly (2.0)
+| Item_Purchased = Shoes
+| | Review_Rating <= 4.5: Annually (2.0/1.0)
+| | Review_Rating > 4.5: Bi-Weekly (2.0)
+| Item_Purchased = Shorts
+| | Customer_ID <= 1833: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1833: Weekly (3.0/1.0)
+| Item_Purchased = Skirt: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sneakers: Annually (3.0/2.0)
+| Item_Purchased = Socks
+| | Shipping_Type = 2-Day_Shipping: Monthly (3.0/1.0)
+| | Shipping_Type = Express: Bi-Weekly (1.0)
+| | Shipping_Type = Free_Shipping: Bi-Weekly (0.0)
+| | Shipping_Type = Next_Day_Air: Quarterly (2.0)
+| | Shipping_Type = Standard: Weekly (1.0)
+| | Shipping_Type = Store_Pickup: Bi-Weekly (0.0)
+| Item_Purchased = Sunglasses
+| | Customer_ID <= 2400: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2400: Fortnightly (2.0/1.0)
+| Item_Purchased = Sweater
+| | Customer_ID <= 3040: Annually (2.0/1.0)
+| | Customer_ID > 3040: Bi-Weekly (2.0/1.0)
+| Item_Purchased = T-shirt: Annually (2.0/1.0)
+Location = New_Hampshire
+| Color = Beige
+| | Customer_ID <= 1611: Annually (2.0/1.0)
+| | Customer_ID > 1611: Monthly (2.0/1.0)
+| Color = Black: Quarterly (2.0)
+| Color = Blue
+| | Previous_Purchases <= 33: Bi-Weekly (2.0)
+| | Previous_Purchases > 33: Every_3_Months (2.0)
+| Color = Brown: Monthly (1.0)
+| Color = Charcoal: Monthly (3.0/1.0)
+| Color = Cyan
+| | Size = L: Fortnightly (2.0)
+| | Size = M: Fortnightly (0.0)
+| | Size = S: Bi-Weekly (2.0/1.0)
+| | Size = XL: Fortnightly (0.0)
+| Color = Gold
+| | Gender = Female: Bi-Weekly (2.0)
+| | Gender = Male: Quarterly (3.0/1.0)
+| Color = Gray
+| | Size = L: Every_3_Months (2.0)
+| | Size = M: Annually (2.0/1.0)
+| | Size = S: Fortnightly (1.0)
+| | Size = XL: Every_3_Months (0.0)
+| Color = Green: Every_3_Months (3.0/1.0)
+| Color = Indigo: Annually (2.0/1.0)
+| Color = Lavender: Monthly (2.0/1.0)
+| Color = Magenta: Bi-Weekly (3.0/2.0)
+| Color = Maroon: Bi-Weekly (1.0)
+| Color = Olive: Monthly (0.0)
+| Color = Orange: Fortnightly (1.0)
+| Color = Peach
+| | Age <= 43: Monthly (2.0)
+| | Age > 43: Annually (2.0/1.0)
+| Color = Pink
+| | Previous_Purchases <= 26: Annually (3.0/1.0)
+| | Previous_Purchases > 26: Quarterly (2.0/1.0)
+| Color = Purple: Monthly (2.0/1.0)
+| Color = Red: Fortnightly (3.0/2.0)
+| Color = Silver: Quarterly (2.0/1.0)
+| Color = Teal: Bi-Weekly (1.0)
+| Color = Turquoise: Fortnightly (2.0/1.0)
+| Color = Violet
+| | Customer_ID <= 1199: Every_3_Months (2.0/1.0)
+| | Customer_ID > 1199: Monthly (2.0/1.0)
+| Color = White: Annually (3.0/1.0)
+| Color = Yellow
+| | Customer_ID <= 2429: Quarterly (2.0/1.0)
+| | Customer_ID > 2429: Annually (3.0)
+Location = New_Jersey
+| Color = Beige
+| | Purchase_Amount_(USD) <= 76: Fortnightly (3.0/1.0)
+| | Purchase_Amount_(USD) > 76: Quarterly (3.0)
+| Color = Black: Monthly (1.0)
+| Color = Blue: Bi-Weekly (3.0/2.0)
+| Color = Brown: Annually (2.0/1.0)
+| Color = Charcoal: Quarterly (1.0)
+| Color = Cyan: Annually (3.0/2.0)
+| Color = Gold
+| | Size = L: Bi-Weekly (2.0/1.0)
+| | Size = M: Every_3_Months (2.0)
+| | Size = S: Bi-Weekly (1.0)
+| | Size = XL: Annually (1.0)
+| Color = Gray: Bi-Weekly (2.0/1.0)
+| Color = Green: Quarterly (2.0)
+| Color = Indigo: Bi-Weekly (3.0/1.0)
+| Color = Lavender: Annually (3.0/2.0)
+| Color = Magenta: Bi-Weekly (3.0/1.0)
+| Color = Maroon: Quarterly (2.0/1.0)
+| Color = Olive: Bi-Weekly (1.0)
+| Color = Orange: Bi-Weekly (1.0)
+| Color = Peach: Annually (2.0/1.0)
+| Color = Pink: Annually (3.0/2.0)
+| Color = Purple
+| | Customer_ID <= 1241: Every_3_Months (2.0)
+| | Customer_ID > 1241: Bi-Weekly (2.0/1.0)
+| Color = Red: Bi-Weekly (2.0/1.0)
+| Color = Silver
+| | Age <= 35: Monthly (3.0/1.0)
+| | Age > 35: Annually (2.0/1.0)
+| Color = Teal: Annually (2.0/1.0)
+| Color = Turquoise: Every_3_Months (2.0/1.0)
+| Color = Violet: Weekly (3.0/1.0)
+| Color = White: Annually (2.0/1.0)
+| Color = Yellow: Bi-Weekly (3.0/2.0)
+Location = New_Mexico
+| Color = Beige: Monthly (1.0)
+| Color = Black: Bi-Weekly (3.0/1.0)
+| Color = Blue: Fortnightly (1.0)
+| Color = Brown
+| | Subscription_Status = No: Fortnightly (4.0/1.0)
+| | Subscription_Status = Yes: Bi-Weekly (3.0/1.0)
+| Color = Charcoal
+| | Category = Accessories: Bi-Weekly (3.0/1.0)
+| | Category = Clothing: Fortnightly (1.0)
+| | Category = Footwear: Annually (2.0/1.0)
+| | Category = Outerwear: Bi-Weekly (0.0)
+| Color = Cyan
+| | Customer_ID <= 2614: Annually (2.0/1.0)
+| | Customer_ID > 2614: Monthly (2.0/1.0)
+| Color = Gold: Weekly (2.0)
+| Color = Gray: Annually (3.0/2.0)
+| Color = Green: Annually (3.0/2.0)
+| Color = Indigo
+| | Customer_ID <= 2243: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2243: Annually (2.0)
+| Color = Lavender: Bi-Weekly (3.0/1.0)
+| Color = Magenta: Fortnightly (1.0)
+| Color = Maroon
+| | Category = Accessories: Quarterly (2.0)
+| | Category = Clothing: Bi-Weekly (2.0/1.0)
+| | Category = Footwear: Quarterly (0.0)
+| | Category = Outerwear: Quarterly (0.0)
+| Color = Olive
+| | Shipping_Type = 2-Day_Shipping: Monthly (1.0)
+| | Shipping_Type = Express: Quarterly (1.0)
+| | Shipping_Type = Free_Shipping: Fortnightly (3.0/1.0)
+| | Shipping_Type = Next_Day_Air: Fortnightly (0.0)
+| | Shipping_Type = Standard: Weekly (1.0)
+| | Shipping_Type = Store_Pickup: Fortnightly (2.0/1.0)
+| Color = Orange
+| | Category = Accessories: Weekly (2.0)
+| | Category = Clothing
+| | | Previous_Purchases <= 38: Every_3_Months (2.0/1.0)
+| | | Previous_Purchases > 38: Quarterly (2.0)
+| | Category = Footwear: Quarterly (0.0)
+| | Category = Outerwear: Quarterly (0.0)
+| Color = Peach: Annually (3.0)
+| Color = Pink
+| | Purchase_Amount_(USD) <= 65: Fortnightly (2.0/1.0)
+| | Purchase_Amount_(USD) > 65: Annually (3.0/1.0)
+| Color = Purple: Monthly (2.0/1.0)
+| Color = Red: Annually (1.0)
+| Color = Silver: Annually (3.0/2.0)
+| Color = Teal
+| | Customer_ID <= 1545: Annually (2.0/1.0)
+| | Customer_ID > 1545: Every_3_Months (2.0)
+| Color = Turquoise: Every_3_Months (2.0/1.0)
+| Color = Violet: Every_3_Months (2.0/1.0)
+| Color = White: Every_3_Months (2.0)
+| Color = Yellow: Weekly (1.0)
+Location = New_York
+| Item_Purchased = Backpack: Annually (3.0/2.0)
+| Item_Purchased = Belt: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Blouse
+| | Review_Rating <= 3.5: Annually (3.0)
+| | Review_Rating > 3.5: Every_3_Months (2.0)
+| Item_Purchased = Boots: Weekly (2.0)
+| Item_Purchased = Coat
+| | Customer_ID <= 266: Every_3_Months (2.0/1.0)
+| | Customer_ID > 266: Monthly (2.0)
+| Item_Purchased = Dress
+| | Customer_ID <= 2391: Fortnightly (2.0/1.0)
+| | Customer_ID > 2391: Annually (2.0/1.0)
+| Item_Purchased = Gloves
+| | Discount_Applied = No: Bi-Weekly (2.0/1.0)
+| | Discount_Applied = Yes: Monthly (4.0/1.0)
+| Item_Purchased = Handbag
+| | Age <= 47: Monthly (2.0/1.0)
+| | Age > 47: Every_3_Months (2.0)
+| Item_Purchased = Hat: Weekly (2.0)
+| Item_Purchased = Hoodie: Fortnightly (2.0/1.0)
+| Item_Purchased = Jacket
+| | Gender = Female: Every_3_Months (3.0/1.0)
+| | Gender = Male: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jeans
+| | Customer_ID <= 2141: Annually (2.0/1.0)
+| | Customer_ID > 2141: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Age <= 27: Monthly (2.0/1.0)
+| | Age > 27: Bi-Weekly (2.0)
+| Item_Purchased = Pants: Monthly (0.0)
+| Item_Purchased = Sandals
+| | Customer_ID <= 1353: Annually (2.0/1.0)
+| | Customer_ID > 1353: Monthly (2.0/1.0)
+| Item_Purchased = Scarf: Annually (3.0/2.0)
+| Item_Purchased = Shirt
+| | Customer_ID <= 1975: Monthly (2.0)
+| | Customer_ID > 1975: Every_3_Months (2.0)
+| Item_Purchased = Shoes
+| | Gender = Female: Annually (2.0/1.0)
+| | Gender = Male
+| | | Age <= 43: Bi-Weekly (2.0/1.0)
+| | | Age > 43: Monthly (2.0)
+| Item_Purchased = Shorts
+| | Shipping_Type = 2-Day_Shipping: Annually (0.0)
+| | Shipping_Type = Express: Annually (0.0)
+| | Shipping_Type = Free_Shipping: Fortnightly (2.0/1.0)
+| | Shipping_Type = Next_Day_Air: Annually (0.0)
+| | Shipping_Type = Standard: Every_3_Months (1.0)
+| | Shipping_Type = Store_Pickup: Annually (2.0/1.0)
+| Item_Purchased = Skirt: Bi-Weekly (2.0)
+| Item_Purchased = Sneakers: Every_3_Months (1.0)
+| Item_Purchased = Socks: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sunglasses
+| | Customer_ID <= 2912: Fortnightly (2.0)
+| | Customer_ID > 2912: Weekly (2.0)
+| Item_Purchased = Sweater: Bi-Weekly (3.0/2.0)
+| Item_Purchased = T-shirt
+| | Customer_ID <= 1142: Monthly (2.0/1.0)
+| | Customer_ID > 1142: Annually (2.0/1.0)
+Location = North_Carolina
+| Item_Purchased = Backpack: Annually (2.0/1.0)
+| Item_Purchased = Belt: Annually (2.0/1.0)
+| Item_Purchased = Blouse: Fortnightly (2.0/1.0)
+| Item_Purchased = Boots: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Coat: Monthly (1.0)
+| Item_Purchased = Dress: Annually (2.0/1.0)
+| Item_Purchased = Gloves
+| | Season = Fall: Fortnightly (2.0/1.0)
+| | Season = Spring: Quarterly (2.0)
+| | Season = Summer: Bi-Weekly (2.0/1.0)
+| | Season = Winter: Quarterly (0.0)
+| Item_Purchased = Handbag
+| | Age <= 66: Every_3_Months (2.0/1.0)
+| | Age > 66: Annually (2.0)
+| Item_Purchased = Hat: Quarterly (2.0)
+| Item_Purchased = Hoodie
+| | Customer_ID <= 770: Annually (2.0/1.0)
+| | Customer_ID > 770: Fortnightly (2.0)
+| Item_Purchased = Jacket
+| | Customer_ID <= 1957: Monthly (2.0/1.0)
+| | Customer_ID > 1957: Annually (2.0/1.0)
+| Item_Purchased = Jeans: Fortnightly (1.0)
+| Item_Purchased = Jewelry: Every_3_Months (3.0/2.0)
+| Item_Purchased = Pants
+| | Age <= 48: Annually (2.0/1.0)
+| | Age > 48: Weekly (2.0)
+| Item_Purchased = Sandals
+| | Gender = Female: Bi-Weekly (2.0)
+| | Gender = Male: Weekly (3.0/1.0)
+| Item_Purchased = Scarf: Fortnightly (3.0/2.0)
+| Item_Purchased = Shirt: Monthly (3.0/1.0)
+| Item_Purchased = Shoes: Fortnightly (1.0)
+| Item_Purchased = Shorts
+| | Customer_ID <= 1577: Fortnightly (2.0/1.0)
+| | Customer_ID > 1577: Every_3_Months (2.0/1.0)
+| Item_Purchased = Skirt: Monthly (2.0/1.0)
+| Item_Purchased = Sneakers
+| | Customer_ID <= 2809: Every_3_Months (2.0/1.0)
+| | Customer_ID > 2809: Fortnightly (2.0/1.0)
+| Item_Purchased = Socks: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sunglasses: Annually (3.0/2.0)
+| Item_Purchased = Sweater
+| | Discount_Applied = No: Bi-Weekly (2.0/1.0)
+| | Discount_Applied = Yes: Fortnightly (3.0/1.0)
+| Item_Purchased = T-shirt
+| | Purchase_Amount_(USD) <= 69: Bi-Weekly (2.0/1.0)
+| | Purchase_Amount_(USD) > 69: Quarterly (3.0/1.0)
+Location = North_Dakota
+| Color = Beige
+| | Age <= 51: Bi-Weekly (3.0)
+| | Age > 51: Every_3_Months (2.0/1.0)
+| Color = Black: Monthly (1.0)
+| Color = Blue
+| | Age <= 37: Bi-Weekly (2.0/1.0)
+| | Age > 37: Every_3_Months (3.0/1.0)
+| Color = Brown
+| | Review_Rating <= 3.9: Every_3_Months (2.0/1.0)
+| | Review_Rating > 3.9: Quarterly (2.0)
+| Color = Charcoal
+| | Purchase_Amount_(USD) <= 78: Bi-Weekly (2.0/1.0)
+| | Purchase_Amount_(USD) > 78: Every_3_Months (2.0)
+| Color = Cyan: Annually (3.0/2.0)
+| Color = Gold: Every_3_Months (3.0/2.0)
+| Color = Gray: Every_3_Months (2.0/1.0)
+| Color = Green
+| | Size = L: Fortnightly (3.0/1.0)
+| | Size = M: Monthly (2.0/1.0)
+| | Size = S: Quarterly (1.0)
+| | Size = XL: Fortnightly (0.0)
+| Color = Indigo: Every_3_Months (2.0/1.0)
+| Color = Lavender: Weekly (1.0)
+| Color = Magenta
+| | Age <= 51: Annually (3.0/1.0)
+| | Age > 51: Every_3_Months (2.0)
+| Color = Maroon: Bi-Weekly (3.0/1.0)
+| Color = Olive
+| | Customer_ID <= 2140: Fortnightly (3.0)
+| | Customer_ID > 2140: Monthly (2.0/1.0)
+| Color = Orange: Annually (1.0)
+| Color = Peach: Every_3_Months (3.0/1.0)
+| Color = Pink: Quarterly (2.0/1.0)
+| Color = Purple: Fortnightly (1.0)
+| Color = Red: Weekly (1.0)
+| Color = Silver
+| | Season = Fall: Annually (2.0/1.0)
+| | Season = Spring: Quarterly (2.0)
+| | Season = Summer: Annually (0.0)
+| | Season = Winter: Annually (1.0)
+| Color = Teal
+| | Purchase_Amount_(USD) <= 74: Annually (2.0/1.0)
+| | Purchase_Amount_(USD) > 74: Quarterly (2.0)
+| Color = Turquoise
+| | Purchase_Amount_(USD) <= 61: Annually (2.0)
+| | Purchase_Amount_(USD) > 61: Fortnightly (2.0/1.0)
+| Color = Violet
+| | Review_Rating <= 4.1: Annually (2.0/1.0)
+| | Review_Rating > 4.1: Quarterly (2.0)
+| Color = White
+| | Subscription_Status = No: Every_3_Months (3.0/2.0)
+| | Subscription_Status = Yes: Bi-Weekly (4.0/1.0)
+| Color = Yellow: Every_3_Months (2.0/1.0)
+Location = Ohio
+| Item_Purchased = Backpack: Fortnightly (1.0)
+| Item_Purchased = Belt: Annually (1.0)
+| Item_Purchased = Blouse: Annually (3.0/2.0)
+| Item_Purchased = Boots
+| | Discount_Applied = No: Bi-Weekly (2.0/1.0)
+| | Discount_Applied = Yes: Every_3_Months (3.0/1.0)
+| Item_Purchased = Coat: Fortnightly (2.0/1.0)
+| Item_Purchased = Dress: Every_3_Months (3.0/1.0)
+| Item_Purchased = Gloves
+| | Customer_ID <= 1086: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1086: Every_3_Months (2.0/1.0)
+| Item_Purchased = Handbag: Monthly (3.0/1.0)
+| Item_Purchased = Hat: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Hoodie: Annually (3.0/2.0)
+| Item_Purchased = Jacket: Quarterly (1.0)
+| Item_Purchased = Jeans: Annually (1.0)
+| Item_Purchased = Jewelry
+| | Subscription_Status = No: Bi-Weekly (3.0/2.0)
+| | Subscription_Status = Yes: Monthly (2.0)
+| Item_Purchased = Pants: Fortnightly (4.0/1.0)
+| Item_Purchased = Sandals
+| | Shipping_Type = 2-Day_Shipping: Bi-Weekly (0.0)
+| | Shipping_Type = Express: Weekly (1.0)
+| | Shipping_Type = Free_Shipping: Bi-Weekly (1.0)
+| | Shipping_Type = Next_Day_Air: Every_3_Months (2.0)
+| | Shipping_Type = Standard: Bi-Weekly (0.0)
+| | Shipping_Type = Store_Pickup: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Scarf
+| | Customer_ID <= 1633: Fortnightly (3.0/1.0)
+| | Customer_ID > 1633: Every_3_Months (2.0/1.0)
+| Item_Purchased = Shirt: Fortnightly (0.0)
+| Item_Purchased = Shoes: Fortnightly (3.0/1.0)
+| Item_Purchased = Shorts: Quarterly (1.0)
+| Item_Purchased = Skirt
+| | Season = Fall: Annually (2.0)
+| | Season = Spring: Weekly (1.0)
+| | Season = Summer: Monthly (2.0/1.0)
+| | Season = Winter: Fortnightly (1.0)
+| Item_Purchased = Sneakers
+| | Previous_Purchases <= 42: Annually (2.0/1.0)
+| | Previous_Purchases > 42: Weekly (2.0)
+| Item_Purchased = Socks
+| | Size = L: Annually (0.0)
+| | Size = M: Annually (2.0)
+| | Size = S: Bi-Weekly (1.0)
+| | Size = XL: Fortnightly (2.0/1.0)
+| Item_Purchased = Sunglasses: Quarterly (1.0)
+| Item_Purchased = Sweater: Annually (3.0/2.0)
+| Item_Purchased = T-shirt
+| | Age <= 48: Every_3_Months (2.0/1.0)
+| | Age > 48: Bi-Weekly (3.0/1.0)
+Location = Oklahoma
+| Color = Beige: Monthly (1.0)
+| Color = Black: Bi-Weekly (3.0/2.0)
+| Color = Blue: Monthly (1.0)
+| Color = Brown
+| | Category = Accessories: Every_3_Months (2.0/1.0)
+| | Category = Clothing: Monthly (2.0)
+| | Category = Footwear: Monthly (0.0)
+| | Category = Outerwear: Monthly (0.0)
+| Color = Charcoal
+| | Category = Accessories: Bi-Weekly (3.0/1.0)
+| | Category = Clothing: Every_3_Months (3.0/2.0)
+| | Category = Footwear: Bi-Weekly (0.0)
+| | Category = Outerwear: Bi-Weekly (0.0)
+| Color = Cyan: Fortnightly (4.0/1.0)
+| Color = Gold: Bi-Weekly (2.0/1.0)
+| Color = Gray
+| | Customer_ID <= 2374: Monthly (2.0/1.0)
+| | Customer_ID > 2374: Annually (2.0/1.0)
+| Color = Green
+| | Payment_Method = Bank_Transfer: Annually (0.0)
+| | Payment_Method = Cash: Annually (0.0)
+| | Payment_Method = Credit_Card: Bi-Weekly (1.0)
+| | Payment_Method = Debit_Card: Annually (0.0)
+| | Payment_Method = PayPal: Annually (2.0)
+| | Payment_Method = Venmo: Every_3_Months (2.0)
+| Color = Indigo: Bi-Weekly (3.0/2.0)
+| Color = Lavender: Weekly (3.0)
+| Color = Magenta: Monthly (2.0/1.0)
+| Color = Maroon: Annually (3.0/2.0)
+| Color = Olive
+| | Customer_ID <= 804: Quarterly (2.0)
+| | Customer_ID > 804: Weekly (2.0)
+| Color = Orange
+| | Purchase_Amount_(USD) <= 52: Monthly (3.0/1.0)
+| | Purchase_Amount_(USD) > 52: Annually (2.0/1.0)
+| Color = Peach: Annually (1.0)
+| Color = Pink: Every_3_Months (3.0/2.0)
+| Color = Purple
+| | Category = Accessories: Annually (2.0)
+| | Category = Clothing: Bi-Weekly (2.0/1.0)
+| | Category = Footwear: Weekly (1.0)
+| | Category = Outerwear: Annually (0.0)
+| Color = Red: Annually (3.0/2.0)
+| Color = Silver: Weekly (1.0)
+| Color = Teal: Every_3_Months (1.0)
+| Color = Turquoise: Annually (1.0)
+| Color = Violet
+| | Category = Accessories: Monthly (0.0)
+| | Category = Clothing: Quarterly (2.0/1.0)
+| | Category = Footwear: Monthly (0.0)
+| | Category = Outerwear: Monthly (3.0/1.0)
+| Color = White: Weekly (3.0/1.0)
+| Color = Yellow: Quarterly (2.0/1.0)
+Location = Oregon
+| Item_Purchased = Backpack: Monthly (1.0)
+| Item_Purchased = Belt
+| | Age <= 44: Fortnightly (3.0/1.0)
+| | Age > 44: Weekly (2.0)
+| Item_Purchased = Blouse
+| | Previous_Purchases <= 20: Every_3_Months (3.0)
+| | Previous_Purchases > 20: Annually (2.0/1.0)
+| Item_Purchased = Boots: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Coat: Annually (3.0/2.0)
+| Item_Purchased = Dress: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Gloves: Every_3_Months (1.0)
+| Item_Purchased = Handbag: Bi-Weekly (0.0)
+| Item_Purchased = Hat: Quarterly (2.0/1.0)
+| Item_Purchased = Hoodie: Bi-Weekly (1.0)
+| Item_Purchased = Jacket: Quarterly (3.0/1.0)
+| Item_Purchased = Jeans
+| | Purchase_Amount_(USD) <= 38: Every_3_Months (2.0/1.0)
+| | Purchase_Amount_(USD) > 38: Monthly (2.0)
+| Item_Purchased = Jewelry: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Pants: Annually (2.0/1.0)
+| Item_Purchased = Sandals: Fortnightly (3.0/2.0)
+| Item_Purchased = Scarf
+| | Customer_ID <= 1498: Weekly (2.0)
+| | Customer_ID > 1498: Fortnightly (2.0/1.0)
+| Item_Purchased = Shirt
+| | Purchase_Amount_(USD) <= 72: Bi-Weekly (4.0/1.0)
+| | Purchase_Amount_(USD) > 72: Every_3_Months (2.0/1.0)
+| Item_Purchased = Shoes: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Shorts: Weekly (1.0)
+| Item_Purchased = Skirt: Monthly (3.0/1.0)
+| Item_Purchased = Sneakers
+| | Gender = Female: Every_3_Months (2.0/1.0)
+| | Gender = Male: Annually (3.0/2.0)
+| Item_Purchased = Socks
+| | Gender = Female
+| | | Customer_ID <= 3317: Monthly (2.0/1.0)
+| | | Customer_ID > 3317: Annually (2.0)
+| | Gender = Male: Every_3_Months (2.0/1.0)
+| Item_Purchased = Sunglasses: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sweater: Every_3_Months (2.0)
+| Item_Purchased = T-shirt
+| | Age <= 50: Fortnightly (2.0/1.0)
+| | Age > 50: Bi-Weekly (2.0)
+Location = Pennsylvania
+| Color = Beige
+| | Age <= 51: Quarterly (2.0)
+| | Age > 51: Monthly (2.0/1.0)
+| Color = Black: Fortnightly (1.0)
+| Color = Blue
+| | Size = L: Every_3_Months (2.0)
+| | Size = M: Monthly (2.0/1.0)
+| | Size = S: Bi-Weekly (2.0/1.0)
+| | Size = XL: Quarterly (1.0)
+| Color = Brown: Annually (1.0)
+| Color = Charcoal: Bi-Weekly (1.0)
+| Color = Cyan: Every_3_Months (1.0)
+| Color = Gold
+| | Subscription_Status = No: Fortnightly (3.0/1.0)
+| | Subscription_Status = Yes: Annually (2.0/1.0)
+| Color = Gray: Fortnightly (3.0/2.0)
+| Color = Green: Every_3_Months (2.0/1.0)
+| Color = Indigo: Monthly (3.0/1.0)
+| Color = Lavender
+| | Customer_ID <= 1596: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1596: Fortnightly (2.0/1.0)
+| Color = Magenta
+| | Category = Accessories: Annually (2.0/1.0)
+| | Category = Clothing: Every_3_Months (2.0/1.0)
+| | Category = Footwear: Monthly (1.0)
+| | Category = Outerwear: Annually (0.0)
+| Color = Maroon
+| | Customer_ID <= 1850: Annually (2.0/1.0)
+| | Customer_ID > 1850: Bi-Weekly (2.0/1.0)
+| Color = Olive: Bi-Weekly (3.0/2.0)
+| Color = Orange
+| | Previous_Purchases <= 24: Monthly (2.0/1.0)
+| | Previous_Purchases > 24: Every_3_Months (2.0)
+| Color = Peach: Monthly (3.0/2.0)
+| Color = Pink: Annually (3.0/2.0)
+| Color = Purple: Monthly (2.0/1.0)
+| Color = Red: Every_3_Months (3.0/1.0)
+| Color = Silver: Bi-Weekly (2.0)
+| Color = Teal
+| | Age <= 27: Monthly (2.0/1.0)
+| | Age > 27: Every_3_Months (2.0)
+| Color = Turquoise: Annually (1.0)
+| Color = Violet: Weekly (3.0/1.0)
+| Color = White: Every_3_Months (1.0)
+| Color = Yellow: Bi-Weekly (4.0/1.0)
+Location = Rhode_Island
+| Item_Purchased = Backpack: Annually (2.0/1.0)
+| Item_Purchased = Belt: Weekly (3.0/1.0)
+| Item_Purchased = Blouse: Monthly (2.0/1.0)
+| Item_Purchased = Boots: Annually (3.0/1.0)
+| Item_Purchased = Coat: Every_3_Months (1.0)
+| Item_Purchased = Dress
+| | Season = Fall: Bi-Weekly (1.0)
+| | Season = Spring: Every_3_Months (0.0)
+| | Season = Summer: Every_3_Months (2.0)
+| | Season = Winter: Fortnightly (3.0/1.0)
+| Item_Purchased = Gloves: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Handbag: Annually (2.0/1.0)
+| Item_Purchased = Hat: Annually (1.0)
+| Item_Purchased = Hoodie: Quarterly (2.0/1.0)
+| Item_Purchased = Jacket: Every_3_Months (1.0)
+| Item_Purchased = Jeans: Fortnightly (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Customer_ID <= 2441: Quarterly (2.0/1.0)
+| | Customer_ID > 2441: Annually (2.0/1.0)
+| Item_Purchased = Pants
+| | Age <= 52: Fortnightly (2.0/1.0)
+| | Age > 52: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Sandals
+| | Customer_ID <= 1295: Fortnightly (2.0/1.0)
+| | Customer_ID > 1295: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Scarf: Bi-Weekly (1.0)
+| Item_Purchased = Shirt: Annually (3.0/2.0)
+| Item_Purchased = Shoes: Monthly (1.0)
+| Item_Purchased = Shorts
+| | Gender = Female: Monthly (2.0/1.0)
+| | Gender = Male: Bi-Weekly (3.0)
+| Item_Purchased = Skirt: Fortnightly (3.0/2.0)
+| Item_Purchased = Sneakers: Annually (1.0)
+| Item_Purchased = Socks: Fortnightly (2.0/1.0)
+| Item_Purchased = Sunglasses: Fortnightly (1.0)
+| Item_Purchased = Sweater
+| | Customer_ID <= 2512: Annually (2.0/1.0)
+| | Customer_ID > 2512: Bi-Weekly (2.0)
+| Item_Purchased = T-shirt: Fortnightly (1.0)
+Location = South_Carolina
+| Item_Purchased = Backpack: Fortnightly (2.0/1.0)
+| Item_Purchased = Belt: Annually (3.0/2.0)
+| Item_Purchased = Blouse
+| | Customer_ID <= 1191: Fortnightly (2.0/1.0)
+| | Customer_ID > 1191: Annually (2.0)
+| Item_Purchased = Boots
+| | Review_Rating <= 3.5: Weekly (2.0)
+| | Review_Rating > 3.5: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Coat: Quarterly (3.0/1.0)
+| Item_Purchased = Dress
+| | Age <= 47: Annually (2.0)
+| | Age > 47: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Gloves: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Handbag: Bi-Weekly (1.0)
+| Item_Purchased = Hat
+| | Subscription_Status = No: Quarterly (4.0/1.0)
+| | Subscription_Status = Yes: Monthly (2.0)
+| Item_Purchased = Hoodie
+| | Shipping_Type = 2-Day_Shipping: Quarterly (1.0)
+| | Shipping_Type = Express: Monthly (2.0)
+| | Shipping_Type = Free_Shipping: Every_3_Months (0.0)
+| | Shipping_Type = Next_Day_Air: Every_3_Months (0.0)
+| | Shipping_Type = Standard: Every_3_Months (2.0/1.0)
+| | Shipping_Type = Store_Pickup: Every_3_Months (1.0)
+| Item_Purchased = Jacket: Annually (3.0/1.0)
+| Item_Purchased = Jeans: Annually (2.0/1.0)
+| Item_Purchased = Jewelry: Quarterly (2.0)
+| Item_Purchased = Pants
+| | Age <= 57: Annually (3.0/1.0)
+| | Age > 57: Fortnightly (2.0/1.0)
+| Item_Purchased = Sandals: Annually (1.0)
+| Item_Purchased = Scarf
+| | Purchase_Amount_(USD) <= 87: Monthly (2.0)
+| | Purchase_Amount_(USD) > 87: Annually (2.0/1.0)
+| Item_Purchased = Shirt
+| | Customer_ID <= 1349: Annually (2.0/1.0)
+| | Customer_ID > 1349: Every_3_Months (2.0/1.0)
+| Item_Purchased = Shoes
+| | Purchase_Amount_(USD) <= 61: Annually (2.0/1.0)
+| | Purchase_Amount_(USD) > 61: Weekly (3.0/1.0)
+| Item_Purchased = Shorts: Annually (1.0)
+| Item_Purchased = Skirt: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sneakers: Quarterly (1.0)
+| Item_Purchased = Socks: Annually (3.0/2.0)
+| Item_Purchased = Sunglasses: Quarterly (1.0)
+| Item_Purchased = Sweater
+| | Age <= 43: Every_3_Months (2.0)
+| | Age > 43: Bi-Weekly (2.0/1.0)
+| Item_Purchased = T-shirt: Every_3_Months (1.0)
+Location = South_Dakota
+| Color = Beige: Annually (3.0/2.0)
+| Color = Black: Annually (0.0)
+| Color = Blue: Quarterly (2.0)
+| Color = Brown: Quarterly (1.0)
+| Color = Charcoal: Bi-Weekly (4.0/1.0)
+| Color = Cyan
+| | Customer_ID <= 2547: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2547: Annually (2.0/1.0)
+| Color = Gold: Annually (3.0/2.0)
+| Color = Gray
+| | Customer_ID <= 2519: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2519: Annually (2.0/1.0)
+| Color = Green
+| | Subscription_Status = No: Bi-Weekly (3.0/1.0)
+| | Subscription_Status = Yes: Annually (2.0/1.0)
+| Color = Indigo
+| | Customer_ID <= 2604: Every_3_Months (3.0/1.0)
+| | Customer_ID > 2604: Annually (2.0)
+| Color = Lavender: Bi-Weekly (2.0/1.0)
+| Color = Magenta
+| | Purchase_Amount_(USD) <= 60: Quarterly (2.0)
+| | Purchase_Amount_(USD) > 60: Annually (2.0/1.0)
+| Color = Maroon: Fortnightly (3.0/1.0)
+| Color = Olive: Every_3_Months (1.0)
+| Color = Orange: Annually (2.0/1.0)
+| Color = Peach: Monthly (3.0/1.0)
+| Color = Pink: Annually (3.0/2.0)
+| Color = Purple: Annually (2.0/1.0)
+| Color = Red: Annually (0.0)
+| Color = Silver: Weekly (3.0/1.0)
+| Color = Teal: Monthly (3.0/1.0)
+| Color = Turquoise
+| | Customer_ID <= 2466: Fortnightly (2.0/1.0)
+| | Customer_ID > 2466: Annually (2.0/1.0)
+| Color = Violet
+| | Gender = Female: Weekly (3.0/1.0)
+| | Gender = Male: Every_3_Months (2.0/1.0)
+| Color = White: Every_3_Months (2.0/1.0)
+| Color = Yellow: Every_3_Months (2.0/1.0)
+Location = Tennessee
+| Color = Beige: Annually (3.0/2.0)
+| Color = Black: Weekly (4.0/2.0)
+| Color = Blue: Fortnightly (5.0/2.0)
+| Color = Brown: Monthly (3.0/2.0)
+| Color = Charcoal: Bi-Weekly (3.0/1.0)
+| Color = Cyan
+| | Review_Rating <= 3.7
+| | | Age <= 31: Fortnightly (2.0)
+| | | Age > 31: Monthly (3.0)
+| | Review_Rating > 3.7
+| | | Customer_ID <= 2514: Weekly (3.0)
+| | | Customer_ID > 2514: Every_3_Months (2.0/1.0)
+| Color = Gold: Fortnightly (2.0/1.0)
+| Color = Gray: Fortnightly (1.0)
+| Color = Green: Weekly (1.0)
+| Color = Indigo: Annually (2.0/1.0)
+| Color = Lavender
+| | Customer_ID <= 2471: Fortnightly (2.0/1.0)
+| | Customer_ID > 2471: Bi-Weekly (2.0/1.0)
+| Color = Magenta: Annually (7.0/3.0)
+| Color = Maroon: Annually (2.0/1.0)
+| Color = Olive
+| | Purchase_Amount_(USD) <= 65: Annually (2.0/1.0)
+| | Purchase_Amount_(USD) > 65: Fortnightly (2.0)
+| Color = Orange: Bi-Weekly (3.0/1.0)
+| Color = Peach: Fortnightly (3.0/2.0)
+| Color = Pink: Fortnightly (1.0)
+| Color = Purple
+| | Customer_ID <= 1674: Annually (2.0)
+| | Customer_ID > 1674: Monthly (2.0/1.0)
+| Color = Red: Annually (3.0/2.0)
+| Color = Silver: Bi-Weekly (3.0)
+| Color = Teal: Every_3_Months (2.0/1.0)
+| Color = Turquoise: Bi-Weekly (2.0/1.0)
+| Color = Violet: Bi-Weekly (1.0)
+| Color = White: Fortnightly (2.0/1.0)
+| Color = Yellow: Monthly (2.0/1.0)
+Location = Texas
+| Color = Beige
+| | Previous_Purchases <= 21: Every_3_Months (2.0/1.0)
+| | Previous_Purchases > 21: Fortnightly (2.0)
+| Color = Black
+| | Customer_ID <= 2706: Every_3_Months (2.0/1.0)
+| | Customer_ID > 2706: Annually (2.0)
+| Color = Blue: Monthly (2.0)
+| Color = Brown
+| | Category = Accessories: Bi-Weekly (2.0/1.0)
+| | Category = Clothing: Annually (1.0)
+| | Category = Footwear: Every_3_Months (2.0/1.0)
+| | Category = Outerwear: Annually (0.0)
+| Color = Charcoal: Annually (3.0/2.0)
+| Color = Cyan
+| | Gender = Female: Annually (2.0/1.0)
+| | Gender = Male: Weekly (3.0/1.0)
+| Color = Gold: Monthly (0.0)
+| Color = Gray
+| | Customer_ID <= 2625: Monthly (2.0/1.0)
+| | Customer_ID > 2625: Fortnightly (2.0/1.0)
+| Color = Green
+| | Size = L: Fortnightly (0.0)
+| | Size = M: Bi-Weekly (1.0)
+| | Size = S: Annually (2.0/1.0)
+| | Size = XL: Fortnightly (2.0)
+| Color = Indigo
+| | Gender = Female: Weekly (2.0)
+| | Gender = Male: Every_3_Months (3.0/2.0)
+| Color = Lavender: Bi-Weekly (2.0/1.0)
+| Color = Magenta: Fortnightly (2.0/1.0)
+| Color = Maroon: Quarterly (3.0/1.0)
+| Color = Olive: Annually (2.0/1.0)
+| Color = Orange: Every_3_Months (2.0/1.0)
+| Color = Peach
+| | Gender = Female: Annually (3.0/2.0)
+| | Gender = Male: Fortnightly (2.0/1.0)
+| Color = Pink: Fortnightly (3.0/2.0)
+| Color = Purple: Annually (2.0/1.0)
+| Color = Red
+| | Age <= 43: Monthly (4.0/1.0)
+| | Age > 43: Bi-Weekly (2.0)
+| Color = Silver
+| | Customer_ID <= 1010: Annually (2.0/1.0)
+| | Customer_ID > 1010: Every_3_Months (2.0/1.0)
+| Color = Teal: Monthly (0.0)
+| Color = Turquoise: Weekly (2.0)
+| Color = Violet: Every_3_Months (2.0/1.0)
+| Color = White: Every_3_Months (2.0/1.0)
+| Color = Yellow: Every_3_Months (3.0/1.0)
+Location = Utah
+| Item_Purchased = Backpack: Every_3_Months (0.0)
+| Item_Purchased = Belt: Monthly (1.0)
+| Item_Purchased = Blouse: Fortnightly (3.0)
+| Item_Purchased = Boots: Fortnightly (4.0/2.0)
+| Item_Purchased = Coat: Annually (1.0)
+| Item_Purchased = Dress
+| | Season = Fall: Bi-Weekly (0.0)
+| | Season = Spring: Annually (2.0/1.0)
+| | Season = Summer: Bi-Weekly (3.0)
+| | Season = Winter: Bi-Weekly (0.0)
+| Item_Purchased = Gloves: Annually (2.0/1.0)
+| Item_Purchased = Handbag
+| | Review_Rating <= 3.2: Bi-Weekly (2.0)
+| | Review_Rating > 3.2: Every_3_Months (3.0)
+| Item_Purchased = Hat
+| | Customer_ID <= 1583: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1583: Quarterly (2.0/1.0)
+| Item_Purchased = Hoodie: Weekly (1.0)
+| Item_Purchased = Jacket
+| | Customer_ID <= 2434: Quarterly (2.0/1.0)
+| | Customer_ID > 2434: Annually (2.0)
+| Item_Purchased = Jeans: Monthly (2.0)
+| Item_Purchased = Jewelry: Fortnightly (3.0/1.0)
+| Item_Purchased = Pants
+| | Purchase_Amount_(USD) <= 80: Every_3_Months (3.0/1.0)
+| | Purchase_Amount_(USD) > 80: Fortnightly (2.0/1.0)
+| Item_Purchased = Sandals: Quarterly (1.0)
+| Item_Purchased = Scarf: Annually (3.0/1.0)
+| Item_Purchased = Shirt: Annually (1.0)
+| Item_Purchased = Shoes: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Shorts
+| | Color = Beige: Every_3_Months (2.0)
+| | Color = Black: Every_3_Months (0.0)
+| | Color = Blue: Every_3_Months (0.0)
+| | Color = Brown: Monthly (2.0/1.0)
+| | Color = Charcoal: Every_3_Months (0.0)
+| | Color = Cyan: Every_3_Months (0.0)
+| | Color = Gold: Every_3_Months (0.0)
+| | Color = Gray: Every_3_Months (0.0)
+| | Color = Green: Every_3_Months (0.0)
+| | Color = Indigo: Every_3_Months (0.0)
+| | Color = Lavender: Bi-Weekly (2.0/1.0)
+| | Color = Magenta: Every_3_Months (0.0)
+| | Color = Maroon: Weekly (1.0)
+| | Color = Olive: Every_3_Months (0.0)
+| | Color = Orange: Every_3_Months (0.0)
+| | Color = Peach: Every_3_Months (0.0)
+| | Color = Pink: Every_3_Months (0.0)
+| | Color = Purple: Every_3_Months (0.0)
+| | Color = Red: Every_3_Months (0.0)
+| | Color = Silver: Every_3_Months (0.0)
+| | Color = Teal: Every_3_Months (1.0)
+| | Color = Turquoise: Every_3_Months (0.0)
+| | Color = Violet: Fortnightly (1.0)
+| | Color = White: Every_3_Months (0.0)
+| | Color = Yellow: Annually (1.0)
+| Item_Purchased = Skirt: Every_3_Months (0.0)
+| Item_Purchased = Sneakers
+| | Purchase_Amount_(USD) <= 60: Every_3_Months (2.0/1.0)
+| | Purchase_Amount_(USD) > 60: Quarterly (2.0)
+| Item_Purchased = Socks: Every_3_Months (3.0/2.0)
+| Item_Purchased = Sunglasses: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sweater: Annually (1.0)
+| Item_Purchased = T-shirt: Annually (2.0/1.0)
+Location = Vermont
+| Item_Purchased = Backpack: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Belt: Quarterly (4.0/2.0)
+| Item_Purchased = Blouse: Monthly (2.0/1.0)
+| Item_Purchased = Boots: Annually (1.0)
+| Item_Purchased = Coat: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Dress: Every_3_Months (2.0/1.0)
+| Item_Purchased = Gloves: Quarterly (1.0)
+| Item_Purchased = Handbag: Bi-Weekly (1.0)
+| Item_Purchased = Hat: Fortnightly (2.0/1.0)
+| Item_Purchased = Hoodie: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Jacket
+| | Customer_ID <= 1982: Every_3_Months (2.0/1.0)
+| | Customer_ID > 1982: Annually (2.0)
+| Item_Purchased = Jeans: Monthly (2.0/1.0)
+| Item_Purchased = Jewelry: Every_3_Months (6.0/4.0)
+| Item_Purchased = Pants
+| | Shipping_Type = 2-Day_Shipping: Quarterly (3.0/1.0)
+| | Shipping_Type = Express: Bi-Weekly (1.0)
+| | Shipping_Type = Free_Shipping: Annually (1.0)
+| | Shipping_Type = Next_Day_Air: Bi-Weekly (0.0)
+| | Shipping_Type = Standard: Bi-Weekly (1.0)
+| | Shipping_Type = Store_Pickup: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Sandals: Annually (2.0/1.0)
+| Item_Purchased = Scarf: Fortnightly (1.0)
+| Item_Purchased = Shirt: Annually (3.0/2.0)
+| Item_Purchased = Shoes
+| | Subscription_Status = No: Every_3_Months (2.0/1.0)
+| | Subscription_Status = Yes: Annually (3.0/1.0)
+| Item_Purchased = Shorts
+| | Size = L: Annually (2.0/1.0)
+| | Size = M: Monthly (1.0)
+| | Size = S: Fortnightly (2.0/1.0)
+| | Size = XL: Annually (0.0)
+| Item_Purchased = Skirt: Quarterly (2.0/1.0)
+| Item_Purchased = Sneakers
+| | Gender = Female: Bi-Weekly (2.0/1.0)
+| | Gender = Male
+| | | Purchase_Amount_(USD) <= 50: Fortnightly (3.0/1.0)
+| | | Purchase_Amount_(USD) > 50: Annually (2.0)
+| Item_Purchased = Socks: Every_3_Months (4.0/2.0)
+| Item_Purchased = Sunglasses: Every_3_Months (3.0/2.0)
+| Item_Purchased = Sweater
+| | Payment_Method = Bank_Transfer: Monthly (2.0/1.0)
+| | Payment_Method = Cash: Quarterly (1.0)
+| | Payment_Method = Credit_Card: Bi-Weekly (1.0)
+| | Payment_Method = Debit_Card: Bi-Weekly (0.0)
+| | Payment_Method = PayPal: Monthly (1.0)
+| | Payment_Method = Venmo: Bi-Weekly (2.0)
+| Item_Purchased = T-shirt
+| | Purchase_Amount_(USD) <= 35: Every_3_Months (2.0/1.0)
+| | Purchase_Amount_(USD) > 35: Weekly (3.0/1.0)
+Location = Virginia
+| Color = Beige: Quarterly (0.0)
+| Color = Black: Quarterly (0.0)
+| Color = Blue: Annually (4.0/2.0)
+| Color = Brown
+| | Customer_ID <= 2339: Every_3_Months (2.0)
+| | Customer_ID > 2339: Monthly (2.0/1.0)
+| Color = Charcoal
+| | Customer_ID <= 1434: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 1434: Every_3_Months (2.0/1.0)
+| Color = Cyan
+| | Age <= 43: Annually (2.0/1.0)
+| | Age > 43: Every_3_Months (2.0)
+| Color = Gold
+| | Age <= 41: Annually (2.0/1.0)
+| | Age > 41: Weekly (2.0)
+| Color = Gray: Quarterly (1.0)
+| Color = Green
+| | Customer_ID <= 1061: Every_3_Months (2.0/1.0)
+| | Customer_ID > 1061: Bi-Weekly (2.0/1.0)
+| Color = Indigo: Annually (1.0)
+| Color = Lavender: Bi-Weekly (3.0/2.0)
+| Color = Magenta: Quarterly (1.0)
+| Color = Maroon: Fortnightly (4.0/1.0)
+| Color = Olive: Annually (3.0/2.0)
+| Color = Orange: Bi-Weekly (3.0/2.0)
+| Color = Peach
+| | Customer_ID <= 2526: Quarterly (2.0)
+| | Customer_ID > 2526: Bi-Weekly (2.0)
+| Color = Pink
+| | Gender = Female: Quarterly (2.0/1.0)
+| | Gender = Male: Fortnightly (3.0)
+| Color = Purple
+| | Purchase_Amount_(USD) <= 54: Monthly (2.0/1.0)
+| | Purchase_Amount_(USD) > 54: Weekly (2.0)
+| Color = Red: Every_3_Months (2.0/1.0)
+| Color = Silver: Quarterly (4.0/1.0)
+| Color = Teal
+| | Age <= 34: Annually (2.0/1.0)
+| | Age > 34: Fortnightly (2.0)
+| Color = Turquoise
+| | Review_Rating <= 3.5: Annually (4.0/2.0)
+| | Review_Rating > 3.5: Weekly (3.0/1.0)
+| Color = Violet
+| | Review_Rating <= 4.2: Bi-Weekly (2.0/1.0)
+| | Review_Rating > 4.2: Annually (2.0)
+| Color = White: Monthly (1.0)
+| Color = Yellow: Annually (2.0/1.0)
+Location = Washington
+| Item_Purchased = Backpack: Weekly (3.0/1.0)
+| Item_Purchased = Belt: Bi-Weekly (3.0/1.0)
+| Item_Purchased = Blouse: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Boots: Fortnightly (3.0/1.0)
+| Item_Purchased = Coat: Weekly (3.0/1.0)
+| Item_Purchased = Dress
+| | Season = Fall: Fortnightly (1.0)
+| | Season = Spring: Annually (2.0)
+| | Season = Summer: Bi-Weekly (3.0/2.0)
+| | Season = Winter: Annually (0.0)
+| Item_Purchased = Gloves
+| | Previous_Purchases <= 39: Bi-Weekly (2.0/1.0)
+| | Previous_Purchases > 39: Every_3_Months (2.0)
+| Item_Purchased = Handbag: Annually (3.0/2.0)
+| Item_Purchased = Hat: Annually (2.0/1.0)
+| Item_Purchased = Hoodie: Quarterly (1.0)
+| Item_Purchased = Jacket: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Jeans: Monthly (2.0/1.0)
+| Item_Purchased = Jewelry
+| | Customer_ID <= 2822: Annually (2.0/1.0)
+| | Customer_ID > 2822: Monthly (2.0/1.0)
+| Item_Purchased = Pants: Fortnightly (3.0/2.0)
+| Item_Purchased = Sandals: Annually (3.0/2.0)
+| Item_Purchased = Scarf: Every_3_Months (3.0/2.0)
+| Item_Purchased = Shirt: Monthly (3.0/1.0)
+| Item_Purchased = Shoes: Every_3_Months (1.0)
+| Item_Purchased = Shorts: Annually (2.0/1.0)
+| Item_Purchased = Skirt
+| | Customer_ID <= 3055: Monthly (2.0/1.0)
+| | Customer_ID > 3055: Annually (2.0/1.0)
+| Item_Purchased = Sneakers: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Socks: Quarterly (7.0/4.0)
+| Item_Purchased = Sunglasses: Weekly (1.0)
+| Item_Purchased = Sweater: Weekly (1.0)
+| Item_Purchased = T-shirt: Annually (3.0/2.0)
+Location = West_Virginia
+| Item_Purchased = Backpack: Every_3_Months (2.0/1.0)
+| Item_Purchased = Belt: Monthly (1.0)
+| Item_Purchased = Blouse
+| | Previous_Purchases <= 15: Weekly (2.0)
+| | Previous_Purchases > 15: Annually (2.0/1.0)
+| Item_Purchased = Boots
+| | Customer_ID <= 2061: Bi-Weekly (2.0/1.0)
+| | Customer_ID > 2061: Annually (2.0/1.0)
+| Item_Purchased = Coat: Fortnightly (8.0/5.0)
+| Item_Purchased = Dress: Monthly (1.0)
+| Item_Purchased = Gloves
+| | Customer_ID <= 762: Quarterly (2.0)
+| | Customer_ID > 762: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Handbag
+| | Purchase_Amount_(USD) <= 58
+| | | Purchase_Amount_(USD) <= 49: Weekly (2.0)
+| | | Purchase_Amount_(USD) > 49: Quarterly (2.0)
+| | Purchase_Amount_(USD) > 58: Annually (3.0/2.0)
+| Item_Purchased = Hat
+| | Customer_ID <= 858: Annually (2.0/1.0)
+| | Customer_ID > 858: Quarterly (2.0)
+| Item_Purchased = Hoodie
+| | Review_Rating <= 3: Bi-Weekly (3.0/1.0)
+| | Review_Rating > 3: Annually (2.0/1.0)
+| Item_Purchased = Jacket: Quarterly (1.0)
+| Item_Purchased = Jeans: Every_3_Months (3.0/2.0)
+| Item_Purchased = Jewelry: Bi-Weekly (2.0/1.0)
+| Item_Purchased = Pants: Monthly (2.0/1.0)
+| Item_Purchased = Sandals
+| | Age <= 30: Annually (2.0/1.0)
+| | Age > 30: Monthly (3.0)
+| Item_Purchased = Scarf: Bi-Weekly (3.0)
+| Item_Purchased = Shirt: Annually (2.0/1.0)
+| Item_Purchased = Shoes: Quarterly (2.0/1.0)
+| Item_Purchased = Shorts: Bi-Weekly (4.0/1.0)
+| Item_Purchased = Skirt: Weekly (3.0/1.0)
+| Item_Purchased = Sneakers: Quarterly (1.0)
+| Item_Purchased = Socks: Quarterly (0.0)
+| Item_Purchased = Sunglasses
+| | Subscription_Status = No
+| | | Size = L: Monthly (2.0)
+| | | Size = M: Weekly (1.0)
+| | | Size = S: Bi-Weekly (2.0/1.0)
+| | | Size = XL: Monthly (0.0)
+| | Subscription_Status = Yes: Quarterly (3.0/1.0)
+| Item_Purchased = Sweater: Every_3_Months (1.0)
+| Item_Purchased = T-shirt
+| | Purchase_Amount_(USD) <= 63: Annually (2.0/1.0)
+| | Purchase_Amount_(USD) > 63: Every_3_Months (2.0)
+Location = Wisconsin
+| Item_Purchased = Backpack: Fortnightly (1.0)
+| Item_Purchased = Belt
+| | Size = L: Annually (2.0/1.0)
+| | Size = M: Quarterly (2.0)
+| | Size = S: Quarterly (0.0)
+| | Size = XL: Quarterly (0.0)
+| Item_Purchased = Blouse
+| | Discount_Applied = No
+| | | Age <= 47: Bi-Weekly (2.0)
+| | | Age > 47: Every_3_Months (2.0/1.0)
+| | Discount_Applied = Yes: Fortnightly (3.0/1.0)
+| Item_Purchased = Boots: Annually (2.0/1.0)
+| Item_Purchased = Coat: Annually (0.0)
+| Item_Purchased = Dress: Annually (2.0/1.0)
+| Item_Purchased = Gloves: Annually (2.0/1.0)
+| Item_Purchased = Handbag: Every_3_Months (3.0/2.0)
+| Item_Purchased = Hat
+| | Age <= 50: Fortnightly (2.0)
+| | Age > 50: Annually (2.0/1.0)
+| Item_Purchased = Hoodie
+| | Customer_ID <= 1874: Annually (2.0/1.0)
+| | Customer_ID > 1874: Fortnightly (2.0/1.0)
+| Item_Purchased = Jacket: Every_3_Months (3.0/2.0)
+| Item_Purchased = Jeans: Annually (3.0/1.0)
+| Item_Purchased = Jewelry: Annually (2.0/1.0)
+| Item_Purchased = Pants: Monthly (3.0/1.0)
+| Item_Purchased = Sandals: Annually (3.0/2.0)
+| Item_Purchased = Scarf
+| | Customer_ID <= 2525: Monthly (2.0/1.0)
+| | Customer_ID > 2525: Annually (2.0)
+| Item_Purchased = Shirt: Weekly (1.0)
+| Item_Purchased = Shoes
+| | Customer_ID <= 2787: Every_3_Months (2.0/1.0)
+| | Customer_ID > 2787: Annually (2.0/1.0)
+| Item_Purchased = Shorts: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Skirt: Monthly (4.0/1.0)
+| Item_Purchased = Sneakers: Annually (3.0/2.0)
+| Item_Purchased = Socks: Annually (2.0/1.0)
+| Item_Purchased = Sunglasses: Bi-Weekly (3.0/2.0)
+| Item_Purchased = Sweater: Quarterly (2.0/1.0)
+| Item_Purchased = T-shirt
+| | Subscription_Status = No
+| | | Customer_ID <= 1408: Every_3_Months (2.0)
+| | | Customer_ID > 1408: Quarterly (2.0)
+| | Subscription_Status = Yes: Fortnightly (2.0)
+Location = Wyoming
+| Color = Beige: Annually (1.0)
+| Color = Black
+| | Review_Rating <= 4.1: Weekly (2.0)
+| | Review_Rating > 4.1: Every_3_Months (2.0/1.0)
+| Color = Blue: Bi-Weekly (2.0/1.0)
+| Color = Brown: Annually (0.0)
+| Color = Charcoal: Bi-Weekly (2.0/1.0)
+| Color = Cyan: Every_3_Months (2.0/1.0)
+| Color = Gold
+| | Subscription_Status = No: Every_3_Months (3.0/1.0)
+| | Subscription_Status = Yes: Annually (2.0/1.0)
+| Color = Gray: Annually (4.0/2.0)
+| Color = Green: Annually (3.0/2.0)
+| Color = Indigo: Weekly (2.0)
+| Color = Lavender: Bi-Weekly (2.0/1.0)
+| Color = Magenta: Monthly (3.0/2.0)
+| Color = Maroon
+| | Previous_Purchases <= 25: Annually (2.0)
+| | Previous_Purchases > 25: Bi-Weekly (3.0/1.0)
+| Color = Olive
+| | Purchase_Amount_(USD) <= 70: Annually (2.0)
+| | Purchase_Amount_(USD) > 70: Quarterly (2.0/1.0)
+| Color = Orange
+| | Age <= 35: Monthly (2.0/1.0)
+| | Age > 35: Annually (2.0)
+| Color = Peach: Monthly (1.0)
+| Color = Pink: Every_3_Months (2.0/1.0)
+| Color = Purple: Fortnightly (3.0/1.0)
+| Color = Red
+| | Category = Accessories: Fortnightly (2.0)
+| | Category = Clothing: Quarterly (2.0/1.0)
+| | Category = Footwear: Fortnightly (0.0)
+| | Category = Outerwear: Fortnightly (0.0)
+| Color = Silver: Bi-Weekly (3.0/2.0)
+| Color = Teal: Quarterly (1.0)
+| Color = Turquoise: Annually (2.0/1.0)
+| Color = Violet
+| | Subscription_Status = No
+| | | Category = Accessories: Every_3_Months (2.0)
+| | | Category = Clothing: Fortnightly (3.0/1.0)
+| | | Category = Footwear: Every_3_Months (0.0)
+| | | Category = Outerwear: Every_3_Months (0.0)
+| | Subscription_Status = Yes: Weekly (2.0)
+| Color = White: Annually (3.0/1.0)
+| Color = Yellow: Bi-Weekly (2.0/1.0)
+
+Number of Leaves : 1940
+
+Size of the tree : 2423
+
+Time taken to build model: 0.04 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.04 seconds
+
+=== Summary ===
+
+Correctly Classified Instances 2462 63.1282 %
+Incorrectly Classified Instances 1438 36.8718 %
+Kappa statistic 0.5695
+Mean absolute error 0.1143
+Root mean squared error 0.2391
+Relative absolute error 46.6914 %
+Root relative squared error 68.3311 %
+Total Number of Instances 3900
+
+=== Detailed Accuracy By Class ===
+
+             TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+             0.904    0.126    0.552      0.904    0.685      0.644    0.955     0.736     Annually
+             0.793    0.092    0.586      0.793    0.674      0.621    0.957     0.739     Bi-Weekly
+             0.659    0.068    0.632      0.659    0.645      0.582    0.953     0.741     Every_3_Months
+             0.670    0.074    0.593      0.670    0.629      0.566    0.957     0.734     Fortnightly
+             0.523    0.038    0.696      0.523    0.597      0.549    0.954     0.725     Monthly
+             0.472    0.022    0.785      0.472    0.590      0.562    0.957     0.749     Quarterly
+             0.386    0.012    0.842      0.386    0.529      0.530    0.956     0.727     Weekly
+Weighted Avg. 0.631 0.062 0.669 0.631 0.622 0.580 0.956 0.736
+
+=== Confusion Matrix ===
+
+a b c d e f g <-- classified as
+517 12 7 18 7 7 4 | a = Annually
+59 434 12 18 7 8 9 | b = Bi-Weekly
+83 64 385 26 13 7 6 | c = Every_3_Months
+67 52 44 363 5 3 8 | d = Fortnightly
+68 68 56 56 289 9 7 | e = Monthly
+68 56 56 60 52 266 5 | f = Quarterly
+75 55 49 71 42 39 208 | g = Weekly
+
+
+
+
+Close
+=== Run information ===
+
+Scheme:       weka.classifiers.rules.OneR -B 6
+Relation:     shopping_trends
+Instances:    3900
+Attributes:   18
+              Customer_ID
+              Age
+              Gender
+              Item_Purchased
+              Category
+              Purchase_Amount_(USD)
+              Location
+              Size
+              Color
+              Season
+              Review_Rating
+              Subscription_Status
+              Shipping_Type
+              Discount_Applied
+              Promo_Code_Used
+              Previous_Purchases
+              Payment_Method
+              Frequency_of_Purchases
+Test mode:    evaluate on training data
+
+=== Classifier model (full training set) ===
+
+Customer_ID:
+	< 15.5	-> Weekly
+	< 43.5	-> Annually
+	< 61.5	-> Weekly
+	< 93.5	-> Every_3_Months
+	< 121.5	-> Annually
+	< 139.5	-> Weekly
+	< 157.5	-> Annually
+	< 181.5	-> Fortnightly
+	< 206.5	-> Weekly
+	< 223.5	-> Fortnightly
+	< 265.5	-> Annually
+	< 282.5	-> Bi-Weekly
+	< 338.5	-> Annually
+	< 360.5	-> Every_3_Months
+	< 387.5	-> Quarterly
+	< 404.5	-> Annually
+	< 453.5	-> Fortnightly
+	< 475.5	-> Quarterly
+	< 498.5	-> Weekly
+	< 514.5	-> Annually
+	< 535.5	-> Quarterly
+	< 553.5	-> Weekly
+	< 578.5	-> Annually
+	< 617.5	-> Every_3_Months
+	< 648.5	-> Fortnightly
+	< 668.5	-> Quarterly
+	< 692.5	-> Bi-Weekly
+	< 730.5	-> Every_3_Months
+	< 755.5	-> Quarterly
+	< 784.5	-> Fortnightly
+	< 809.5	-> Every_3_Months
+	< 833.5	-> Bi-Weekly
+	< 855.5	-> Monthly
+	< 878.5	-> Every_3_Months
+	< 894.5	-> Monthly
+	< 918.5	-> Quarterly
+	< 943.5	-> Bi-Weekly
+	< 962.5	-> Quarterly
+	< 979.5	-> Weekly
+	< 1000.5	-> Monthly
+	< 1018.5	-> Annually
+	< 1038.5	-> Quarterly
+	< 1053.5	-> Fortnightly
+	< 1066.5	-> Every_3_Months
+	< 1092.5	-> Fortnightly
+	< 1116.5	-> Weekly
+	< 1132.5	-> Monthly
+	< 1153.5	-> Every_3_Months
+	< 1175.5	-> Bi-Weekly
+	< 1193.5	-> Quarterly
+	< 1219.5	-> Every_3_Months
+	< 1249.5	-> Annually
+	< 1276.5	-> Monthly
+	< 1299.5	-> Fortnightly
+	< 1321.5	-> Annually
+	< 1348.5	-> Monthly
+	< 1375.5	-> Quarterly
+	< 1402.5	-> Weekly
+	< 1427.5	-> Every_3_Months
+	< 1453.5	-> Quarterly
+	< 1474.5	-> Every_3_Months
+	< 1494.5	-> Quarterly
+	< 1522.5	-> Weekly
+	< 1542.5	-> Bi-Weekly
+	< 1558.5	-> Quarterly
+	< 1583.5	-> Monthly
+	< 1607.5	-> Fortnightly
+	< 1627.5	-> Bi-Weekly
+	< 1647.5	-> Every_3_Months
+	< 1673.5	-> Quarterly
+	< 1692.5	-> Annually
+	< 1718.5	-> Bi-Weekly
+	< 1746.5	-> Weekly
+	< 1774.5	-> Annually
+	< 1826.5	-> Weekly
+	< 1856.5	-> Annually
+	< 1873.5	-> Monthly
+	< 1893.5	-> Weekly
+	< 1910.5	-> Monthly
+	< 1935.5	-> Annually
+	< 1960.5	-> Every_3_Months
+	< 1981.5	-> Fortnightly
+	< 1999.5	-> Quarterly
+	< 2020.5	-> Fortnightly
+	< 2042.5	-> Bi-Weekly
+	< 2062.5	-> Annually
+	< 2091.5	-> Monthly
+	< 2115.5	-> Annually
+	< 2143.5	-> Quarterly
+	< 2192.5	-> Bi-Weekly
+	< 2200.5	-> Monthly
+	< 2225.5	-> Quarterly
+	< 2248.5	-> Annually
+	< 2296.5	-> Quarterly
+	< 2315.5	-> Every_3_Months
+	< 2338.5	-> Annually
+	< 2354.5	-> Every_3_Months
+	< 2375.5	-> Monthly
+	< 2404.5	-> Weekly
+	< 2420.5	-> Every_3_Months
+	< 2445.5	-> Bi-Weekly
+	< 2469.5	-> Weekly
+	< 2494.5	-> Every_3_Months
+	< 2515.5	-> Bi-Weekly
+	< 2542.5	-> Every_3_Months
+	< 2593.5	-> Quarterly
+	< 2643.5	-> Annually
+	< 2663.5	-> Fortnightly
+	< 2693.5	-> Every_3_Months
+	< 2717.5	-> Weekly
+	< 2763.5	-> Every_3_Months
+	< 2784.5	-> Quarterly
+	< 2807.5	-> Annually
+	< 2829.5	-> Quarterly
+	< 2842.5	-> Weekly
+	< 2862.5	-> Monthly
+	< 2882.5	-> Annually
+	< 2928.5	-> Bi-Weekly
+	< 2943.5	-> Weekly
+	< 2958.5	-> Annually
+	< 2973.5	-> Every_3_Months
+	< 3000.5	-> Monthly
+	< 3028.5	-> Quarterly
+	< 3127.5	-> Bi-Weekly
+	< 3155.5	-> Quarterly
+	< 3174.5	-> Fortnightly
+	< 3202.5	-> Monthly
+	< 3222.5	-> Annually
+	< 3241.5	-> Monthly
+	< 3263.5	-> Every_3_Months
+	< 3288.5	-> Weekly
+	< 3310.5	-> Monthly
+	< 3332.5	-> Quarterly
+	< 3351.5	-> Bi-Weekly
+	< 3374.5	-> Every_3_Months
+	< 3397.5	-> Quarterly
+	< 3421.5	-> Bi-Weekly
+	< 3442.5	-> Annually
+	< 3461.5	-> Bi-Weekly
+	< 3487.5	-> Weekly
+	< 3512.5	-> Every_3_Months
+	< 3539.5	-> Monthly
+	< 3563.5	-> Weekly
+	< 3585.5	-> Monthly
+	< 3612.5	-> Annually
+	< 3638.5	-> Fortnightly
+	< 3660.5	-> Annually
+	< 3679.5	-> Fortnightly
+	< 3691.5	-> Bi-Weekly
+	< 3708.5	-> Weekly
+	< 3733.5	-> Annually
+	< 3755.5	-> Every_3_Months
+	< 3780.5	-> Annually
+	< 3804.5	-> Weekly
+	< 3851.5	-> Every_3_Months
+	< 3877.5	-> Annually
+	>= 3877.5	-> Quarterly
+(1077/3900 instances correct)
+
+
+Time taken to build model: 0.01 seconds
+
+=== Evaluation on training set ===
+
+Time taken to test model on training data: 0.01 seconds
+
+=== Summary ===
+
+Correctly Classified Instances        1077               27.6154 %
+Incorrectly Classified Instances      2823               72.3846 %
+Kappa statistic                          0.1548
+Mean absolute error                      0.2068
+Root mean squared error                  0.4548
+Relative absolute error                 84.4594 %
+Root relative squared error            129.9688 %
+Total Number of Instances             3900     
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.358    0.169    0.268      0.358    0.306      0.169    0.595     0.190     Annually
+                 0.258    0.111    0.274      0.258    0.266      0.150    0.573     0.175     Bi-Weekly
+                 0.332    0.141    0.293      0.332    0.311      0.181    0.595     0.197     Every_3_Months
+                 0.179    0.080    0.266      0.179    0.214      0.118    0.550     0.162     Fortnightly
+                 0.212    0.088    0.285      0.212    0.243      0.141    0.562     0.172     Monthly
+                 0.309    0.142    0.269      0.309    0.287      0.158    0.584     0.183     Quarterly
+                 0.276    0.115    0.279      0.276    0.278      0.163    0.581     0.177     Weekly
+Weighted Avg.    0.276    0.121    0.276      0.276    0.273      0.155    0.577     0.180     
+
+=== Confusion Matrix ===
+
+   a   b   c   d   e   f   g   <-- classified as
+ 205  62  69  51  34  83  68 |   a = Annually
+  93 141  79  44  51  70  69 |   b = Bi-Weekly
+ 105  62 194  38  52  85  48 |   c = Every_3_Months
+  91  64  97  97  51  70  72 |   d = Fortnightly
+  94  68  81  54 117  77  62 |   e = Monthly
+  85  72  74  41  51 174  66 |   f = Quarterly
+  93  45  69  39  55  89 149 |   g = Weekly
+
